@@ -3,6 +3,7 @@ import TauCeti.LinearAlgebra.Matrix.Cartan.Symmetrizable
 import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Hopf
 import TauCeti.QuantumGroups.QuantumInteger.Binomial
 import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.RingTheory.Idempotents
 
 /-!
 # Trigonometric R-matrices and quantum affine algebras
@@ -15,6 +16,10 @@ of the README can be compared entry by entry. The basis-free form of the Yang–
 `IsYangBaxterFamily`. Nodes of the cyclic diagram are elements of `Fin N`, whose arithmetic is modulo `N`.
 
 The following results of the README have no statement here.
+* The product formula of §1.3 is stated for a chain, and not for a general tree. The uniqueness of the solution of
+  the edge relations is not declared.
+* The general statement of §2.7 for a module `M`, and the simplicity of the product of three vector modules, are not
+  declared. The Yang–Baxter equation that follows from them is `jimboR_yangBaxter`.
 * Fusion (§1.6) and transfer operators (§1.7) are not declared. The README defines the partial trace in §1.7.
 * The comparison of §2.3 is stated only as the existence of an injective homomorphism.
 * Modules of type 1 (§2.5) and the twist `M(t)` (§2.4) are not declared.
@@ -65,49 +70,61 @@ theorem IsYangBaxterFamily.inv {S : G → (Module.End R (V ⊗[R] V))ˣ}
 
 end YangBaxter
 
-section Hecke
+section Exchange
 
-variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (q : Rˣ)
+variable {R W ι : Type*} [CommRing R] [AddCommGroup W] [Module R W] [Fintype ι]
 
-/-- The element `u T - T⁻¹` for a solution `T` of the quadratic relation (§1.3). The inverse of `T` is
-`T - (q - q⁻¹)`. -/
-def baxterize (T : A) (u : R) : A := u • T - (T - ((q : R) - ↑q⁻¹) • 1)
+/-- The operator `∑ ν, σ ν • P ν` for a family of idempotents `P` (§1.3). -/
+def spectralSum (P : ι → Module.End R W) (σ : ι → R) : Module.End R W := ∑ ν, σ ν • P ν
 
-/-- Solutions from Hecke algebras (§1.3). -/
-theorem baxterize_yangBaxter {T₁ T₂ : A} (h₁ : T₁ * T₁ = ((q : R) - ↑q⁻¹) • T₁ + 1)
-    (h₂ : T₂ * T₂ = ((q : R) - ↑q⁻¹) • T₂ + 1) (h : T₁ * T₂ * T₁ = T₂ * T₁ * T₂) (u v : R) :
-    baxterize q T₁ u * baxterize q T₂ (u * v) * baxterize q T₁ v =
-      baxterize q T₂ v * baxterize q T₁ (u * v) * baxterize q T₂ u := by
+/-- The edge relation (1.3) for the pair `ν`, `ν'`. -/
+def EdgeRel (t σ : ι → R) (x y : R) (ν ν' : ι) : Prop :=
+  σ ν * (x * t ν' + y * t ν) = σ ν' * (x * t ν + y * t ν')
+
+omit [Fintype ι] in
+/-- The edge relation is symmetric (§1.3). -/
+theorem EdgeRel.symm {t σ : ι → R} {x y : R} {ν ν' : ι} (h : EdgeRel t σ x y ν ν') :
+    EdgeRel t σ x y ν' ν :=
+  Eq.symm h
+
+/-- The blocks of the equation `Ř (x X + y Y) = (y X + x Y) Ř` for `Ř = ∑ ν, σ ν • P ν`, where `T X = Y T` for
+`T = ∑ ν, t ν • P ν` (§1.3). -/
+theorem exchange_block {P : ι → Module.End R W} (hP : CompleteOrthogonalIdempotents P) (t σ : ι → R)
+    {X Y : Module.End R W} (h : spectralSum P t * X = Y * spectralSum P t) (x y : R) (ν ν' : ι) :
+    t ν' • (P ν * (spectralSum P σ * (x • X + y • Y) - (y • X + x • Y) * spectralSum P σ) * P ν') =
+      (σ ν * (x * t ν' + y * t ν) - σ ν' * (x * t ν + y * t ν')) • (P ν * X * P ν') := by
   sorry
 
-/-- Unitarity (§1.3). -/
-theorem baxterize_mul_baxterize_inv {T : A} (h : T * T = ((q : R) - ↑q⁻¹) • T + 1) (u : Rˣ) :
-    baxterize q T u * baxterize q T (↑u⁻¹ : R) =
-      ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2 - u - ↑u⁻¹) • 1 := by
+/-- The equation holds if the edge relation holds on every edge of the tensor product graph of `X` (§1.3). -/
+theorem exchange_of_edgeRel {P : ι → Module.End R W} (hP : CompleteOrthogonalIdempotents P) {t σ : ι → R}
+    (ht : ∀ ν, IsUnit (t ν)) {X Y : Module.End R W} (h : spectralSum P t * X = Y * spectralSum P t)
+    {x y : R} (hσ : ∀ ν ν', P ν * X * P ν' ≠ 0 → EdgeRel t σ x y ν ν') :
+    spectralSum P σ * (x • X + y • Y) = (y • X + x • Y) * spectralSum P σ := by
   sorry
 
-/-- Regularity (§1.3). -/
-theorem baxterize_one (T : A) : baxterize q T 1 = ((q : R) - ↑q⁻¹) • 1 := by
-  simp [baxterize]
+/-- The solution of the edge relations on a chain with the vertices `0, …, n` (§1.3). For the edge between `i` and
+`i + 1` the end nearer to `k` is `i + 1` if `i < k`, and `i` otherwise. -/
+def chainSolution {n : ℕ} (t : Fin (n + 1) → R) (x y : R) (k : Fin (n + 1)) : R :=
+  ∏ i : Fin n, if (i : ℕ) < (k : ℕ) then x * t i.succ + y * t i.castSucc
+    else x * t i.castSucc + y * t i.succ
 
-/-- The form for Temperley–Lieb algebras (§1.3). -/
-theorem baxterize_sub (E : A) (u : R) :
-    baxterize q ((q : R) • 1 - E) u = (u * q - ↑q⁻¹) • 1 - (u - 1) • E := by
-  simp only [baxterize]
-  module
+/-- The chain solution satisfies the edge relations (§1.3). -/
+theorem chainSolution_edgeRel {n : ℕ} (t : Fin (n + 1) → R) (x y : R) (i : Fin n) :
+    EdgeRel t (chainSolution t x y) x y i.castSucc i.succ := by
+  sorry
 
-/-- The Yang–Baxter equation in the Hecke algebra of type `A` on `n` strands (§1.3). -/
-theorem baxterize_T_yangBaxter {n : ℕ} {i j : Fin (n - 1)} (h : (i : ℕ) + 1 = j) (u v : R) :
-    baxterize q (TauCeti.TypeAHeckeAlgebra.T q i) u *
-        baxterize q (TauCeti.TypeAHeckeAlgebra.T q j) (u * v) *
-        baxterize q (TauCeti.TypeAHeckeAlgebra.T q i) v =
-      baxterize q (TauCeti.TypeAHeckeAlgebra.T q j) v *
-        baxterize q (TauCeti.TypeAHeckeAlgebra.T q i) (u * v) *
-        baxterize q (TauCeti.TypeAHeckeAlgebra.T q j) u :=
-  baxterize_yangBaxter q (TauCeti.TypeAHeckeAlgebra.T_mul_self i)
-    (TauCeti.TypeAHeckeAlgebra.T_mul_self j) (TauCeti.TypeAHeckeAlgebra.T_braid (Or.inl h)) u v
+/-- The unitarity factor on a chain (§1.3). It does not depend on the vertex. -/
+theorem chainSolution_mul_swap {n : ℕ} (t : Fin (n + 1) → R) (x y : R) (k : Fin (n + 1)) :
+    chainSolution t x y k * chainSolution t y x k =
+      ∏ i : Fin n, (x * t i.castSucc + y * t i.succ) * (x * t i.succ + y * t i.castSucc) := by
+  sorry
 
-end Hecke
+/-- Regularity on a chain (§1.3). -/
+theorem chainSolution_self {n : ℕ} (t : Fin (n + 1) → R) (x : R) (k : Fin (n + 1)) :
+    chainSolution t x x k = x ^ n * ∏ i : Fin n, (t i.castSucc + t i.succ) := by
+  sorry
+
+end Exchange
 
 section Jimbo
 
@@ -123,7 +140,10 @@ def jimboT (N : ℕ) (q : Rˣ) : TwoSite N R := .of fun o i ↦
   else (if o = i.swap then 1 else 0) + if o = i ∧ i.2 < i.1 then (q : R) - ↑q⁻¹ else 0
 
 /-- Jimbo's R-matrix with a parameter, in braid form (§1.4). -/
-def jimboR (N : ℕ) (q : Rˣ) (u : R) : TwoSite N R := baxterize q (jimboT N q) u
+def jimboR (N : ℕ) (q : Rˣ) (u : R) : TwoSite N R := .of fun o i ↦
+  if i.1 = i.2 then (if o = i then u * (q : R) - ↑q⁻¹ else 0)
+  else (if o = i.swap then u - 1 else 0) +
+    if o = i then (if i.1 < i.2 then 1 else u) * ((q : R) - ↑q⁻¹) else 0
 
 /-- The flip. -/
 def flip (N : ℕ) (R : Type*) [CommRing R] : TwoSite N R :=
@@ -134,12 +154,34 @@ theorem jimboT_mul_self (q : Rˣ) :
     jimboT N q * jimboT N q = ((q : R) - ↑q⁻¹) • jimboT N q + 1 := by
   sorry
 
-/-- The entries of Jimbo's R-matrix (§1.4). -/
-theorem jimboR_apply (q : Rˣ) (u : R) (o i : Fin N × Fin N) :
-    jimboR N q u o i =
-      if i.1 = i.2 then (if o = i then u * q - ↑q⁻¹ else 0)
-      else (if o = i.swap then u - 1 else 0) +
-        if o = i then (if i.1 < i.2 then 1 else u) * ((q : R) - ↑q⁻¹) else 0 := by
+/-- Jimbo's R-matrix is `u T - T⁻¹` (§1.4). The inverse of `T` is `T - (q - q⁻¹)`. -/
+theorem jimboR_eq (q : Rˣ) (u : R) :
+    jimboR N q u = u • jimboT N q - (jimboT N q - ((q : R) - ↑q⁻¹) • 1) := by
+  sorry
+
+/-- Unitarity (§1.4). -/
+theorem jimboR_mul_jimboR_inv (q u : Rˣ) :
+    jimboR N q u * jimboR N q (↑u⁻¹ : R) = ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2 - u - ↑u⁻¹) • 1 := by
+  sorry
+
+/-- Regularity (§1.4). -/
+theorem jimboR_one (q : Rˣ) : jimboR N q 1 = ((q : R) - ↑q⁻¹) • 1 := by
+  sorry
+
+/-- An operator on the first two of three sites. -/
+def onFirst (X : TwoSite N R) : Matrix ((Fin N × Fin N) × Fin N) ((Fin N × Fin N) × Fin N) R :=
+  X ⊗ₖ (1 : Matrix (Fin N) (Fin N) R)
+
+/-- An operator on the last two of three sites. -/
+def onLast (X : TwoSite N R) : Matrix ((Fin N × Fin N) × Fin N) ((Fin N × Fin N) × Fin N) R :=
+  ((1 : Matrix (Fin N) (Fin N) R) ⊗ₖ X).submatrix (Equiv.prodAssoc (Fin N) (Fin N) (Fin N))
+    (Equiv.prodAssoc (Fin N) (Fin N) (Fin N))
+
+/-- The Yang–Baxter equation for Jimbo's R-matrix, over every commutative ring. It is proved in §2.7 from the
+intertwiners of the vector modules. -/
+theorem jimboR_yangBaxter (q : Rˣ) (u v : R) :
+    onFirst (jimboR N q u) * onLast (jimboR N q (u * v)) * onFirst (jimboR N q v) =
+      onLast (jimboR N q v) * onFirst (jimboR N q (u * v)) * onLast (jimboR N q u) := by
   sorry
 
 /-- Comparison with the operators of Tau Ceti (§1.4): on words of length two, `jimboT` is
@@ -336,6 +378,18 @@ noncomputable def tensorAct (ρ σ : FreeAlgebra K (Gen (Fin N)) →ₐ[K] Matri
   | .f i => ρ (.ι K (.f i)) ⊗ₖ σ (.ι K (.kInv i)) + 1 ⊗ₖ σ (.ι K (.f i))
   | .k i => ρ (.ι K (.k i)) ⊗ₖ σ (.ι K (.k i))
   | .kInv i => ρ (.ι K (.kInv i)) ⊗ₖ σ (.ι K (.kInv i))
+
+/-- The first relation (2.3) for Jimbo's constant operator and the vector module (§2.7). -/
+theorem jimboT_mul_e_zero (hN : 2 ≤ N) (q : Kˣ) :
+    jimboT N q * (vectorRep (q : K) 1 (.ι K (.e 0)) ⊗ₖ 1) =
+      (vectorRep (q : K) 1 (.ι K (.k 0)) ⊗ₖ vectorRep (q : K) 1 (.ι K (.e 0))) * jimboT N q := by
+  sorry
+
+/-- The second relation (2.3) (§2.7). -/
+theorem jimboT_mul_f_zero (hN : 2 ≤ N) (q : Kˣ) :
+    jimboT N q * (1 ⊗ₖ vectorRep (q : K) 1 (.ι K (.f 0))) =
+      (vectorRep (q : K) 1 (.ι K (.f 0)) ⊗ₖ vectorRep (q : K) 1 (.ι K (.kInv 0))) * jimboT N q := by
+  sorry
 
 /-- The intertwiners of two vector modules are the multiples of Jimbo's R-matrix, for all parameters
 (§2.7). -/
