@@ -29,15 +29,14 @@ The main results are these.
   spanned by Jimbo's operator at $u=x/y$. The product $V(x)\otimes V(y)$ is simple exactly when
   $x/y\neq q^{\pm2}$.
 
+Five neighbouring roadmaps are used. QuantumEnvelopingAlgebras constructs the quantized
+enveloping algebra with a full weight lattice. TypeAHeckeAlgebras and TemperleyLieb construct the
+algebras from which the solutions of Layer 1 come. KacMoody supplies lattices
+for singular Cartan matrices, and KacMoodyPartII the modules of rank one.
+
 Layer 1 treats Yang–Baxter operators with a parameter by linear algebra. Layer 2 constructs the
 quantum affine algebras without derivation, their vector modules and the intertwiners. Only §§2.7 and 2.8 use
 Layer 1.
-
-Six neighbouring roadmaps are used or adjoined. QuantumEnvelopingAlgebras constructs the quantized
-enveloping algebra with a full weight lattice. TypeAHeckeAlgebras and TemperleyLieb construct the
-algebras from which the solutions of Layer 1 come. HopfBraidingAndDoubles treats R-matrices that are
-elements of a Hopf algebra, and so have no parameter. KacMoody supplies lattices
-for singular Cartan matrices, and KacMoodyPartII the modules of rank one.
 
 ## Conventions
 
@@ -63,8 +62,8 @@ convention for rows is that of QuantumEnvelopingAlgebras, $a_{ij}=\langle\alpha_
 
 *Hopf structure.* The coproduct is that of QuantumEnvelopingAlgebras and Tau Ceti,
 $\Delta(e_i)=e_i\otimes1+k_i\otimes e_i$ and $\Delta(f_i)=f_i\otimes k_i^{-1}+1\otimes f_i$, with $k_i$
-group-like. Many papers use the opposite coproduct. Passing to it conjugates every braid-form
-operator by the flip.
+group-like. Many papers use the opposite coproduct. Passing to it exchanges the two factors of every tensor product. A
+braid-form operator $\check R_{st}$ is then replaced by $P\check R_{ts}P$, and $\check R(u)$ by $P\check R(u^{-1})P$.
 
 *Quantum numbers.* $[n]_ i=(q_i^n-q_i^{-n})/(q_i-q_i^{-1})$, and the Gaussian binomials in $q_i$ are
 the symmetric ones of QuantumEnvelopingAlgebras.
@@ -92,6 +91,10 @@ $\check R_{st}:V_s\otimes V_t\to V_t\otimes V_s$. The family satisfies the Yang�
 compositions $V_r\otimes V_s\otimes V_t\to V_t\otimes V_s\otimes V_r$ agree for all $r,s,t$. Prove that
 (1.1) is the case where $S=G$, all $V_s$ are $V$, and $\check R_{st}=\check R(s/t)$.
 
+Define the constant Yang–Baxter equation for a single operator $B$ on $V\otimes V$ as the braid relation
+$B_{12}B_{23}B_{12}=B_{23}B_{12}B_{23}$, over a commutative semiring. Prove that a constant family satisfies (1.1) iff its
+value satisfies this equation.
+
 Prove that the following operations preserve Yang–Baxter families: multiplication by a function
 $G\to R$; composition with a group homomorphism $G'\to G$; conjugation by $g\otimes g$ for an
 automorphism $g$ of $V$; conjugation by the flip; and $\check R(x)\mapsto\check R(x^{-1})^{-1}$ if all
@@ -103,8 +106,7 @@ $(1\otimes g(x)^{-1})\check R(x)(g(x)\otimes1)$. This is the change of gradation
 
 *Needs:* Mathlib tensor products and their associator.
 
-**Check.** For a constant family, (1.1) is the braid relation. The constant family with value the flip
-satisfies it.
+**Check.** The flip satisfies the constant equation.
 
 **Check.** On $R^2$ the constant family with value $1+E_{00}\otimes E_{11}$ satisfies (1.1) iff $2=0$ in $R$. With
 $X=E_{00}\otimes E_{11}$ the two sides are $1+3X_{12}+X_{23}$ and $1+X_{12}+3X_{23}$.
@@ -208,6 +210,11 @@ unitarity in §1.3 fails for $N=2$, if $(q-q^{-1})$ and $u-1$ are nonzero in a d
 
 ### 1.5 Crossing
 
+For a matrix $X$ with rows and columns indexed by pairs, define the partial transposes by
+$(X^{t_1})_ {(a,b),(c,d)}=X_{(c,b),(a,d)}$ and $(X^{t_2})_ {(a,b),(c,d)}=X_{(a,d),(c,b)}$. Prove that each is a linear
+involution, that they commute, that their composition is the transpose, that $(A\otimes B)^{t_1}=A^t\otimes B$, and that
+$(X(1\otimes B))^{t_1}=X^{t_1}(1\otimes B)$ and $((1\otimes B)X)^{t_1}=(1\otimes B)X^{t_1}$.
+
 Let $R(u)=P\check R(u)$ for the family of §1.4, and let $D=\mathrm{diag}(1,q^{-2},\dots,q^{-2(N-1)})$. Assume that
 $u-1$ and $q^{2N}u-1$ are units. Prove that $R(u)^{t_1}$ is invertible. Put
 $\widetilde R(u)=((R(u)^{t_1})^{-1})^{t_1}$, and prove
@@ -220,6 +227,8 @@ $$
 (Derived here, by comparing matrix entries. The blocks are those of the three cases in §1.4.)
 
 *Needs:* §1.4; Mathlib matrices and the Kronecker product.
+
+**Check.** $P^{t_1}=\sum_{a,b}E_{ab}\otimes E_{ab}$, which has rank one.
 
 **Check.** In the limit $q=1$, $\check R(u)=(u-1)P$ and both sides of (1.4) are $1$.
 
@@ -247,23 +256,45 @@ $$
 S_{m+1}=S_m\check R_m(q^{2m})S_m,\qquad A_{m+1}=A_m\check R_m(q^{-2m})A_m .
 $$
 
-Prove $T_iS_n=S_nT_i=qS_n$ and $T_iA_n=A_nT_i=-q^{-1}A_n$ for $i<n$. Prove that $S_n$ and $A_n$ are
-explicit multiples of the symmetrizer and the antisymmetrizer $\sum_wq^{\ell(w)}T_w$ and
-$\sum_w(-q)^{-\ell(w)}T_w$. Over a field in which $q$ is not a root of unity the multiples are nonzero,
+Prove $T_iS_n=S_nT_i=qS_n$ and $T_iA_n=A_nT_i=-q^{-1}A_n$ for $i<n$. Let $e_m=\sum_wq^{\ell(w)}T_w$ and
+$a_m=\sum_w(-q)^{-\ell(w)}T_w$ be the symmetrizer and the antisymmetrizer on the first $m$ strands, the sums being over the
+symmetric group on $m$ letters. Put $p_m(t)=\prod_{k=1}^m(1+t+\dots+t^{k-1})$. Prove $S_m=c_me_m$ and $A_m=c'_ ma_m$, where
+$c_1=c'_ 1=1$ and
+
+$$
+c_{m+1}=(q-q^{-1})\thinspace p_m(q^2)\thinspace c_m^2,\qquad c'_ {m+1}=(q-q^{-1})\thinspace p_m(q^{-2})\thinspace (c'_ m)^2 .
+$$
+
+Over a field in which $q$ is not a root of unity the multiples are nonzero,
 and on $V=\mathbb F^N$ the image of $A_n$ has dimension $\binom Nn$.
 
-(Derived here.)
+(Derived here. The constants follow from $e_m^2=p_m(q^2)e_m$ and the character $T_i\mapsto q$, and from
+$a_m^2=p_m(q^{-2})a_m$ and the character $T_i\mapsto-q^{-1}$.)
 
-*Needs:* §§1.1, 1.3, 1.4; TypeAHeckeAlgebras §1.1; Mathlib `Nat.choose`.
+*Needs:* §§1.1, 1.3, 1.4; TypeAHeckeAlgebras §1.1; Tau Ceti `TauCeti.TypeAHeckeAlgebra.parabolicEigenSum`; Mathlib `Nat.choose`.
 
-**Check.** $S_2=q^2T_1-T_1^{-1}=(q-q^{-1})(1+qT_1)$.
+**Check.** $S_2=q^2T_1-T_1^{-1}=(q-q^{-1})(1+qT_1)$, and $c_3=(q-q^{-1})^3(1+q^2)$.
 
 **Check.** On $V=\mathbb F^2$ one has $A_2\neq0$ and $A_3=0$.
 
 ### 1.7 Commuting transfer matrices
 
-Let $V$ be finite and free, and let $R(x)$ solve (1.2) with $R(x)$ invertible for $x$ in a given subset
-of $G$. Let $Q$ be an $R$-module. A monodromy operator is a family $M(x)$ on $V\otimes Q$ such that
+Let $V$ be finite and free with a basis $(v_a)$ and dual basis $(v_a^\ast)$, and let $Q$ be an $R$-module. Define the partial
+trace of an operator $X$ on $V\otimes Q$ as the operator $\mathrm{tr}_ VX=\sum_a(v_a^\ast\otimes1)X(v_a\otimes1)$ on $Q$. Prove
+that it does not depend on the basis, and that
+
+$$
+\mathrm{tr}_ V(A\otimes B)=\mathrm{tr}(A)B,\qquad
+\mathrm{tr}_ V\bigl((1\otimes B)X(1\otimes C)\bigr)=B\thinspace\mathrm{tr}_ V(X)\thinspace C,\qquad
+\mathrm{tr}_ V\bigl((A\otimes1)X\bigr)=\mathrm{tr}_ V\bigl(X(A\otimes1)\bigr).
+$$
+
+Prove that $\mathrm{tr}_ {V\otimes V'}=\mathrm{tr}_ {V'}\circ\mathrm{tr}_ V$ for a second finite free module $V'$ and operators on
+$V\otimes V'\otimes Q$. Prove that for $Q$ finite and free the matrix of $\mathrm{tr}_ VX$ is Tau Ceti's
+`Matrix.partialTraceLeft` of the matrix of $X$.
+
+Let $R(x)$ solve (1.2) on $V$, with $R(x)$ invertible for $x$ in a given subset
+of $G$. A monodromy operator is a family $M(x)$ on $V\otimes Q$ such that
 
 $$
 R_{12}(x/y)M_{13}(x)M_{23}(y)=M_{23}(y)M_{13}(x)R_{12}(x/y) .
@@ -276,7 +307,9 @@ $t(x)=\mathrm{tr}_ V M(x)$ on $Q$, and prove $t(x)t(y)=t(y)t(x)$ whenever $R(x/y
 
 (Derived here.)
 
-*Needs:* §1.2; Mathlib `LinearMap.trace` and partial traces by contraction.
+*Needs:* §1.2; Mathlib `LinearMap.trace`; Tau Ceti `Matrix.partialTraceLeft`.
+
+**Check.** $\mathrm{tr}_ VP=1$ for the flip $P$ on $V\otimes V$, and $\mathrm{tr}_ V1=\mathrm{rank}(V)$.
 
 **Check.** For $L=1$ and a regular family with $\check R(1)=\rho$, one has $t(z_1)=\rho$.
 
@@ -462,7 +495,8 @@ space $S$ is a submodule, and at $x/y=q^2$ the space $\Lambda$ is one.
 **Check.** $e_0(v_{N-1}\otimes v_{N-1})=xv_0\otimes v_{N-1}+q^{-1}yv_{N-1}\otimes v_0$. It lies in $S$ iff
 $x/y=q^{-2}$.
 
-**Check.** With the opposite coproduct the intertwiner is $P\check R(x/y)P$.
+**Check.** With the opposite coproduct the intertwiner $V(x)\otimes V(y)\to V(y)\otimes V(x)$ is $P\check R(y/x)P$. The operator
+$P\check R(x/y)P$ is one only if $(x/y)^2=1$.
 
 ### 2.8 Intertwiners with the second vector module
 
@@ -524,15 +558,14 @@ the diagonalisation of transfer matrices by the Bethe ansatz; and applications t
 ### From Mathlib
 
 - `TensorProduct`, `TensorProduct.assoc`, `LinearMap.rTensor`, `LinearMap.lTensor`, `LinearMap.trace` and
-  `Matrix.kroneckerMap` supply the linear algebra of Layer 1.
-  The partial trace and the partial transposes are targets here if they
-  are not available for linear maps.
+  `Matrix.kroneckerMap` supply the linear algebra of Layer 1. Mathlib has no partial transpose and no partial trace. The
+  partial transposes are defined in §1.5, and the partial trace of an operator in §1.7.
 - `FreeAlgebra` and `RingQuot` supply presentations. `HopfAlgebra` supplies the structure of §2.2, and
   `IsSimpleModule` simplicity.
-- Mathlib pull request [#40950](https://github.com/leanprover-community/mathlib4/pull/40950) defines the constant
-  Yang–Baxter equation in braid form, as `LinearMap.YangBaxterEquation`, and braided vector spaces. Its operators on the first two
-  and on the last two factors are those of §1.1. Use its definitions when they are in Mathlib, and prove that a constant family
-  satisfies (1.1) iff its value satisfies that predicate.
+- Mathlib pull request [#40950](https://github.com/leanprover-community/mathlib4/pull/40950), which is open, defines the
+  constant Yang–Baxter equation in braid form, as `LinearMap.YangBaxterEquation`, with the operators `LinearMap.rTensorMid` and
+  `LinearMap.lTensorMid` on the first two and on the last two factors. The constant equation of §1.1 is built here with
+  these names and in this form.
 
 ### From Tau Ceti
 
@@ -546,6 +579,11 @@ Paths are relative to `TauCeti/`.
 - `QuantumGroups/QuantumInteger/Basic.lean` supplies `TauCeti.IsGenericQuantumParameter`.
 - `Algebra/TypeAHeckeAlgebra/Finite.lean` supplies `TauCeti.TypeAHeckeAlgebra` with generators
   `TauCeti.TypeAHeckeAlgebra.T`, for §§1.3 and 1.6.
+- `Algebra/TypeAHeckeAlgebra/Symmetrizer/Basic.lean` supplies `TauCeti.TypeAHeckeAlgebra.parabolicEigenSum`, the sums
+  $\sum_wa^{\ell(w)}T_w$ over a parabolic subgroup, with the eigenvalue equations `T_mul_parabolicEigenSum` and
+  `parabolicEigenSum_mul_T`. At $a=q$ and $a=-q^{-1}$ they are the symmetrizers and antisymmetrizers of §1.6.
+- `LinearAlgebra/Matrix/Trace/Partial.lean` supplies `Matrix.partialTraceLeft` and `Matrix.partialTraceRight`, the partial traces
+  of a matrix indexed by a product, for §1.7.
 - `KnotTheory/Jimbo/Basic.lean` supplies `TauCeti.KnotTheory.jimboGenerator`, with its quadratic and braid relations, for §1.4, and
   `Algebra/TypeAHeckeAlgebra/Jimbo/Basic.lean` supplies `TauCeti.TypeAHeckeAlgebra.jimbo`.
 

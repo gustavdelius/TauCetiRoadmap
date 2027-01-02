@@ -15,8 +15,7 @@ of the README can be compared entry by entry. The basis-free form of the Yang–
 `IsYangBaxterFamily`. Nodes of the cyclic diagram are elements of `Fin N`, whose arithmetic is modulo `N`.
 
 The following results of the README have no statement here.
-* Fusion (§1.6) and transfer operators (§1.7) need partial traces and iterated tensor products whose
-  design is left to the implementer.
+* Fusion (§1.6) and transfer operators (§1.7) are not declared. The README defines the partial trace in §1.7.
 * The comparison of §2.3 is stated only as the existence of an injective homomorphism.
 * Modules of type 1 (§2.5) and the twist `M(t)` (§2.4) are not declared.
 -/
@@ -32,19 +31,31 @@ section YangBaxter
 
 variable {R V G : Type*} [CommRing R] [AddCommGroup V] [Module R V] [CommGroup G]
 
-/-- An operator on the first two factors of `V ⊗ V ⊗ V`. -/
-noncomputable def leg₁₂ (X : Module.End R (V ⊗[R] V)) : Module.End R ((V ⊗[R] V) ⊗[R] V) :=
+/-- An operator on the first two factors of `V ⊗ V ⊗ V`. The name and the form are those of
+`LinearMap.rTensorMid` in Mathlib pull request #40950. -/
+noncomputable def rTensorMid (X : Module.End R (V ⊗[R] V)) : Module.End R ((V ⊗[R] V) ⊗[R] V) :=
   X.rTensor V
 
-/-- An operator on the last two factors of `V ⊗ V ⊗ V`. -/
-noncomputable def leg₂₃ (X : Module.End R (V ⊗[R] V)) : Module.End R ((V ⊗[R] V) ⊗[R] V) :=
+/-- An operator on the last two factors of `V ⊗ V ⊗ V`, as `LinearMap.lTensorMid` in the same pull
+request. -/
+noncomputable def lTensorMid (X : Module.End R (V ⊗[R] V)) : Module.End R ((V ⊗[R] V) ⊗[R] V) :=
   (TensorProduct.assoc R V V V).symm.toLinearMap ∘ₗ X.lTensor V ∘ₗ
     (TensorProduct.assoc R V V V).toLinearMap
 
+/-- The constant Yang–Baxter equation (§1.1), as `LinearMap.YangBaxterEquation` in the same pull request. -/
+def YangBaxterEquation (B : Module.End R (V ⊗[R] V)) : Prop :=
+  rTensorMid B ∘ₗ lTensorMid B ∘ₗ rTensorMid B = lTensorMid B ∘ₗ rTensorMid B ∘ₗ lTensorMid B
+
 /-- The Yang–Baxter equation with a multiplicative parameter, in braid form (§1.1). -/
 def IsYangBaxterFamily (S : G → Module.End R (V ⊗[R] V)) : Prop :=
-  ∀ x y, leg₁₂ (S x) * leg₂₃ (S (x * y)) * leg₁₂ (S y) =
-    leg₂₃ (S y) * leg₁₂ (S (x * y)) * leg₂₃ (S x)
+  ∀ x y, rTensorMid (S x) * lTensorMid (S (x * y)) * rTensorMid (S y) =
+    lTensorMid (S y) * rTensorMid (S (x * y)) * lTensorMid (S x)
+
+/-- A constant family satisfies the equation with a parameter iff its value satisfies the constant
+equation (§1.1). -/
+theorem isYangBaxterFamily_const_iff (B : Module.End R (V ⊗[R] V)) :
+    IsYangBaxterFamily (fun _ : G ↦ B) ↔ YangBaxterEquation B := by
+  sorry
 
 /-- Inversion of a family of invertible operators (§1.1). -/
 theorem IsYangBaxterFamily.inv {S : G → (Module.End R (V ⊗[R] V))ˣ}
