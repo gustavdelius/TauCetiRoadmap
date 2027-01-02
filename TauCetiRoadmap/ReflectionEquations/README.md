@@ -119,7 +119,7 @@ $x_0^2=p$, and *unitary* if $K(p/x)K(x)$ is a scalar for all $x$.
 $\check R(p/y^2)(K(p/y)K(y))_ 2=(K(y)K(p/y))_ 2\check R(p/y^2)$, which holds if $K$ is unitary and $K(p/y)$ commutes with $K(y)$.
 
 **Check.** $K=1$ satisfies (1.1) iff $\check R(x/y)$ commutes with $\check R(xy/p)$. This holds for the
-family of TrigonometricRMatrices §1.3.
+family of TrigonometricRMatrices §1.4, whose values are combinations of $T$ and the identity.
 
 ### 1.2 Diagonal solutions for Jimbo's R-matrix
 
@@ -162,7 +162,7 @@ consecutive ratios $\rho_\xi$ and $\rho_{1/(\xi p)}$ for some $\xi\in \mathbb F^
 (De Vega–González-Ruiz 1993 for two blocks, in other conventions. The separated form and the classification are
 derived here.)
 
-*Needs:* TrigonometricRMatrices §1.4; §1.1.
+*Needs:* TrigonometricRMatrices §§1.4, 2.7; §1.1.
 
 **Check.** For $K=1$, $\alpha=x\beta$ and both sides of the separated form vanish.
 
@@ -216,7 +216,7 @@ For the family of TrigonometricRMatrices §1.4, prove that $K^+=\mathrm{diag}(1,
 
 (Sklyanin 1988 for families with more symmetry; the form (1.6) is derived here.)
 
-*Needs:* TrigonometricRMatrices §§1.4–1.5, 1.7; §§1.1–1.3.
+*Needs:* TrigonometricRMatrices §§1.4–1.5, 1.7, 2.7; §§1.1–1.3.
 
 **Check.** For $N=2$, two sites and generic parameters, the operators $t(x)$ do not commute if $K^+$ is replaced by the
 identity.
@@ -565,7 +565,8 @@ Paths are relative to `TauCeti/`.
 ### From TrigonometricRMatrices
 
 - §§1.1–1.2: the Yang–Baxter equation for families of modules and its matrix form, for §1.1.
-- §§1.4–1.5: Jimbo's R-matrix, the partial transposes and the crossing relation, for §§1.2, 1.4 and 3.2.
+- §§1.4–1.5: Jimbo's R-matrix, the partial transposes and the crossing relation, for §§1.2, 1.4 and 3.2. Its Yang–Baxter
+  equation is proved in §2.7 there.
 - §1.7: the partial trace and monodromy operators, for §§1.3–1.4.
 - §§2.1–2.3: the algebra $U'$, its Hopf structure, its triangular decomposition and the presentation of $U'^+$, for §§2.2–2.5.
 - §§2.4–2.5: affine matrices, the twist $M(t)$, and modules of type 1 with the identity $\sum_ia_id_i\mu_i=0$ for their weights, for §§2.5–2.6.
