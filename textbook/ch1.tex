@@ -1,0 +1,286 @@
+\chapter{The Yang--Baxter equation}\label{ch:ybe}
+
+\section{Factorised scattering}
+
+Consider particles that move on a line. Each particle carries an internal state, a vector in a space $V$,
+and a rapidity. In an integrable model there are infinitely many conserved charges, and they force two
+things. The set of rapidities is the same before and after a collision, so particles are only exchanged.
+And a collision of several particles is a sequence of collisions of two.
+
+Let $\Rc(u)$ be the operator on $V\ot V$ that describes the collision of two particles whose
+(multiplicative) rapidities have the ratio $u$. Three particles can collide in two orders, which differ by
+moving one world line across the intersection point of the other two (Figure~\ref{fig:ybe}). Because of
+the conserved charges, the result must be the same. This consistency condition is the Yang--Baxter
+equation.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,line width=0.8pt]
+  \draw (0,0) -- (3,3);
+  \draw (3,0) -- (0,3);
+  \draw (0.9,0) -- (0.9,3);
+  \node at (3.9,1.5) {$=$};
+  \begin{scope}[xshift=4.8cm]
+  \draw (0,0) -- (3,3);
+  \draw (3,0) -- (0,3);
+  \draw (2.1,0) -- (2.1,3);
+  \end{scope}
+\end{tikzpicture}
+\caption{The Yang--Baxter equation. Each crossing is an operator $\Rc$ that exchanges two neighbouring
+particles. The two pictures are the two sides of \eqref{eq:ybe}, read from bottom to top.}\label{fig:ybe}
+\end{figure}
+
+The same equation appears in statistical mechanics. There $\Rc(u)$ is the matrix of Boltzmann weights of a
+vertex of a two-dimensional lattice model, and the equation implies that the row-to-row transfer matrices
+commute for different values of the parameter (Chapter~\ref{ch:transfer}). This is Baxter's route to exact solutions.
+
+\section{Yang--Baxter families}
+
+Throughout Part I, $R$ is a commutative ring and all modules are $R$-modules.
+
+\begin{definition}\label{def:ybfamily}
+Let $G$ be a commutative group, written multiplicatively, and let $V$ be a module. A \emph{Yang--Baxter
+family} on $V$ is a map $\Rc:G\to\End(V\ot V)$ such that
+\begin{equation}\label{eq:ybe}
+\Rc_{12}(x)\,\Rc_{23}(xy)\,\Rc_{12}(y)=\Rc_{23}(y)\,\Rc_{12}(xy)\,\Rc_{23}(x)
+\end{equation}
+on $V\ot V\ot V$, for all $x,y\in G$. The argument is called the \emph{spectral parameter}.
+\end{definition}
+
+We also use the definition for a map that is defined only on a subset of $G$. Then \eqref{eq:ybe} is
+required whenever the three arguments $x$, $y$ and $xy$ lie in the subset. This is needed because
+R-matrices are often normalised by dividing by a function with zeros.
+
+Equation \eqref{eq:ybe} is the \emph{braid form} of the Yang--Baxter equation. To see why the arguments
+are $x$, $xy$ and $y$, it is best to pass to a more general setting, in which the parameter labels the
+module and not the operator.
+
+\begin{definition}\label{def:ybmodules}
+Let $(V_s)_{s\in S}$ be a family of modules with operators
+\[
+\Rc_{st}:V_s\ot V_t\to V_t\ot V_s\qquad(s,t\in S).
+\]
+The family satisfies the Yang--Baxter equation if, for all $r,s,t\in S$,
+\begin{equation}\label{eq:ybfamily}
+(\Rc_{st}\ot1)(1\ot\Rc_{rt})(\Rc_{rs}\ot1)=(1\ot\Rc_{rs})(\Rc_{rt}\ot1)(1\ot\Rc_{st})
+\end{equation}
+as maps $V_r\ot V_s\ot V_t\to V_t\ot V_s\ot V_r$.
+\end{definition}
+
+Both sides of \eqref{eq:ybfamily} reverse the order of the three factors. On the left the particles $r$ and
+$s$ are exchanged first, on the right $s$ and $t$. In physical terms $V_s$ is the space of states of a
+particle with rapidity $s$, and $\Rc_{st}$ is the two-particle S-matrix.
+
+\begin{proposition}\label{prop:family}
+Let $\Rc:G\to\End(V\ot V)$ be a map, and put $V_s=V$ and $\Rc_{st}=\Rc(s/t)$ for $s,t\in G$. This family
+satisfies \eqref{eq:ybfamily} if and only if $\Rc$ satisfies \eqref{eq:ybe}.
+\end{proposition}
+
+\begin{proof}
+With $x=s/t$ and $y=r/s$ we have $xy=r/t$. The left side of \eqref{eq:ybfamily} is then
+$\Rc_{12}(x)\Rc_{23}(xy)\Rc_{12}(y)$ and the right side is $\Rc_{23}(y)\Rc_{12}(xy)\Rc_{23}(x)$. Every pair
+$(x,y)$ arises in this way.
+\end{proof}
+
+So the R-matrix depends on the ratio of two rapidities, and the middle factor in \eqref{eq:ybe}, which
+exchanges the first particle with the third, has the product of the other two arguments.
+
+\begin{definition}
+An operator $B$ on $V\ot V$ satisfies the \emph{constant Yang--Baxter equation} if
+\[
+B_{12}B_{23}B_{12}=B_{23}B_{12}B_{23}.
+\]
+\end{definition}
+
+This is the braid relation. A constant map $G\to\End(V\ot V)$ is a Yang--Baxter family if and only if its
+value satisfies the constant equation. Solutions of the constant equation give representations of the
+braid groups. One of them, Jimbo's operator $T$, is the starting point of Chapter~\ref{ch:graph}: it is
+the value at infinity of a solution with a spectral parameter, and it determines that solution.
+
+\begin{example}
+The flip $P$ satisfies the constant equation: both sides send $v_1\ot v_2\ot v_3$ to $v_3\ot v_2\ot v_1$.
+\end{example}
+
+\begin{example}\label{ex:notybe}
+The equation is a strong condition even on operators close to the identity. On $V=R^2$ let
+$X=E_{00}\ot E_{11}$ and $B=1+X$. Then $X_{12}X_{23}=0=X_{23}X_{12}$, because
+$E_{11}E_{00}=0=E_{00}E_{11}$ in the middle factor, and $X^2=X$. One finds
+\[
+B_{12}B_{23}B_{12}=1+3X_{12}+X_{23},\qquad B_{23}B_{12}B_{23}=1+X_{12}+3X_{23}.
+\]
+So $B$ satisfies the constant equation if and only if $2=0$ in $R$.
+\end{example}
+
+\section{Operations on solutions}\label{sec:operations}
+
+New solutions are obtained from old ones by a few simple operations. They will be used constantly, and
+they account for most of the differences between the R-matrices found in the literature.
+
+\begin{proposition}\label{prop:operations}
+Let $\Rc$ be a Yang--Baxter family on $V$ with group $G$. The following are Yang--Baxter families.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $x\mapsto\varphi(x)\Rc(x)$, for any function $\varphi:G\to R$.
+\item $x'\mapsto\Rc(\gamma(x'))$, for a group homomorphism $\gamma:G'\to G$.
+\item $x\mapsto(g\ot g)\Rc(x)(g\ot g)^{-1}$, for an automorphism $g$ of $V$.
+\item $x\mapsto P\Rc(x)P$.
+\item $x\mapsto\Rc(x^{-1})^{-1}$, if all values are invertible.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (a), both sides of \eqref{eq:ybe} are multiplied by $\varphi(x)\varphi(xy)\varphi(y)$. Parts (b) and
+(c) are clear. For (d), conjugate \eqref{eq:ybe} by the operator that reverses the three factors. It
+exchanges $X_{12}$ with $(PXP)_{23}$, so it turns \eqref{eq:ybe} for $\Rc$ into \eqref{eq:ybe} for
+$P\Rc P$ with $x$ and $y$ exchanged. For (e), invert both sides of \eqref{eq:ybe} and then replace $x,y$ by
+$y^{-1},x^{-1}$.
+\end{proof}
+
+The next operation is less obvious. It is called a \emph{change of gradation}, for reasons that will
+become clear in Section~\ref{sec:spectral}.
+
+\begin{proposition}\label{prop:gradation}
+Let $g:G\to\operatorname{Aut}(V)$ be a group homomorphism such that $g(z)\ot g(z)$ commutes with
+$\Rc(x)$ for all $x,z\in G$. Then
+\[
+\Rc^{g}(x)=(1\ot g(x)^{-1})\,\Rc(x)\,(g(x)\ot1)
+\]
+is a Yang--Baxter family.
+\end{proposition}
+
+\begin{proof}
+The operators $g(z)$ commute with each other, because $G$ is commutative. Write $g_i(z)$ for $g(z)$ acting
+in the $i$th factor. The hypothesis gives $g_2(z)\Rc_{12}(x)=g_1(z)^{-1}\Rc_{12}(x)g_1(z)g_2(z)$, and the
+same with the indices $2,3$. With these rules and $g(xy)=g(x)g(y)$, all factors $g$ can be moved to the
+outside. Both sides of \eqref{eq:ybe} for $\Rc^g$ become
+\[
+g_2(x)^{-1}g_3(xy)^{-1}\,\bigl(\,\cdots\bigr)\,g_1(xy)g_2(x),
+\]
+where the dots stand for the corresponding side of \eqref{eq:ybe} for $\Rc$.
+\end{proof}
+
+\section{The matrix form}\label{sec:matrixform}
+
+In the physics literature the Yang--Baxter equation is usually written for operators that do not exchange
+the factors. Put
+\[
+R(x)=P\Rc(x),\qquad R'(x)=\Rc(x)P .
+\]
+Then $R'(x)=PR(x)P=R_{21}(x)$. We write $R_{13}$ for the operator on $V\ot V\ot V$ that acts in the first
+and third factor.
+
+\begin{proposition}\label{prop:matrixform}
+The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Rc$ satisfies \eqref{eq:ybe}.
+\item $R=P\Rc$ satisfies, for all $x,y$,
+\begin{equation}\label{eq:ybematrix}
+R_{12}(x/y)\,R_{13}(x)\,R_{23}(y)=R_{23}(y)\,R_{13}(x)\,R_{12}(x/y).
+\end{equation}
+\item $R'=\Rc P$ satisfies \eqref{eq:ybematrix}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Substitute $\Rc=PR$ in \eqref{eq:ybe} and move the flips to the left with the rules
+$X_{12}P_{23}=P_{23}X_{13}$, $X_{13}P_{12}=P_{12}X_{23}$ and $X_{23}P_{12}=P_{12}X_{13}$. The two
+sides become
+\[
+P_{12}P_{23}P_{12}\,R_{23}(x)R_{13}(xy)R_{12}(y)\qquad\text{and}\qquad
+P_{23}P_{12}P_{23}\,R_{12}(y)R_{13}(xy)R_{23}(x).
+\]
+The products of flips agree, so \eqref{eq:ybe} is equivalent to
+\[
+R_{23}(x)R_{13}(xy)R_{12}(y)=R_{12}(y)R_{13}(xy)R_{23}(x).
+\]
+This is \eqref{eq:ybematrix} with $(xy,x)$ in place of $(x,y)$. For $R'$, apply the result to the family
+$P\Rc P$, which satisfies \eqref{eq:ybe} by Proposition~\ref{prop:operations}(d) and has $P(P\Rc P)=R'$.
+\end{proof}
+
+In \eqref{eq:ybematrix} the three spaces carry the parameters $x$, $y$ and $1$, and each R-matrix depends
+on the ratio of the parameters of the two spaces on which it acts. One may of course give the third space
+a parameter $z$ and write $R_{12}(x/y)R_{13}(x/z)R_{23}(y/z)=R_{23}(y/z)R_{13}(x/z)R_{12}(x/y)$.
+
+\begin{example}
+For $\Rc=P$ the matrix form is $R=1$. The trivial solution of \eqref{eq:ybematrix} corresponds to free
+particles that pass through each other.
+\end{example}
+
+\section{Unitarity and regularity}\label{sec:unitarity}
+
+\begin{definition}
+A Yang--Baxter family $\Rc$ is \emph{regular} if $\Rc(1)$ is a unit of $R$ times the identity. It is
+\emph{unitary with factor} $\varphi$ if
+\[
+\Rc(x)\,\Rc(x^{-1})=\varphi(x)
+\]
+for a function $\varphi:G\to R$, where the right side is a multiple of the identity.
+\end{definition}
+
+Unitarity says that exchanging two particles twice gives back the original state, up to a factor that can
+be removed by normalising the R-matrix where $\varphi$ is invertible. Regularity says that two particles
+of equal rapidity do not interact. In the matrix form it reads $R(1)=\rho P$. It is the property that
+produces local Hamiltonians from transfer matrices (Section~\ref{sec:transfer}).
+
+\begin{proposition}\label{prop:unitarity}
+Let $\Rc$ be unitary with factor $\varphi$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $V\ot V$ is a faithful module and $R$ is reduced, then $\varphi(x)=\varphi(x^{-1})$.
+\item If $V$ is finite, free and nonzero, then $\Rc(x)$ and $\Rc(x^{-1})$ are both invertible if and only
+if $\varphi(x)$ is a unit.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Write $\varphi=\varphi(x)$ and $\varphi'=\varphi(x^{-1})$, so that $\Rc(x^{-1})\Rc(x)=\varphi'$.
+Bracket the product $\Rc(x)\Rc(x^{-1})\Rc(x)\Rc(x^{-1})$ in two ways:
+\[
+\bigl(\Rc(x)\Rc(x^{-1})\bigr)\bigl(\Rc(x)\Rc(x^{-1})\bigr)=\varphi^2,\qquad
+\Rc(x)\bigl(\Rc(x^{-1})\Rc(x)\bigr)\Rc(x^{-1})=\varphi'\varphi .
+\]
+So $\varphi^2=\varphi\varphi'$, and in the same way $\varphi'^2=\varphi\varphi'$. Hence $(\varphi-\varphi')^2=0$ as an operator on
+$V\ot V$, so as an element of $R$ because the module is faithful, and $\varphi=\varphi'$ because $R$ is
+reduced.
+
+(b) If $\varphi(x)$ is a unit, then $\Rc(x)$ has a right inverse. For an endomorphism of a finite free
+module this implies that it is invertible, and then so is $\Rc(x^{-1})=\varphi(x)\Rc(x)^{-1}$. Conversely,
+if both are invertible then $\varphi(x)$ is an invertible multiple of the identity on a nonzero free
+module, hence a unit.
+\end{proof}
+
+Under the operations of Section~\ref{sec:operations} the factor changes in the obvious way. Multiplication
+by a function $\psi$ replaces $\varphi(x)$ by $\psi(x)\psi(x^{-1})\varphi(x)$. Conjugations do not change
+it. The inverse family $\Rc(x^{-1})^{-1}$ has the factor $\varphi(x^{-1})^{-1}$. A change of gradation does not
+change it, because
+$\Rc^g(x)\Rc^g(x^{-1})=g_2(x)^{-1}\Rc(x)\,g_1(x)g_2(x)\,\Rc(x^{-1})g_1(x)^{-1}
+=g_2(x)^{-1}\,\Rc(x)\Rc(x^{-1})\,g_2(x)=\varphi(x)$.
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Verify the two products in Example~\ref{ex:notybe}.
+\end{exercise}
+
+\begin{exercise}
+Show that a regular Yang--Baxter family satisfies \eqref{eq:ybe} trivially at $x=1$ and at $y=1$. What
+does the equation say at $xy=1$ for a unitary family?
+\end{exercise}
+
+\begin{exercise}
+Let $\Rc$ be a Yang--Baxter family and let $g$ be as in Proposition~\ref{prop:gradation}. Carry out the
+proof of that proposition in full.
+\end{exercise}
+
+\begin{exercise}
+Write equation \eqref{eq:ybfamily} in the matrix form, for operators $R_{st}=P\Rc_{st}:V_s\ot V_t\to V_s\ot
+V_t$, and show that it becomes $R_{rs}R_{rt}R_{st}=R_{st}R_{rt}R_{rs}$ with suitable legs.
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+
+The equation goes back to McGuire and Yang for particles with a $\delta$-interaction and to Baxter for the
+eight-vertex model. The formulation for families of modules is the natural one from the point of view of
+quantum groups, where $V_s$ is a module depending on a parameter. The statements of this chapter are
+elementary. Their formulation over a commutative ring, and on subsets of the group, follows the roadmap
+\texttt{TrigonometricRMatrices}, \S\S1.1--1.2.

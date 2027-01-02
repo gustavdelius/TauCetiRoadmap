@@ -1,0 +1,242 @@
+\chapter{The algebra \texorpdfstring{$U'_q(A)$}{U'q(A)}}\label{ch:algebra}
+
+In Part I the R-matrix was found as the solution of an exchange problem for two matrices $X$ and $Y$ that
+were given without explanation. They come from an algebra of symmetries. The R-matrix commutes with this
+algebra, and it is determined by this property up to a factor. The algebra is a \emph{quantum affine algebra}. In this part
+we construct it, study its modules, and show in Chapter~\ref{ch:vector} that Jimbo's R-matrix is the
+unique intertwiner between tensor products of its vector modules.
+
+In physics these algebras appear as the algebras of non-local conserved charges of the sine-Gordon and
+affine Toda field theories, and as the symmetry algebras of the XXZ chain and the six-vertex model in the
+infinite volume.
+
+\section{Two versions of a quantum affine algebra}
+
+The quantised enveloping algebra $U_q(\mathfrak g)$ of a Kac--Moody algebra $\mathfrak g$ has generators
+$e_i$, $f_i$ for the nodes $i$ of the Dynkin diagram, and generators $K_h$ for the elements $h$ of a
+lattice in the Cartan subalgebra. For the representation theory of highest weight modules one needs the
+simple roots to be linearly independent functions on this lattice. If the Cartan matrix $A$ is singular,
+as it is for affine algebras, this forces the lattice to be larger than the span of the simple coroots
+$h_i$. For an affine algebra one adds a derivation $d$, which measures the degree in the loop parameter.
+
+The modules that carry R-matrices are of a different kind. They are finite-dimensional, and on them the
+simple roots are \emph{not} independent: there is a relation between them, which expresses that the
+imaginary root $\delta$ acts trivially. The derivation cannot act on such a module. The right algebra
+for them has only the generators $k_i=K_{d_ih_i}$ that belong to the coroots. It is the quantisation of
+the derived algebra $[\mathfrak g,\mathfrak g]$, and it is called the quantum affine algebra
+\emph{without derivation}. We denote it by $\U=U'_q(A)$ and define it for every symmetrisable generalised
+Cartan matrix, affine or not.
+
+\section{Definition}
+
+Let $A=(a_{ij})_{i,j\in I}$ be a symmetrisable generalised Cartan matrix on a finite set $I$: the entries are
+integers, $a_{ii}=2$, $a_{ij}\leq0$ for $i\neq j$, and there are positive integers $d_i$ with
+$d_ia_{ij}=d_ja_{ji}$. Let $\F$ be a field and $q\in\F$ nonzero and not a root of unity, and put
+$q_i=q^{d_i}$.
+
+\begin{definition}\label{def:U}
+$\U=U'_q(A)$ is the $\F$-algebra with generators $e_i$, $f_i$, $k_i^{\pm1}$ for $i\in I$ and the relations
+\begin{gather}
+k_ik_i^{-1}=k_i^{-1}k_i=1,\qquad k_ik_j=k_jk_i,\label{eq:rel-k}\\
+k_ie_jk_i^{-1}=q_i^{a_{ij}}e_j,\qquad k_if_jk_i^{-1}=q_i^{-a_{ij}}f_j,\label{eq:rel-ke}\\
+e_if_j-f_je_i=\delta_{ij}\,\frac{k_i-k_i^{-1}}{q_i-q_i^{-1}},\label{eq:rel-ef}\\
+F_{ij}(e_i,e_j)=0,\qquad F_{ij}(f_i,f_j)=0\qquad(i\neq j),\label{eq:rel-serre}
+\end{gather}
+where $F_{ij}$ is the \emph{quantum Serre polynomial}: with $m=1-a_{ij}$,
+\begin{equation}\label{eq:serre}
+F_{ij}(X,Y)=\sum_{r=0}^m(-1)^r\binom mr_{q_i}X^{m-r}\,Y\,X^r .
+\end{equation}
+\end{definition}
+
+The factor $q_i^{a_{ij}}=q^{d_ia_{ij}}$ in \eqref{eq:rel-ke} is symmetric in $i$ and $j$. For $a_{ij}=0$
+the Serre relation says that $e_i$ and $e_j$ commute. For $a_{ij}=-1$ it is
+$e_i^2e_j-(q_i+q_i^{-1})e_ie_je_i+e_je_i^2=0$.
+
+\begin{example}\label{ex:a11}
+The matrix of type $A_1^{(1)}$ is $\left(\begin{smallmatrix}2&-2\\-2&2\end{smallmatrix}\right)$ on
+$I=\{0,1\}$, with $d_0=d_1=1$. It is singular. The Serre relations are cubic,
+\[
+e_0^3e_1-[3]\,e_0^2e_1e_0+[3]\,e_0e_1e_0^2-e_1e_0^3=0,
+\]
+with $[3]=q^2+1+q^{-2}$, and the same with $0$ and $1$ exchanged and for the $f_i$. The algebra
+$U'_q(A_1^{(1)})$ is the quantum affine algebra $U'_q(\widehat{\mathfrak{sl}}_2)$ of the XXZ chain.
+\end{example}
+
+Three structures are immediate from the definition.
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Rescaling.] For $t=(t_i)\in(\F^\times)^I$ there is an automorphism of $\U$ with
+\begin{equation}\label{eq:rescale}
+e_i\mapsto t_ie_i,\qquad f_i\mapsto t_i^{-1}f_i,\qquad k_i\mapsto k_i .
+\end{equation}
+All relations are homogeneous under it. These automorphisms will carry the spectral parameter.
+\item[Grading.] $\U$ is graded by $\Z^I$, with $e_i$ in degree $\alpha_i$, the $i$th basis vector, $f_i$
+in degree $-\alpha_i$ and $k_i$ in degree $0$. The \emph{height} of a degree $\sum n_i\alpha_i$ is
+$\sum n_i$.
+\item[Rank one.] For each $i$ the elements $e_i,f_i,k_i^{\pm1}$ satisfy the relations of
+$U_{q_i}(\mathfrak{sl}_2)$. So every $\U$-module is a module over $U_{q_i}(\mathfrak{sl}_2)$, in $|I|$
+different ways.
+\end{description}
+
+\section{The Hopf algebra structure}\label{sec:hopf}
+
+A Hopf algebra structure is what allows one to form tensor products and duals of modules. For a
+physicist, the coproduct is the rule by which a symmetry generator acts on a state of two particles.
+
+\begin{theorem}\label{thm:hopf}
+$\U$ is a Hopf algebra with the coproduct, counit and antipode
+\begin{align*}
+\Delta(e_i)&=e_i\ot1+k_i\ot e_i,& \varepsilon(e_i)&=0,& S(e_i)&=-k_i^{-1}e_i,\\
+\Delta(f_i)&=f_i\ot k_i^{-1}+1\ot f_i,& \varepsilon(f_i)&=0,& S(f_i)&=-f_ik_i,\\
+\Delta(k_i)&=k_i\ot k_i,& \varepsilon(k_i)&=1,& S(k_i)&=k_i^{-1}.
+\end{align*}
+The antipode is bijective, and
+\begin{equation}\label{eq:s2}
+S^2(e_i)=q_i^{-2}\,e_i,\qquad S^2(f_i)=q_i^2\,f_i,\qquad S^2(k_i)=k_i .
+\end{equation}
+\end{theorem}
+
+\begin{proof}[On the proof]
+One has to check that $\Delta$, $\varepsilon$ and $S$ respect the relations
+\eqref{eq:rel-k}--\eqref{eq:rel-serre}, and the axioms on the generators. We show the most instructive
+case, the relation \eqref{eq:rel-ef} with $i=j$, and drop the index. The product
+$\Delta(e)\Delta(f)-\Delta(f)\Delta(e)$ is
+\[
+[e,f]\ot k^{-1}+k\ot[e,f]+kf\ot ek^{-1}-fk\ot k^{-1}e .
+\]
+By \eqref{eq:rel-ke}, $kf=q^{-2}fk$ and $ek^{-1}=q^2k^{-1}e$ with $q=q_i$, so the last two terms cancel,
+and the rest is
+$\bigl((k-k^{-1})\ot k^{-1}+k\ot(k-k^{-1})\bigr)/(q-q^{-1})=(k\ot k-k^{-1}\ot k^{-1})/(q-q^{-1})$, as
+required. The Serre relations are the laborious part. They are the same computation as for the quantised
+enveloping algebra on a full lattice, because only the elements $k_i$ enter. For the antipode, for example,
+$S(e)\cdot1+S(k)\,e=-k^{-1}e+k^{-1}e=0=\varepsilon(e)$. Finally
+$S^2(e)=S(-k^{-1}e)=-S(e)S(k^{-1})=k^{-1}e\,k=q^{-2}e$.
+\end{proof}
+
+\begin{warning}
+$S(e_i)=-k_i^{-1}e_i$ is not $-e_ik_i^{-1}$. The two differ by the factor $q_i^2$. With the opposite
+coproduct the antipode is the inverse of ours, and its formulas look similar. This is a common source of
+errors in the factors $q^{\pm2N}$ of Chapter~\ref{ch:vector}.
+\end{warning}
+
+\subsection*{Tensor products and duals}
+
+If $M$ and $M'$ are $\U$-modules, then $M\ot M'$ is one, with $u$ acting as $\Delta(u)$. So
+\[
+e_i(m\ot m')=e_im\ot m'+k_im\ot e_im',\qquad f_i(m\ot m')=f_im\ot k_i^{-1}m'+m\ot f_im' .
+\]
+For $q=1$ and $k_i=1$ this is the usual additive rule for a symmetry generator. The factors $k_i$ make the
+coproduct non-commutative: $M\ot M'$ and $M'\ot M$ are different modules on the same space after a flip,
+and the flip is in general not an isomorphism between them. An isomorphism $M\ot M'\to M'\ot M$, if there
+is one, is an R-matrix in braid form.
+
+The \emph{left dual} of a finite-dimensional module $M$ is the dual space $M^*$ on which $u$ acts by the
+transpose of $S(u)$. The evaluation $M^*\ot M\to\F$ is then a homomorphism of modules. The double dual
+$M^{**}$ is the space $M$ on which $u$ acts as $S^2(u)$. By \eqref{eq:s2} this is the twist of $M$ by the
+rescaling automorphism \eqref{eq:rescale} with $t_i=q_i^{-2}$.
+
+\begin{remark}\label{rem:s2}
+In the quantised enveloping algebra of a simple Lie algebra, $S^2$ is conjugation by an element of the
+torus, and so $M^{**}\cong M$. In $\U$ this need not be so. A monomial $\prod_jk_j^{m_j}$ that conjugates
+$e_i$ to $q_i^{-2}e_i$ for all $i$ would need $\sum_jm_jd_ja_{ji}=-2d_i$, that is $\sum_ja_{ij}m_j=-2$ for
+all $i$. For the cyclic matrix of type $A_{N-1}^{(1)}$ the columns sum to zero, and summing these
+equations over $i$ gives $0=-2N$. So $M^{**}$ and $M$ are in general not isomorphic for affine $A$. We
+shall see that the double dual shifts the spectral parameter. This is the origin of the shift
+$u\mapsto q^{2N}u$ and of the matrix $D$ in the crossing relation \eqref{eq:crossing}.
+\end{remark}
+
+\subsection*{The opposite coproduct}\label{sec:opposite}
+
+Many papers use the coproduct $\Delta^{\mathrm{op}}=P\circ\Delta$, that is,
+$\Delta^{\mathrm{op}}(e_i)=e_i\ot k_i+1\ot e_i$ and so on. Write $M\ot^{\mathrm{op}}M'$ for the tensor
+product with this coproduct. The flip is an isomorphism of modules
+\[
+P:M\ot^{\mathrm{op}}M'\ \xrightarrow{\ \sim\ }\ M'\ot M .
+\]
+So passing to the opposite coproduct exchanges the two factors of every tensor product. If
+$\Rc_{st}:M_s\ot M_t\to M_t\ot M_s$ are intertwiners for $\Delta$, then the intertwiners
+$M_s\ot^{\mathrm{op}}M_t\to M_t\ot^{\mathrm{op}}M_s$ for $\Delta^{\mathrm{op}}$ are
+\begin{equation}\label{eq:opposite}
+P\,\Rc_{ts}\,P ,
+\end{equation}
+with the indices exchanged. For a family depending on a ratio, $\Rc(u)$ is replaced by
+$P\Rc(u^{-1})P$, not by $P\Rc(u)P$. Left coideals (Chapter~\ref{ch:coideal}) become right coideals.
+
+\section{The triangular decomposition}\label{sec:triangular}
+
+To work with $\U$ one needs to know its size: that the relations do not collapse it, and that it has a
+basis of the expected form. Let $\Up$, $\Um$ and $\Uz$ be the subalgebras generated by the $e_i$, by the
+$f_i$, and by the $k_i^{\pm1}$.
+
+\begin{theorem}[Triangular decomposition]\label{thm:triangular}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Multiplication is an isomorphism of vector spaces $\Um\ot\Uz\ot\Up\to\U$.
+\item The monomials $\prod_ik_i^{n_i}$, $n\in\Z^I$, are a basis of $\Uz$. So $\Uz$ is the algebra of
+Laurent polynomials $\F[k_i^{\pm1}:i\in I]$, the group algebra of $\Z^I$.
+\item $\Up$ is the algebra with generators $e_i$ and the relations $F_{ij}(e_i,e_j)=0$, and similarly
+$\Um$. Their graded pieces are finite-dimensional.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Outline of the proof]
+The relations \eqref{eq:rel-ke} and \eqref{eq:rel-ef} allow one to bring every product of generators into
+the order $f\cdots k\cdots e$. So multiplication from the tensor product of the three algebras
+\emph{presented} by the respective relations is surjective. For injectivity one compares with the
+quantised enveloping algebra $U_q(D)$ of a Cartan datum $D$ on a full lattice, with the same matrix $A$:
+a pair of lattices in perfect duality that contain linearly independent simple roots and coroots. Such a
+datum exists for every $A$. There is a homomorphism of Hopf algebras
+\[
+\U\to U_q(D),\qquad e_i\mapsto e_i,\quad f_i\mapsto f_i,\quad k_i\mapsto K_{d_ih_i}.
+\]
+For $U_q(D)$ the triangular decomposition and the presentation of the positive part by the Serre
+relations are known. The elements $d_ih_i$ are linearly independent in the lattice, because the coroots
+are, so the monomials in the $K_{d_ih_i}$ are linearly independent. Hence the composition of the
+surjection above with the map to $U_q(D)$ is injective, and this proves all three statements.
+\end{proof}
+
+\begin{corollary}\label{cor:embedding}
+The homomorphism $\U\to U_q(D)$ is injective. Its image is the subalgebra generated by the $e_i$, $f_i$
+and $K_{d_ih_i}^{\pm1}$.
+\end{corollary}
+
+So $\U$ can be thought of as a subalgebra of the larger algebra. Note however that a module over $\U$ is
+in general not the restriction of a module over $U_q(D)$ on which the torus acts diagonally. The modules
+of Chapter~\ref{ch:vector} are not (Remark~\ref{rem:notrestriction}). If $A$ is invertible over $\Z$ and $d_i=1$, and the
+lattice of $D$ is spanned by the $h_i$, the map is an isomorphism, and nothing is new. The difference
+between the two algebras is a feature of singular Cartan matrices.
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Write out the Serre relation \eqref{eq:serre} for $a_{ij}=-1$ and for $a_{ij}=-2$, and confirm the
+relation in Example~\ref{ex:a11}.
+\end{exercise}
+
+\begin{exercise}
+Check that $\Delta$ respects the relation $k_ie_jk_i^{-1}=q_i^{a_{ij}}e_j$, and that
+$\Delta(e_i)$ and $\Delta(f_j)$ commute for $i\neq j$.
+\end{exercise}
+
+\begin{exercise}
+Verify the antipode axiom $\sum S(u_{(1)})u_{(2)}=\varepsilon(u)=\sum u_{(1)}S(u_{(2)})$ for $u=f_i$.
+Show that $S^2(f_i)=q_i^2f_i$.
+\end{exercise}
+
+\begin{exercise}
+Show that the flip is an isomorphism $M\ot^{\mathrm{op}}M'\to M'\ot M$, and deduce \eqref{eq:opposite}.
+\end{exercise}
+
+\begin{exercise}
+Let $A$ be the Cartan matrix of $\mathfrak{sl}_3$. Find the monomial in $k_1,k_2$ whose conjugation is
+$S^2$. Why does the argument of Remark~\ref{rem:s2} not apply?
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+
+Quantised enveloping algebras were introduced by Drinfeld and Jimbo. The algebra without derivation is
+standard in the theory of finite-dimensional representations of quantum affine algebras, but it is
+usually defined only in the affine case and as a subalgebra. The definition by generators and relations
+for every symmetrisable matrix, and the deduction of Theorem~\ref{thm:triangular} from the algebra on a
+full lattice, follow the roadmap (\S\S2.1--2.3). The coproduct is that of the Tau Ceti library.

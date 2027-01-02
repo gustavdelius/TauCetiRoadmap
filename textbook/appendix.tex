@@ -1,0 +1,162 @@
+
+\chapter{Conventions and how to translate them}\label{app:dictionary}
+
+The literature on R-matrices and K-matrices uses many conventions, and a formula copied from one paper
+into the setting of another is usually wrong by a transposition, an inversion of the parameter or a
+power of $q$. This appendix collects the choices made in this book, and for each of them the rule that
+translates to the other choice. The conventions are those of the two roadmaps.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+Choice&This book&The alternative\\
+\midrule
+Spectral parameter&multiplicative, $x\in G$; R-matrix depends on $x/y$&additive,
+$x=e^{\theta}$ or $x=e^{2\theta}$; R-matrix depends on $\theta_1-\theta_2$\\
+Form of the R-matrix&braid form $\Rc:V\ot W\to W\ot V$, and $R=P\Rc$, $R'=\Rc P=R_{21}$&one matrix
+called $R$; it may be any of the three\\
+Gradation&homogeneous: $x$ on node $0$ only, $\Rc(u)$ linear in $u$&principal:
+Proposition~\ref{prop:principal}, with $u=\lambda^N$\\
+Coproduct&$\Delta(e_i)=e_i\ot1+k_i\ot e_i$,\newline$\Delta(f_i)=f_i\ot k_i^{-1}+1\ot f_i$&the
+opposite: $\Rc(u)\mapsto P\Rc(u^{-1})P$, left coideals $\leftrightarrow$ right coideals
+(Section~\ref{sec:hopf})\\
+Torus&$k_i=K_{d_ih_i}$, and $q_i=q^{d_i}$&$k_i=q^{h_i}$ or $q^{h_i/2}$; then $q$ is replaced by
+$q^2$ in places\\
+Cartan matrix&$a_{ij}=\langle\alpha_j,h_i\rangle$, $d_ia_{ij}=d_ja_{ji}$&the transpose\\
+Basis of $\F^N$&$v_0,\dots,v_{N-1}$; $E_{ab}v_b=v_a$; $e_i$ raises the index&$v_1,\dots,v_N$; or $e_i$
+lowers the index, which is the reversal of Proposition~\ref{prop:jimbosym}(b)\\
+Hecke parameter&$T^2=(q-q^{-1})T+1$, eigenvalues $q$, $-q^{-1}$&$T^2=(q-1)T+q$, with $q$ for our $q^2$
+and $T$ for our $qT$\\
+Reflection&$K(x):V(x)\to V(p/x)$, centre $p$, acts on the last factor&$K(\theta)$ with
+$\theta\mapsto-\theta$, that is, $p=1$; or $K$ on the first factor, for right coideals\\
+Boundary generators&$b_i=e_i+c_if_ik_i+s_ik_i$, left coideal&$f_i+c_ie_ik_i^{-1}+s_ik_i^{-1}$ and
+similar forms, right coideals\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Some rules}
+
+\begin{enumerate}[label=\arabic*.]
+\item \emph{Which matrix is it?} Apply the candidate to $v_0\ot v_1$. Our $\Rc(u)$ gives
+$(u-1)\,v_1\ot v_0+\kap\,v_0\ot v_1$. The matrix $R=P\Rc$ gives $(u-1)\,v_0\ot v_1+\kap\,v_1\ot v_0$. If
+the coefficient $u\kap$ appears here instead of $\kap$, the matrix is conjugated by the flip, or the
+basis is reversed, or the parameter is inverted and the matrix rescaled.
+\item \emph{Inversion of the parameter.} $\Rc(u^{-1})$ is proportional to $\Rc(u)^{-1}$, by unitarity.
+So a family in the parameter $u^{-1}$ is, up to a scalar, the inverse family, which satisfies the
+Yang--Baxter equation by Proposition~\ref{prop:operations}.
+\item \emph{Opposite coproduct.} Replace every tensor product by the one with the factors in the
+opposite order, conjugating with flips. See \eqref{eq:opposite}.
+\item \emph{The tensor product graph.} In \cite{DGZ} the coproduct is the opposite of ours, in the
+symmetric form $\Delta(e_i)=e_i\ot q^{h_i/2}+q^{-h_i/2}\ot e_i$, and the spectral parameter $x$ there is
+our $u^{-1}$. The relation $\rho_\nu=\langle a\rangle\,\rho_{\nu'}$ with
+$\langle a\rangle=(1-xq^a)/(x-q^a)$ and $a=(C(\nu')-C(\nu))/2$ is our edge relation
+\eqref{eq:edgeratio} with $t_\nu/t_{\nu'}=-q^{-a}$. The value $\rho_\nu(0)$ there is our $t_\nu$, the
+value of the intertwiner at $u=\infty$.
+\item \emph{Normalisation of $c$.} The automorphism $e_i\mapsto t_ie_i$, $f_i\mapsto t_i^{-1}f_i$ maps
+$\B$ to $B_{c',s'}$ with $c'_i=t_i^{-2}c_i$ and $s'_i=t_i^{-1}s_i$. On vector modules of type $A$ it acts
+by a diagonal conjugation and a change of $x$ by the factor $\prod_it_i$. In this way any K-matrix of
+Chapter~\ref{ch:kmatrix} is related to one with $c_i=q^{-1}$, over a field that contains the square roots
+of the $qc_i$. Then $p=1$, and the reflection is $x\mapsto1/x$.
+\item \emph{Additive notation.} With $x=e^{\theta}$ and $p=1$ the reflection equation \eqref{eq:re}
+reads
+$\Rc(\theta-\theta')K_2(\theta)\Rc(\theta+\theta')K_2(\theta')
+=K_2(\theta')\Rc(\theta+\theta')K_2(\theta)\Rc(\theta-\theta')$.
+\end{enumerate}
+
+\chapter{The Lean declarations}\label{app:lean}
+
+The two roadmaps come with files \texttt{Suggested.lean} that state the main definitions and theorems
+in Lean~4, on top of Mathlib and the Tau Ceti library, with the proofs left open. The tables below
+relate the names in these files to the text. The names are suggestions of the roadmaps and may change
+when the material is formalised. All of them live in the namespaces
+\texttt{TrigonometricRMatrices} and \texttt{ReflectionEquations}.
+
+In the Lean files the two-site operators for $V=R^N$ are matrices indexed by pairs,
+\texttt{TwoSite N R}, which is \texttt{Matrix (Fin N × Fin N) (Fin N × Fin N) R}. The algebra $\U$ is
+\texttt{Derived A q}, a quotient of a free algebra, for a symmetrisable datum \texttt{A}. A
+representation is given by the images of the generators in a free algebra, and the statement that a
+matrix intertwines two representations is expressed on generators.
+
+{\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}@{}}
+\toprule
+Lean name&In this book\\
+\midrule
+\endhead
+\multicolumn{2}{@{}l}{\emph{TrigonometricRMatrices}}\\
+\texttt{rTensorMid}, \texttt{lTensorMid}&$X\ot1$ and $1\ot X$ on $V\ot V\ot V$\\
+\texttt{YangBaxterEquation}&the constant Yang--Baxter equation of Chapter~\ref{ch:ybe}\\
+\texttt{IsYangBaxterFamily}&Definition~\ref{def:ybfamily}\\
+\texttt{isYangBaxterFamily\_\allowbreak const\_\allowbreak iff}&a constant family satisfies \eqref{eq:ybe} iff the braid
+relation holds\\
+\texttt{IsYangBaxterFamily.inv}&Proposition~\ref{prop:operations}, inverses\\
+\texttt{spectralSum}&$\sum_\nu\sigma_\nu\pi_\nu$, Section~\ref{sec:exchange}\\
+\texttt{EdgeRel}, \texttt{EdgeRel.symm}&the edge relation \eqref{eq:edge}\\
+\texttt{exchange\_\allowbreak block}&Lemma~\ref{lem:blocks}\\
+\texttt{exchange\_\allowbreak of\_\allowbreak edgeRel}&Theorem~\ref{thm:exchange}\\
+\texttt{chainSolution}&the solution on a chain, Example~\ref{ex:chain}\\
+\texttt{chainSolution\_\allowbreak edgeRel}&Theorem~\ref{thm:tree}(a) for a chain\\
+\texttt{chainSolution\_\allowbreak mul\_\allowbreak swap}, \texttt{chainSolution\_\allowbreak self}&Theorem~\ref{thm:tree}(b), (c) for a chain\\
+\texttt{jimboT}, \texttt{jimboR}, \texttt{flip}&$T$ of \eqref{eq:jimboT}, $\Rc(u)$, and $P$\\
+\texttt{jimboT\_\allowbreak mul\_\allowbreak self}&the quadratic relation for $T$\\
+\texttt{jimboR\_\allowbreak eq}&$\Rc(u)=uT-T^{-1}$, \eqref{eq:spectral}\\
+\texttt{jimboR\_\allowbreak mul\_\allowbreak jimboR\_\allowbreak inv}, \texttt{jimboR\_\allowbreak one}&unitarity and regularity
+\eqref{eq:jimbo-unitary}\\
+\texttt{onFirst}, \texttt{onLast}&$X_{12}$ and $X_{23}$ for matrices\\
+\texttt{jimboR\_\allowbreak yangBaxter}&Theorem~\ref{thm:jimboybe}\\
+\texttt{jimboGenerator\_\allowbreak apply\_\allowbreak eq\_\allowbreak jimboT}&agreement with the Tau Ceti library\\
+\texttt{partialTranspose}&$X^{t_1}$, Section~\ref{sec:transposes}\\
+\texttt{crossing}&Theorem~\ref{thm:crossing}\\
+\texttt{serrePoly}&$F_{ij}$, \eqref{eq:serre}\\
+\texttt{Derived}, \texttt{Derived.e}, \texttt{f}, \texttt{k}, \texttt{kInv}&$\U$ and its
+generators, Definition~\ref{def:U}\\
+\texttt{Derived.comul}, \texttt{counit}&$\Delta$, $\varepsilon$ of Theorem~\ref{thm:hopf}\\
+\texttt{comul\_\allowbreak coassoc}, \texttt{counit\_\allowbreak comul\_\allowbreak left}, \texttt{counit\_\allowbreak comul\_\allowbreak right}&the bialgebra
+axioms\\
+\texttt{exists\_\allowbreak antipode}&the antipode, Theorem~\ref{thm:hopf}\\
+\texttt{exists\_\allowbreak injective\_\allowbreak to\allowbreak Quantized\allowbreak Enveloping\allowbreak Algebra}&Corollary~\ref{cor:embedding}\\
+\texttt{cyclicMatrix}, \texttt{exists\_\allowbreak cyclicDatum}&the matrix of type $A_{N-1}^{(1)}$\\
+\texttt{vectorRep}, \texttt{vectorRep'}&$V(x)$ and $\Vb(x)$, Definition~\ref{def:vector}\\
+\texttt{vectorRep\_\allowbreak rel}, \texttt{vectorRep'\_\allowbreak rel}&they are modules,
+Proposition~\ref{prop:vector}(a)\\
+\texttt{tensorAct}&the action on a tensor product\\
+\texttt{jimboT\_\allowbreak mul\_\allowbreak e\_\allowbreak zero}, \texttt{jimboT\_\allowbreak mul\_\allowbreak f\_\allowbreak zero}&the relations
+\eqref{eq:constant}, Lemma~\ref{lem:constant}(b)\\
+\texttt{intertwines\_\allowbreak iff\_\allowbreak exists\_\allowbreak smul\_\allowbreak jimboR}&Theorem~\ref{thm:intertwiner}\\
+\texttt{mixedR}&$\Rc^{V\Vb}$, \eqref{eq:mixedR}\\
+\texttt{intertwines\_\allowbreak iff\_\allowbreak exists\_\allowbreak smul\_\allowbreak mixedR}&Theorem~\ref{thm:mixed}(b)\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{ReflectionEquations}}\\
+\texttt{IsReflectionSolution}&Definition~\ref{def:re}\\
+\texttt{isReflectionSolution\_\allowbreak diagonal}&Theorem~\ref{thm:diagonal}\\
+\texttt{isReflectionSolution\_\allowbreak diagonal\_\allowbreak three}&the solutions with three blocks,
+Theorem~\ref{thm:classification}(iii)\\
+\texttt{IsLeftCoideal}&left coideal subalgebras, Chapter~\ref{ch:coideal}\\
+\texttt{boundaryGen}, \texttt{boundarySubalgebra}&$b_i$ and $\B$, Definition~\ref{def:B}\\
+\texttt{comul\_\allowbreak boundaryGen}&\eqref{eq:deltab}\\
+\texttt{isLeftCoideal\_\allowbreak boundarySubalgebra}&Proposition~\ref{prop:Bcoideal}\\
+\texttt{serrePoly\_\allowbreak boundaryGen\_\allowbreak of\_\allowbreak cartan\_\allowbreak eq\_\allowbreak zero}, \texttt{\_\allowbreak neg\_\allowbreak one},
+\texttt{\_\allowbreak neg\_\allowbreak two}&the three cases of Theorem~\ref{thm:Brelations}\\
+\texttt{Admissible}&\eqref{eq:admissible}\\
+\texttt{admissible\_\allowbreak iff\_\allowbreak inf\_\allowbreak torus\_\allowbreak eq\_\allowbreak bot}&Theorem~\ref{thm:admissible}, (i)$\Leftrightarrow$(iii)\\
+\texttt{admissible\_\allowbreak cyclic\_\allowbreak iff}&Corollary~\ref{cor:simplylaced} for the cyclic matrix\\
+\texttt{boundaryAct}&the action of $b_i$ in a representation\\
+\texttt{reflectionTwo}&the matrix \eqref{eq:Ktwo}\\
+\texttt{reflectionTwo\_\allowbreak intertwines}&Theorem~\ref{thm:Ktwo}\\
+\texttt{isReflectionSolution\_\allowbreak reflectionTwo}&Theorem~\ref{thm:Ktwore}\\
+\texttt{centre}&$p=\prod_i(qc_i)$\\
+\texttt{pathProd}, \texttt{reflectionSpecial}&the products of the $r_i$ and the matrix
+\eqref{eq:KN}\\
+\texttt{reflectionSpecial\_\allowbreak intertwines}&Theorem~\ref{thm:KN}, existence\\
+\texttt{exists\_\allowbreak intertwiner\_\allowbreak iff\_\allowbreak admissible}&Theorem~\ref{thm:KN}, the equivalence\\
+\texttt{twisted\_\allowbreak reflection}&Theorem~\ref{thm:twisted}\\
+\bottomrule
+\end{longtable}}
+
+Not everything in the book has a suggested declaration. The files state the results on which later
+roadmaps depend and those whose precise form is easy to get wrong. The fusion of
+Section~\ref{sec:fusion}, the transfer matrices of Sections~\ref{sec:transfer} and
+Chapter~\ref{ch:doublerow}, the results on modules of type 1, and the theorems of
+Chapter~\ref{ch:restriction} are described in the roadmaps in prose only.

@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper,openany]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,patterns}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% ---------------------------------------------------------------- theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}{Exercise}[chapter]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\numberwithin{equation}{chapter}
+
+% ---------------------------------------------------------------- notation
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Rc}{\check R}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\kap}{\kappa}
+\newcommand{\U}{U'}
+\newcommand{\Up}{{U'}^{+}}
+\newcommand{\Um}{{U'}^{-}}
+\newcommand{\Uz}{{U'}^{0}}
+\newcommand{\Vb}{\bar V}
+\newcommand{\vb}{\bar v}
+\newcommand{\B}{B_{c,s}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\ot}{\otimes}
+
+\title{\textbf{Trigonometric R-matrices\\ and Reflection Equations}\\[2ex]
+\Large Quantum affine algebras, coideal subalgebras\\ and integrable boundaries}
+\author{Notes accompanying the Tau Ceti roadmaps\\
+\texttt{TrigonometricRMatrices} and \texttt{ReflectionEquations}}
+\date{January 2027}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+
+\input{preface}
+
+\mainmatter
+\part{The Yang--Baxter equation with a spectral parameter}
+\input{ch1}
+\input{ch2}
+\input{ch3}
+\part{Quantum affine algebras}
+\input{ch4}
+\input{ch5}
+\input{ch6}
+\part{The reflection equation}
+\input{ch7}
+\input{ch8}
+\part{Coideal subalgebras and K-matrices}
+\input{ch9}
+\input{ch10}
+\input{ch11}
+
+\appendix
+\input{appendix}
+
+\backmatter
+\input{biblio}
+
+\end{document}

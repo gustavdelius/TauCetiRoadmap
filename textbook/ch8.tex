@@ -1,0 +1,231 @@
+\chapter{Dressing and double-row transfer matrices}\label{ch:doublerow}
+
+A solution of the reflection equation with values in $\End(V)$ describes a boundary without internal
+structure. In this chapter we attach a piece of the bulk to the boundary. The result is again a solution
+of the reflection equation, now with operator entries, and its trace gives the commuting transfer
+matrices of an open chain. This is Sklyanin's construction. It is the analogue for the reflection
+equation of Section~\ref{sec:transfer}.
+
+Throughout, $V$ is finite and free, $R'(x)=\Rc(x)P$ is the matrix form of a Yang--Baxter family on $V$,
+and $p$ is the centre. We use the matrix form \eqref{eq:rematrix} of the reflection equation.
+
+\section{Solutions with operator entries}
+
+Let $Q$ be a module. We consider maps $\cK:G\to\End(V\ot Q)$, which we think of as matrices on $V$ whose
+entries are operators on $Q$. On $V\ot V\ot Q$ we write $\cK_1$ and $\cK_2$ for the operators that act in
+the first, respectively the second factor $V$ and in $Q$. Such a map is a solution of the reflection
+equation if
+\begin{equation}\label{eq:reop}
+R'_{12}(x/y)\,\cK_1(x)\,R'_{21}(xy/p)\,\cK_2(y)=\cK_2(y)\,R'_{12}(xy/p)\,\cK_1(x)\,R'_{21}(x/y)
+\end{equation}
+on $V\ot V\ot Q$. The entries of $\cK_1(x)$ and $\cK_2(y)$ do not commute in general. In all products the
+operators on $Q$ multiply in the order in which they are written. Equation \eqref{eq:reop} is then a set
+of quadratic relations between the entries of $\cK(x)$ and of $\cK(y)$: the relations of a
+\emph{reflection algebra}.
+
+Recall from Section~\ref{sec:transfer} that a monodromy operator for $R'$ on $Q$ is a family $M(x)$ of
+operators on $V\ot Q$ with
+\begin{equation}\label{eq:rmm2}
+R'_{12}(x/y)\,M_1(x)\,M_2(y)=M_2(y)\,M_1(x)\,R'_{12}(x/y).
+\end{equation}
+The matrix $R'=R_{21}$ satisfies the Yang--Baxter equation in the matrix form
+(Proposition~\ref{prop:matrixform}), so Proposition~\ref{prop:monodromy} applies to it:
+$M(x)=R'_{01}(x/z_1)\cdots R'_{0L}(x/z_L)$ is a monodromy operator on $V^{\ot L}$.
+
+\begin{theorem}[Dressing]\label{thm:dressing}
+Let $M$ be a monodromy operator for $R'$ on $Q$ with all $M(x)$ invertible, and let $K$ be a solution of
+\eqref{eq:rematrix} with values in $\End(V)$. Then
+\begin{equation}\label{eq:dressing}
+\cK(x)=M(x)\,K_1(x)\,M(p/x)^{-1}
+\end{equation}
+is a solution of \eqref{eq:reop}. The same holds if $K$ has values in $\End(V\ot Q')$, and then $\cK$ has
+values in $\End(V\ot Q\ot Q')$.
+\end{theorem}
+
+\begin{proof}
+We need three consequences of \eqref{eq:rmm2}. Exchanging the two factors $V$ gives
+\[
+R'_{21}(a/b)\,M_2(a)\,M_1(b)=M_1(b)\,M_2(a)\,R'_{21}(a/b).
+\]
+From this, with $(a,b)=(y,p/x)$ and with
+$(a,b)=(p/y,p/x)$, and from \eqref{eq:rmm2} with $(x,p/y)$ in place of $(x,y)$, we obtain after
+multiplication by inverses
+\begin{align}
+M_1(p/x)^{-1}\,R'_{21}(xy/p)\,M_2(y)&=M_2(y)\,R'_{21}(xy/p)\,M_1(p/x)^{-1},\tag{i}\\
+R'_{21}(x/y)\,M_1(p/x)^{-1}M_2(p/y)^{-1}&=M_2(p/y)^{-1}M_1(p/x)^{-1}\,R'_{21}(x/y),\tag{ii}\\
+M_1(x)\,R'_{12}(xy/p)\,M_2(p/y)^{-1}&=M_2(p/y)^{-1}\,R'_{12}(xy/p)\,M_1(x).\tag{iii}
+\end{align}
+Moreover $K_1$ commutes with $M_2$ and $K_2$ with $M_1$, since they act in different spaces. Write
+$u=x/y$ and $w=xy/p$. Then
+\begin{align*}
+&R'_{12}(u)\,\cK_1(x)\,R'_{21}(w)\,\cK_2(y)\\
+&\quad=R'_{12}(u)\,M_1(x)K_1(x)\,M_1(p/x)^{-1}R'_{21}(w)M_2(y)\,K_2(y)M_2(p/y)^{-1}\\
+&\quad=R'_{12}(u)\,M_1(x)M_2(y)\;K_1(x)R'_{21}(w)K_2(y)\;M_1(p/x)^{-1}M_2(p/y)^{-1}&&\text{by (i)}\\
+&\quad=M_2(y)M_1(x)\;R'_{12}(u)K_1(x)R'_{21}(w)K_2(y)\;M_1(p/x)^{-1}M_2(p/y)^{-1}&&\text{by \eqref{eq:rmm2}}\\
+&\quad=M_2(y)M_1(x)\;K_2(y)R'_{12}(w)K_1(x)R'_{21}(u)\;M_1(p/x)^{-1}M_2(p/y)^{-1}&&\text{by \eqref{eq:rematrix}}\\
+&\quad=M_2(y)K_2(y)\;M_1(x)R'_{12}(w)M_2(p/y)^{-1}\;K_1(x)M_1(p/x)^{-1}\,R'_{21}(u)&&\text{by (ii)}\\
+&\quad=M_2(y)K_2(y)M_2(p/y)^{-1}\;R'_{12}(w)\;M_1(x)K_1(x)M_1(p/x)^{-1}\,R'_{21}(u)&&\text{by (iii)},
+\end{align*}
+which is $\cK_2(y)R'_{12}(w)\cK_1(x)R'_{21}(u)$. If $K$ has entries in $\End(Q')$ the same computation
+applies, because $M$ acts trivially on $Q'$.
+\end{proof}
+
+The formula \eqref{eq:dressing} has a clear meaning. Take $M(x)=R'_{01}(x/z_1)\cdots R'_{0L}(x/z_L)$. A
+particle with the parameter $x$ passes the sites $L,\dots,1$ of a chain, is reflected by $K$ at the end,
+and passes the sites again in the opposite order with the parameter $p/x$. The inverse is the natural
+operator for the way back: if $\Rc$ is unitary, then $M(p/x)^{-1}$ is, up to a scalar, the product of the
+matrices $R'_{i0}(z_ix/p)$ in the opposite order. The operator $\cK(x)$ is the reflection matrix of a
+boundary with $L$ internal degrees of freedom, and the theorem says that such a composite boundary is
+again integrable. It is called the \emph{double-row monodromy matrix}.
+
+For $Q=R$ and a constant matrix $M(x)=g$, condition \eqref{eq:rmm2} says that $g\ot g$ commutes with
+$R'$, and \eqref{eq:dressing} is the conjugation of Proposition~\ref{prop:reoperations}(b).
+
+\section{The dual reflection equation}
+
+To obtain commuting operators on $Q$ we have to take a trace over $V$. The trace of $\cK(x)$ itself does
+not give a commuting family in general. A second boundary matrix is needed, for the other end of the
+chain. It satisfies an equation in which the R-matrix is replaced by its crossed version. Assume that
+$R'_{21}(x)^{t_1}$ and $R'_{12}(x)^{t_2}$ are invertible for the $x$ that occur, and put
+\[
+X(x)=\bigl((R'_{21}(x)^{t_1})^{-1}\bigr)^{t_1},\qquad Y(x)=\bigl((R'_{12}(x)^{t_2})^{-1}\bigr)^{t_2}.
+\]
+Then $Y=PXP$, and $X$ is the matrix $\widetilde R$ of Section~\ref{sec:crossing} for $R=R'_{21}$.
+
+\begin{definition}
+A \emph{solution of the dual reflection equation} is a map $K^+:G\to\End(V)$ with
+\begin{equation}\label{eq:dualre}
+R'_{21}(x/y)\,K^+_2(y)\,X(xy/p)\,K^+_1(x)=K^+_1(x)\,Y(xy/p)\,K^+_2(y)\,R'_{12}(x/y).
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Sklyanin]\label{thm:doublerow}
+Let $\cK$ be a solution of \eqref{eq:reop} with entries in $\End(Q)$, and $K^+$ a solution of the dual
+reflection equation. Put
+\[
+t(x)=\tr_V\bigl(K^+(x)\,\cK(x)\bigr),
+\]
+an operator on $Q$. Then $t(x)\,t(y)=t(y)\,t(x)$ whenever $R'(x/y)$ is invertible and $X(xy/p)$ and
+$Y(xy/p)$ are defined.
+\end{theorem}
+
+\begin{proof}
+We use three rules for operators $Z,W$ on $V\ot V\ot Q$. An operator has scalar entries if it acts
+trivially on $Q$. First, $\tr_{12}(AZ)=\tr_{12}(ZA)$ if $A$ has scalar entries. Second,
+$\tr_{12}(ZW)=\tr_{12}(Z^{t_1}W^{t_1})$, where the entries in $Q$ are multiplied in the same order on
+both sides. Third, if $Y$ acts trivially on the second factor $V$, and one of $Y$ and $Z$ has scalar
+entries, then $(YZ)^{t_1}=Z^{t_1}Y^{t_1}$ and $(ZY)^{t_1}=Y^{t_1}Z^{t_1}$, while a factor that acts
+trivially on the first factor $V$ keeps its place under $t_1$. The same holds for $t_2$.
+Write $u=x/y$, $w=xy/p$, and omit the arguments of $K^+_1(x)$, $\cK_1(x)$,
+$K^+_2(y)$, $\cK_2(y)$. Then
+\begin{align*}
+t(x)\,t(y)&=\tr_{12}\bigl((K^+_1)^{t_1}\cK_1^{t_1}\,K^+_2\cK_2\bigr)
+=\tr_{12}\bigl((K^+_1)^{t_1}K^+_2\;X(w)^{t_1}R'_{21}(w)^{t_1}\;\cK_1^{t_1}\cK_2\bigr)\\
+&=\tr_{12}\bigl((K^+_2X(w)K^+_1)^{t_1}\,(\cK_1R'_{21}(w)\cK_2)^{t_1}\bigr)
+=\tr_{12}\bigl(K^+_2X(w)K^+_1\;\cK_1R'_{21}(w)\cK_2\bigr).
+\end{align*}
+In the first line we inserted $X(w)^{t_1}R'_{21}(w)^{t_1}=1$ and used that $\cK_1^{t_1}$ commutes with
+$K^+_2$. Now insert $R'_{12}(u)^{-1}R'_{12}(u)$ after $K^+_1$ and apply the reflection equation
+\eqref{eq:reop}:
+\begin{align*}
+t(x)\,t(y)&=\tr_{12}\bigl(K^+_2X(w)K^+_1\,R'_{12}(u)^{-1}\;\cK_2R'_{12}(w)\cK_1\,R'_{21}(u)\bigr)\\
+&=\tr_{12}\bigl(R'_{21}(u)K^+_2X(w)K^+_1\,R'_{12}(u)^{-1}\;\cK_2R'_{12}(w)\cK_1\bigr)\\
+&=\tr_{12}\bigl(K^+_1Y(w)K^+_2\;\cK_2R'_{12}(w)\cK_1\bigr),
+\end{align*}
+by the cyclicity of the trace and the dual reflection equation \eqref{eq:dualre}. Finally we undo the
+first step with $t_2$ in place of $t_1$:
+\[
+\tr_{12}\bigl((K^+_2)^{t_2}K^+_1\;Y(w)^{t_2}R'_{12}(w)^{t_2}\;\cK_2^{t_2}\cK_1\bigr)
+=\tr_{12}\bigl((K^+_2)^{t_2}\cK_2^{t_2}\,K^+_1\cK_1\bigr)=t(y)\,t(x).\qedhere
+\]
+\end{proof}
+
+The proof shows why the crossed matrices $X$ and $Y$ must appear in \eqref{eq:dualre}. The trace over two
+auxiliary spaces of $K^+_1\cK_1K^+_2\cK_2$ does not contain the combination $\cK_1R'_{21}\cK_2$ of the
+reflection equation. A partial transposition produces it, and the transposition turns the inverse of
+$R'^{\,t_1}$ into the matrix that must accompany $K^+$.
+
+For Jimbo's R-matrix the crossing relation of Theorem~\ref{thm:crossing} expresses $X$ through the
+R-matrix itself, and gives a solution at once.
+
+\begin{theorem}\label{thm:Kplus}
+For Jimbo's R-matrix of type $A_{N-1}^{(1)}$,
+\[
+K^+=\diag(1,q^2,\dots,q^{2(N-1)})
+\]
+solves the dual reflection equation \eqref{eq:dualre}, for every centre $p$.
+\end{theorem}
+
+\begin{proof}
+Here $R'_{21}=R=P\Rc$ and $K^+=D^{-1}$ with the matrix $D$ of Theorem~\ref{thm:crossing}. By
+\eqref{eq:crossing}, $X(w)=c(w)\,D_1^{-1}R_{12}(w')^{-1}D_1$ with $w'=q^{2N}w$ and a scalar $c(w)$, and
+hence $Y(w)=c(w)\,D_2^{-1}R_{21}(w')^{-1}D_2$. Since $D\ot D$ commutes with the R-matrix
+(Proposition~\ref{prop:jimbosym}), the two sides of \eqref{eq:dualre} are
+\[
+c(w)\,R_{12}(u)R_{12}(w')^{-1}D_1^{-1}D_2^{-1}\qquad\text{and}\qquad
+c(w)\,D_1^{-1}D_2^{-1}R_{21}(w')^{-1}R_{21}(u).
+\]
+Now $R_{12}(u)R_{12}(w')^{-1}=P\,\Rc(u)\Rc(w')^{-1}P$ and
+$R_{21}(w')^{-1}R_{21}(u)=P\,\Rc(w')^{-1}\Rc(u)\,P$. These agree because $\Rc(u)$ and $\Rc(w')$ are
+polynomials in $T$.
+\end{proof}
+
+The solution $K^+=D^{-1}$ is the counterpart of the trivial solution $K=1$ of Example~\ref{ex:Kone}, and
+its proof uses the same fact. It is not the identity: the matrix $D$ of the crossing relation enters.
+
+\begin{warning}
+For $N=2$, two sites and generic parameters, the operators $\tr_V\cK(x)$ do not commute with each other.
+The matrix $K^+$ cannot be replaced by the identity.
+\end{warning}
+
+\subsection*{The open chain}
+
+Combining the results of this part we obtain the following. Let $K$ be a solution of the reflection
+equation for Jimbo's R-matrix, for instance a diagonal solution \eqref{eq:diagK}, and let
+$z_1,\dots,z_L$ be units. Then the operators
+\begin{equation}\label{eq:opentransfer}
+t(x)=\tr_0\Bigl(K^+_0\;R'_{01}(x/z_1)\cdots R'_{0L}(x/z_L)\;K_0(x)\;
+\bigl(R'_{01}(p/(xz_1))\cdots R'_{0L}(p/(xz_L))\bigr)^{-1}\Bigr)
+\end{equation}
+on $V^{\ot L}$ commute with each other, wherever they are defined. For $N=2$ they are the transfer
+matrices of the six-vertex model on a strip with $L$ columns, with reflecting ends. Expanding around the
+regular point one obtains, as in the periodic case, a Hamiltonian with interactions between neighbours
+and with additional terms at the two ends. For $N=2$ and the diagonal $K$ this is the open XXZ chain with
+boundary magnetic fields in the direction of the anisotropy. With $K=1$ and the $K^+$ of
+Theorem~\ref{thm:Kplus} the two boundary terms are such that the Hamiltonian commutes with
+$U_q(\mathfrak{sl}_2)$. We do not prove these statements.
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Derive the relations (i)--(iii) in the proof of Theorem~\ref{thm:dressing} from \eqref{eq:rmm2}.
+\end{exercise}
+
+\begin{exercise}
+Show that dressing can be iterated: if $M$ and $M'$ are monodromy operators on $Q$ and $Q'$, then
+dressing $K$ with $M'$ and the result with $M$ is the same as dressing $K$ with the monodromy operator
+$M_{0Q}M'_{0Q'}$ on $Q\ot Q'$.
+\end{exercise}
+
+\begin{exercise}
+Prove the three rules at the beginning of the proof of Theorem~\ref{thm:doublerow}. Give an example in
+which $\tr_{12}(ZW)\neq\tr_{12}(WZ)$.
+\end{exercise}
+
+\begin{exercise}
+For $N=2$ and $L=1$ compute $t(x)$ of \eqref{eq:opentransfer} for $K=1$ and $z_1=1$, and verify that it
+is a multiple of the identity. (Use unitarity to write the inverse.) Show that this is no longer so if
+$K^+$ is replaced by the identity.
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+
+The construction is due to Sklyanin \cite{Sklyanin}, who treated R-matrices with the symmetries
+$R_{12}=R_{21}$ and $R^{t_1t_2}=R$ and a crossing relation without a matrix $D$. For those, the dual
+equation is the reflection equation with transposed matrices and a shifted parameter. Jimbo's R-matrix
+has neither symmetry for $N\geq3$. The form \eqref{eq:dualre} of the dual equation, which needs no
+assumption on the R-matrix other than the invertibility of its partial transposes, and the proof of
+Theorem~\ref{thm:doublerow} in this generality, are derived in the roadmap (\S1.4) and here. The
+$U_q(\mathfrak{sl}_2)$-invariant open chain is due to Pasquier and Saleur.

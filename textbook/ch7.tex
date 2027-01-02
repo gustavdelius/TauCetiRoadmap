@@ -1,0 +1,341 @@
+\chapter{The reflection equation}\label{ch:reflection}
+
+The Yang--Baxter equation describes integrable systems on a line or a circle. For a system on a half-line
+or an interval one needs more: a rule for what happens at the end. In a scattering theory this is the
+amplitude for the reflection of a particle from a wall. In a lattice model it is a matrix of boundary
+weights. The consistency condition is the \emph{reflection equation}, also called the boundary
+Yang--Baxter equation. Its solutions are called reflection matrices or \emph{K-matrices}.
+
+\section{Reflection from a wall}
+
+Consider particles on the half-line $x\geq0$, with a wall at $x=0$. A particle that moves towards the
+wall with rapidity $\theta$ is reflected and moves away with rapidity $-\theta$. Its internal state
+changes by a matrix $K(\theta)$. If the bulk scattering is factorised, then a process with two particles
+can be decomposed in two ways, shown in Figure~\ref{fig:re}. Either the slower particle is reflected
+first, then meets the faster one, which is reflected in turn and overtakes it. Or the faster particle
+overtakes the slower one before the wall, is reflected, and meets the slower one again before that is
+reflected. As for the Yang--Baxter equation, the two pictures differ by a shift of one trajectory, and the
+amplitudes must agree.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=1.1cm,>=Stealth]
+\begin{scope}
+\fill[pattern=north east lines] (-0.25,0) rectangle (0,3.5);
+\draw[thick] (0,0) -- (0,3.5);
+\draw[thick,->] (3,0.5) -- (0,2) -- (3,3.5) node[right] {$x$};
+\draw[thick,->] (0.5,0) -- (0,1) -- (1.25,3.5) node[above] {$y$};
+\node[left] at (-0.25,1) {$K(y)$};
+\node[left] at (-0.25,2) {$K(x)$};
+\end{scope}
+\node at (4.2,1.75) {$=$};
+\begin{scope}[xshift=8.4cm]
+\fill[pattern=north east lines] (-0.25,0) rectangle (0,3.5);
+\draw[thick] (0,0) -- (0,3.5);
+\draw[thick,->] (3,0) -- (0,1.5) -- (3,3) node[right] {$x$};
+\draw[thick,->] (1.25,0) -- (0,2.5) -- (0.5,3.5) node[above] {$y$};
+\node[left] at (-0.25,1.5) {$K(x)$};
+\node[left] at (-0.25,2.5) {$K(y)$};
+\end{scope}
+\end{tikzpicture}
+\caption{The reflection equation. Time runs upwards and the wall is on the left. Each picture contains
+two reflections and two collisions, and the two sides of \eqref{eq:re} are read from bottom to top.}
+\label{fig:re}
+\end{figure}
+
+In our multiplicative notation the spectral parameter of a particle is $x=e^\theta$ up to normalisation,
+and the reflection replaces $x$ by $p/x$ for a fixed element $p$, the \emph{centre} of the reflection. The
+collision of the particle $x$ with the reflected particle $y$ has the parameter $x/(p/y)=xy/p$.
+
+\section{Definition}
+
+\begin{definition}\label{def:re}
+Let $\Rc$ be a Yang--Baxter family on $V$ with group $G$, and let $p\in G$. A \emph{solution of the
+reflection equation with centre $p$} is a map $K:G\to\End(V)$ with
+\begin{equation}\label{eq:re}
+\Rc(x/y)\,K_2(x)\,\Rc(xy/p)\,K_2(y)=K_2(y)\,\Rc(xy/p)\,K_2(x)\,\Rc(x/y)
+\end{equation}
+for all $x,y\in G$, where $K_2=1\ot K$.
+\end{definition}
+
+The operator $K(x)$ should be thought of as a map from $V(x)$ to $V(p/x)$. Reading \eqref{eq:re} from the
+right, the left side is: reflect $y$, exchange, reflect $x$, exchange. In the braid form the wall is to
+the right of the second tensor factor, and it is always the second factor that is reflected.
+
+As for the Yang--Baxter equation there is a version for families of modules, which makes the types
+visible. Let $(V_s)_{s\in S}$ with operators $\Rc_{st}$ be as in Definition~\ref{def:ybmodules}, let
+$s\mapsto s'$ be an involution of $S$, and let $K_s:V_s\to V_{s'}$. The reflection equation is
+\begin{equation}\label{eq:refamily}
+\Rc_{t's'}\,K_{s,2}\,\Rc_{st'}\,K_{t,2}=K_{t,2}\,\Rc_{ts'}\,K_{s,2}\,\Rc_{st}
+\qquad\text{on }V_s\ot V_t .
+\end{equation}
+Both sides are maps $V_s\ot V_t\to V_{s'}\ot V_{t'}$. Equation \eqref{eq:re} is the case $S=G$, $s'=p/s$
+and $\Rc_{st}=\Rc(s/t)$. The involution need not be of this kind. In Chapter~\ref{ch:kmatrix} we shall
+meet one that exchanges $V(x)$ with $\Vb(p/x)$, so that a particle is reflected into an antiparticle.
+
+\begin{proposition}\label{prop:reoperations}
+Let $K$ solve \eqref{eq:re} with centre $p$. Then so do
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $x\mapsto\varphi(x)K(x)$ for every function $\varphi:G\to R$;
+\item $x\mapsto hK(x)h^{-1}$, if $h\ot h$ commutes with every $\Rc(u)$;
+\end{enumerate}
+and $x\mapsto K(g^{-1}x)$ solves it with centre $pg^2$, for $g\in G$.
+\end{proposition}
+
+By the last statement the centre can be moved to $1$ if $p$ is a square in $G$. We keep $p$, because in
+Chapter~\ref{ch:kmatrix} it will be determined by the parameters of a boundary algebra.
+
+\begin{proposition}[Matrix form]\label{prop:rematrix}
+With $R'=\Rc P$, equation \eqref{eq:re} is equivalent to
+\begin{equation}\label{eq:rematrix}
+R'_{12}(x/y)\,K_1(x)\,R'_{21}(xy/p)\,K_2(y)=K_2(y)\,R'_{12}(xy/p)\,K_1(x)\,R'_{21}(x/y).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Insert $\Rc=R'P$ and move the flips to the right with $PK_2=K_1P$ and $PR'_{12}P=R'_{21}$. The left side
+of \eqref{eq:re} becomes $R'_{12}(x/y)K_1(x)R'_{21}(xy/p)K_2(y)$, and the right side the right side of
+\eqref{eq:rematrix}.
+\end{proof}
+
+This is the form in which the equation is usually written. In it each matrix $K$ keeps its own tensor
+factor.
+
+\begin{definition}
+A solution is \emph{regular} if $K(x_0)$ is a unit times the identity for some $x_0$ with $x_0^2=p$. It is
+\emph{unitary} if $K(p/x)K(x)$ is a scalar for all $x$.
+\end{definition}
+
+The point $x_0$ is a fixed point of $x\mapsto p/x$: a particle at rest. Unitarity says that two
+reflections give back the original state. Two special cases of \eqref{eq:re} are instructive. At $x=y$,
+if $\Rc$ is regular, the equation holds for every $K$. At $xy=p$ it reads
+\[
+\Rc(p/y^2)\,\bigl(K(p/y)K(y)\bigr)_2=\bigl(K(y)K(p/y)\bigr)_2\,\Rc(p/y^2),
+\]
+which holds if $K$ is unitary and $K(p/y)$ commutes with $K(y)$.
+
+\begin{example}\label{ex:Kone}
+$K=1$ solves \eqref{eq:re} if and only if $\Rc(x/y)$ commutes with $\Rc(xy/p)$. This holds for every
+family of the form $\Rc(u)=\sum_\nu\sigma_\nu(u)\pi_\nu$ with a fixed spectral family, as in
+Chapter~\ref{ch:graph}, because all its members commute. So Jimbo's R-matrix
+admits the trivial reflection, for every centre. For a general Yang--Baxter family it need not.
+\end{example}
+
+\section{Diagonal solutions for Jimbo's R-matrix}\label{sec:diagonal}
+
+From now on $\Rc$ is Jimbo's R-matrix \eqref{eq:jimboR} on $V=R^N$. We look for diagonal solutions
+$K(x)=\diag(K_{0}(x),\dots,K_{N-1}(x))$.
+
+By \eqref{eq:jimboR} the operator $\Rc(u)$ preserves each line $R\,v_a\ot v_a$, and for $a<b$ the span
+$V_{ab}$ of $v_a\ot v_b$ and $v_b\ot v_a$, on which its matrix is
+\[
+\Rc(u)\big|_{V_{ab}}=\begin{pmatrix}\kap&u-1\\u-1&u\kap\end{pmatrix}.
+\]
+A diagonal matrix $K_2(x)$ preserves the same subspaces, and acts on $V_{ab}$ as $\diag(K_b(x),K_a(x))$.
+So the reflection equation decomposes. On the lines $R\,v_a\ot v_a$ it is trivial. On $V_{ab}$ all
+matrices are symmetric, so the right side of \eqref{eq:re} is the transpose of the left side, and the
+equation says that one $2\times2$ matrix is symmetric: a single scalar equation for each pair $a<b$.
+
+\begin{lemma}\label{lem:separated}
+Let $K$ be diagonal, and put $\alpha(x)=x\,K_a(x)$ and $\beta(x)=K_b(x)$ for $a<b$. Then $K$ satisfies
+\eqref{eq:re} on $V_{ab}$ if
+\begin{equation}\label{eq:separated}
+\bigl(x\beta(x)-\alpha(x)\bigr)\bigl(y\alpha(y)-p\beta(y)\bigr)
+=\bigl(y\beta(y)-\alpha(y)\bigr)\bigl(x\alpha(x)-p\beta(x)\bigr),
+\end{equation}
+and only if, when $\kap$ is not a zero divisor.
+\end{lemma}
+
+\begin{proof}
+Let $u=x/y$ and $w=xy/p$. The off-diagonal entries of the product
+\[
+\Rc(u)\,\diag(K_b(x),K_a(x))\,\Rc(w)\,\diag(K_b(y),K_a(y))
+\]
+of $2\times2$ matrices are
+\[
+\kap\,K_a(y)\bigl[(w-1)K_b(x)+(u-1)w\,K_a(x)\bigr]\quad\text{and}\quad
+\kap\,K_b(y)\bigl[(u-1)K_b(x)+u(w-1)K_a(x)\bigr].
+\]
+Multiply their difference by $py$ and collect terms. The result is $\kap$ times the difference of the
+two sides of \eqref{eq:separated}.
+\end{proof}
+
+Equation \eqref{eq:separated} has a remarkable form: the variables are separated. It says that the two
+functions $x\beta-\alpha$ and $x\alpha-p\beta$ of $x$ are proportional, with a constant of
+proportionality that does not depend on $x$.
+
+\begin{theorem}\label{thm:diagonal}
+Let $0\leq l\leq N$ and $\xi\in R$. Then
+\begin{equation}\label{eq:diagK}
+K(x)=\diag\bigl(\underbrace{\xi px^{-1}-1,\dots,\xi px^{-1}-1}_{l},\
+\underbrace{\xi x-1,\dots,\xi x-1}_{N-l}\bigr)
+\end{equation}
+solves the reflection equation \eqref{eq:re} with centre $p$. It is unitary, with
+\[
+K(p/x)\,K(x)=(\xi x-1)(\xi p/x-1).
+\]
+\end{theorem}
+
+\begin{proof}
+For $a<b$ in the same block, $\alpha=x\beta$, and both sides of \eqref{eq:separated} vanish. For $a$ in
+the first block and $b$ in the second, $\alpha(x)=\xi p-x$ and $\beta(x)=\xi x-1$, so
+\[
+x\beta-\alpha=\xi\,(x^2-p),\qquad x\alpha-p\beta=-(x^2-p),
+\]
+which are proportional with the constant $-\xi$. Unitarity is clear, since $x\mapsto p/x$ exchanges
+$\xi x-1$ with $\xi p/x-1$.
+\end{proof}
+
+The solution is regular if $\xi x_0-1$ is a unit. At $\xi=0$ it is the trivial solution $K=-1$. The
+parameter $\xi$ is the physical parameter of the boundary. In the open XXZ chain it is the strength of
+a magnetic field at the end, and in a field theory it is a boundary coupling. The number $l$ is a
+discrete choice: the boundary breaks the symmetry $\mathfrak{gl}_N$ of the bulk to
+$\mathfrak{gl}_l\oplus\mathfrak{gl}_{N-l}$.
+
+\subsection*{The classification}
+
+Now let $R=\F$ be a field with $q^2\neq1$, and let $x$ and $y$ be indeterminates. We determine all
+invertible diagonal matrices $K(x)$ over $\F(x)$ that satisfy \eqref{eq:re} as an identity over $\F(x,y)$.
+By Lemma~\ref{lem:separated} this is a condition on the ratios $K_a/K_b$ for $a<b$. Put
+\[
+\rho_\xi(x)=\frac{\xi p/x-1}{\xi x-1}\quad(\xi\in\F),\qquad\rho_\infty(x)=\frac p{x^2}.
+\]
+Then $\rho_0=1$, and $\rho_\xi$ is the ratio in \eqref{eq:diagK}. The function $\rho_\infty$ is the limit
+of $\rho_\xi$ for $\xi\to\infty$.
+
+\begin{proposition}\label{prop:ratio}
+An invertible diagonal $K$ satisfies \eqref{eq:re} if and only if for all $a<b$ there is
+$\xi\in\F\cup\{\infty\}$ with $K_a/K_b=\rho_\xi$.
+\end{proposition}
+
+\begin{proof}
+Let $\rho=K_a/K_b$. Dividing \eqref{eq:separated} by $\beta(x)\beta(y)$ we obtain
+\[
+f(x)\,g(y)=f(y)\,g(x),\qquad f(x)=x\,(1-\rho(x)),\quad g(x)=x^2\rho(x)-p .
+\]
+If $g=0$, then $\rho=\rho_\infty$, and the equation holds. Otherwise $f(x)/g(x)=f(y)/g(y)$ is an element
+of $\F(x)\cap\F(y)=\F$. Call it $-\xi$. Then $x(1-\rho)=-\xi(x^2\rho-p)$, which gives
+$\rho\,(\xi x^2-x)=\xi p-x$, that is $\rho=\rho_\xi$. Conversely each $\rho_\xi$ satisfies the equation.
+\end{proof}
+
+So for each pair the ratio has one free parameter. The pairs are not independent, since
+$K_a/K_c=(K_a/K_b)(K_b/K_c)$, and the set of functions $\rho_\xi$ is far from closed under
+multiplication. The proof gives a convenient test: $\rho$ is of the form $\rho_\xi$ if and only if
+\begin{equation}\label{eq:test}
+x\,(\rho-1)\quad\text{and}\quad x^2\rho-p\quad\text{are linearly dependent over }\F .
+\end{equation}
+
+\begin{lemma}\label{lem:products}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $\xi,\eta\in\F^\times$ the product $\rho_\xi\rho_\eta$ is of the form $\rho_\zeta$ if and only if
+$\xi\eta p=1$, and then it is $\rho_\infty$.
+\item For $\eta\in\F^\times\cup\{\infty\}$ the product $\rho_\infty\rho_\eta$ is not of the form
+$\rho_\zeta$.
+\item $\rho_\xi$ is constant only for $\xi=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $\rho=\rho_\xi\rho_\eta$ a computation gives
+\[
+x^2\rho-p=\frac{(1-\xi\eta p)\,(x^2-p)}{(\xi x-1)(\eta x-1)},\qquad
+x(\rho-1)=\frac{\bigl((\xi+\eta)x-\xi\eta(x^2+p)\bigr)(x^2-p)}{x\,(\xi x-1)(\eta x-1)} .
+\]
+By \eqref{eq:test} we need the polynomials $(1-\xi\eta p)\,x$ and $(\xi+\eta)x-\xi\eta(x^2+p)$ to be
+linearly dependent. The second has the nonzero coefficient $-\xi\eta$ of $x^2$, so this happens only if
+the first is zero. Then $x^2\rho=p$. (b) In the same way, for $\rho=\rho_\infty\rho_\eta$ with
+$\eta\in\F^\times$ the two functions are multiples, by a common function, of $p\eta\,x$ and
+$\eta(x^2+p)-x$, and for $\rho=\rho_\infty^2$ of $p\,x$ and $x^2+p$. These are independent. (c) is clear.
+\end{proof}
+
+\begin{theorem}[Classification of diagonal solutions]\label{thm:classification}
+Let $K$ be an invertible diagonal matrix over $\F(x)$ that satisfies \eqref{eq:re}. Then, up to
+multiplication by a function, $K$ is one of the following.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The identity.
+\item A matrix with two blocks, $\diag(\rho_\xi,\dots,\rho_\xi,1,\dots,1)$, with
+$\xi\in\F^\times\cup\{\infty\}$.
+\item A matrix with three blocks,
+$\diag(\rho_\infty,\dots,\rho_\infty,\ \rho_{1/(\xi p)},\dots,\rho_{1/(\xi p)},\ 1,\dots,1)$, with
+$\xi\in\F^\times$. The ratios of consecutive blocks are $\rho_\xi$ and $\rho_{1/(\xi p)}$.
+\end{enumerate}
+All of these are solutions.
+\end{theorem}
+
+\begin{proof}
+Call $a$ and $b$ equivalent if $K_a=K_b$. By Proposition~\ref{prop:ratio} and
+Lemma~\ref{lem:products}(c), for $a<b$ not equivalent the ratio $K_a/K_b$ is $\rho_\xi$ with
+$\xi\in\F^\times\cup\{\infty\}$. Its inverse is not of this form: otherwise
+$\rho_\xi\rho_\eta=1=\rho_0$, which contradicts Lemma~\ref{lem:products}(a) and (b). Hence, if $a<b<c$ and
+$K_a=K_c$, then $K_b=K_a$: the equivalence classes are intervals. Let $d_1,\dots,d_m$ be the values of
+$K$ on them, in order. If $m\geq3$, then $d_1/d_3=(d_1/d_2)(d_2/d_3)$ is a product of two functions
+$\rho_\xi,\rho_\eta$ with $\xi,\eta\in\F^\times\cup\{\infty\}$ and is itself of this form. By the lemma this
+forces $\xi,\eta\in\F^\times$, $\xi\eta p=1$ and $d_1/d_3=\rho_\infty$. If $m\geq4$, then
+$d_1/d_4=\rho_\infty\cdot(d_3/d_4)$ would be of the form $\rho_\zeta$, which is excluded by (b). So
+$m\leq3$. The converse follows from Proposition~\ref{prop:ratio}.
+\end{proof}
+
+\begin{example}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $N=2$ the matrix $\diag(p,x^2)$ is a solution. Its ratio is $\rho_\infty$, and no multiple of it
+by a function has the form \eqref{eq:diagK}. It is the limit of $\xi^{-1}x\,K(x)$ for $\xi\to\infty$.
+\item For $N=3$,
+$\diag\bigl(\tfrac px(\tfrac{\xi p}x-1),\ \tfrac px(\xi x-1),\ x(\tfrac{\xi p}x-1)\bigr)$ is a solution
+with three blocks. The consecutive ratios are $\rho_\xi$ and
+$\tfrac px(\xi x-1)/(\xi p-x)=\rho_{1/(\xi p)}$.
+\item Exchanging the two blocks in \eqref{eq:diagK} gives the ratio $\rho_\xi^{-1}$. For $\xi\neq0$ and
+$0<l<N$ the result is not a solution. The order of the basis matters, because Jimbo's R-matrix is not
+symmetric under permutations of the basis.
+\end{enumerate}
+\end{example}
+
+The three-block solutions are less well known than the two-block ones. Their middle block is the new
+feature: the boundary breaks the symmetry to three factors. They do not contain more continuous
+parameters than the two-block solutions.
+
+\begin{remark}[Non-diagonal solutions]
+There are also solutions that are not diagonal. For $N=2$ and a given centre there is a family with three
+parameters besides the normalisation. In Chapter~\ref{ch:kmatrix} we shall obtain it from representation
+theory (Theorem~\ref{thm:Ktwo}). The ratio of its diagonal entries is again a function $\rho_\xi$, and the
+diagonal solutions with two blocks are the limits in which the diagonal entries dominate.
+\end{remark}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Prove Proposition~\ref{prop:reoperations}.
+\end{exercise}
+
+\begin{exercise}
+Carry out the computation in the proof of Lemma~\ref{lem:separated}.
+\end{exercise}
+
+\begin{exercise}
+Show directly from \eqref{eq:separated} that $K=\diag(p,x^2)$ is a solution for $N=2$.
+\end{exercise}
+
+\begin{exercise}
+Let $r(x)=x\rho(x)$. Show that \eqref{eq:separated} is equivalent to
+\[
+\frac{r(y)-r(x)}{r(x)r(y)-p}=\frac{y-x}{xy-p},
+\]
+and that the solutions $r(x)=(\xi p-x)/(\xi x-1)$, together with $r(x)=p/x$, are exactly the M\"obius
+transformations that fix both fixed points $\pm\sqrt p$ of $x\mapsto p/x$. In the coordinate
+$s=(x-\sqrt p)/(x+\sqrt p)$ they are the maps $s\mapsto\lambda s$.
+\end{exercise}
+
+\begin{exercise}
+Show that for $\xi^2p=1$ the function $\rho_\xi$ simplifies to $-1/(\xi x)$, and that the corresponding
+solution \eqref{eq:diagK} is, up to a function, $\diag(1,\dots,1,-\xi x,\dots,-\xi x)$. Is it regular?
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+
+The reflection equation was introduced by Cherednik \cite{Cherednik} for factorised scattering on the
+half-line, and it became the basis of the algebraic treatment of open chains through the work of
+Sklyanin \cite{Sklyanin}. The diagonal solutions with two blocks for the R-matrix of type
+$A_{N-1}^{(1)}$ are due to de Vega and Gonz\'alez-Ruiz \cite{dVGR}, in other conventions. The separated
+form \eqref{eq:separated} and the classification of Theorem~\ref{thm:classification}, with the solutions
+with three blocks and those with the ratio $\rho_\infty$, are derived in the roadmap (\S1.2) and here.

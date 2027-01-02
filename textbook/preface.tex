@@ -1,0 +1,109 @@
+\chapter{Preface}
+
+\section*{What this book is about}
+
+Two equations organise a large part of the theory of quantum integrable systems. The
+\emph{Yang--Baxter equation}
+\[
+\Rc_{12}(x)\,\Rc_{23}(xy)\,\Rc_{12}(y)=\Rc_{23}(y)\,\Rc_{12}(xy)\,\Rc_{23}(x)
+\]
+says that the scattering of three particles on a line factorises consistently into scatterings of two
+particles. Its solutions, the \emph{R-matrices}, give the commuting transfer matrices of solvable lattice
+models. The \emph{reflection equation}
+\[
+\Rc(x/y)\,K_2(x)\,\Rc(xy/p)\,K_2(y)=K_2(y)\,\Rc(xy/p)\,K_2(x)\,\Rc(x/y)
+\]
+is its companion for a system with a boundary: it says that two particles can scatter and reflect from a
+wall in either order. Its solutions, the \emph{K-matrices}, give commuting transfer matrices for open
+chains.
+
+Both equations have an algebraic explanation. R-matrices are intertwiners between tensor products of
+modules over a quantum affine algebra. K-matrices are intertwiners for a smaller algebra inside it, a
+\emph{coideal subalgebra}, which is what remains of the symmetry when a boundary is present. This book
+develops the two equations, the two kinds of algebras, and the computation of the intertwiners, for the
+simplest family of examples: the trigonometric solutions of type $A$, which contain the six-vertex model
+and the XXZ spin chain.
+
+The book has four parts.
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Part I] treats the Yang--Baxter equation with a spectral parameter by linear algebra. It shows how an
+R-matrix is determined by the tensor product graph, derives Jimbo's R-matrix in this way, and proves
+crossing, fusion and the commutativity of transfer matrices.
+\item[Part II] constructs the quantum affine algebra without derivation, its Hopf structure and its vector
+modules, and shows that Jimbo's R-matrix is the unique intertwiner between their tensor products. The
+Yang--Baxter equation for it is proved there, from the simplicity of a triple tensor product.
+\item[Part III] treats the reflection equation by linear algebra: the classification of diagonal
+K-matrices, Sklyanin's dressing, and the commuting double-row transfer matrices.
+\item[Part IV] constructs the coideal subalgebras $\B$, finds their relations (the $q$-Onsager relations
+in the simplest case), proves that simple modules stay simple over them for generic spectral parameter,
+and computes the K-matrices of the vector modules as intertwiners.
+\end{description}
+
+Parts I and III need only linear algebra and can be read without Parts II and IV. Part II needs no more
+than the definition of a Hopf algebra and the representation theory of $U_q(\mathfrak{sl}_2)$.
+
+\section*{For whom}
+
+The reader we have in mind is a mathematical physicist who has met the Yang--Baxter equation, perhaps in
+the Bethe ansatz or in factorised scattering, and wants a self-contained and precise account of where the
+trigonometric solutions and their boundary analogues come from. We explain the physical meaning of the
+constructions, but we state and prove the results as mathematics. Where a proof is long and mechanical we
+give its structure and say exactly what has to be checked.
+
+Every chapter ends with exercises. Many of them are sanity checks of signs and conventions, which are the
+main source of errors in this subject.
+
+\section*{Relation to the Tau Ceti roadmaps}
+
+The book follows two roadmaps of the Tau Ceti project, \texttt{TrigonometricRMatrices} and
+\texttt{ReflectionEquations}, which specify these results as targets for formalisation in Lean. The
+statements here are those of the roadmaps, with the same conventions and the same generality, and
+Appendix~\ref{app:lean} relates them to the Lean declarations suggested there. The roadmaps state what is
+to be proved and outline how; this book supplies the exposition, the motivation and most of the proofs. Some proofs in the roadmaps are new, in the sense that they were derived for the
+roadmaps and not taken from a source. Such results are marked \emph{derived} in the notes at the end of
+each chapter.
+
+All displayed formulas of the two roadmaps were tested in exact arithmetic modulo a large prime with
+random values of the parameters, for $N=2,3,4$ and in several cases $N=5$. The formulas that this book
+adds were checked by hand, and the less obvious ones by computer as well. This is a test and not a proof,
+but it makes errors of sign and convention unlikely. The text
+was written with the assistance of an AI model and has not been refereed. The proofs should be read with
+the care that this warrants.
+
+\section*{Conventions}
+
+The conventions are fixed here once and used throughout. They are those of the roadmaps. The most
+important ones are repeated where they are first used, and Appendix~\ref{app:dictionary} compares them with
+other conventions found in the literature.
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Scalars.] In Parts I and III, $R$ is a commutative ring and $q\in R$ is a unit. In Parts II and IV,
+$\F$ is a field of any characteristic, and $q\in\F$ is nonzero and not a root of unity. We write
+\[
+\kap=q-q^{-1}.
+\]
+All modules are left modules. Operators are composed from right to left: in a product the right-most
+factor acts first. The letter $R$ thus denotes both the ring of scalars and, with an argument, an
+R-matrix $R(x)$. The meaning is always clear from the context.
+\item[Tensor legs.] For an operator $X$ on $V\ot V$, the operators $X_{12}$ and $X_{23}$ act on
+$V\ot V\ot V$ in the factors indicated, and as the identity in the third. For an operator $g$ on $V$ we
+write $g_1=g\ot1$ and $g_2=1\ot g$. The \emph{flip} is $P(v\ot w)=w\ot v$, and $X_{21}=PX_{12}P$.
+\item[Braid form and matrix form.] The symbol $\Rc$ is used for operators that exchange the two
+factors, $V\ot W\to W\ot V$. The symbol $R$ without the check is used for operators that preserve them,
+$V\ot W\to V\ot W$. The two are related by the flip.
+\item[Spectral parameters] are multiplicative. They are elements $x,y,u,\dots$ of a commutative group $G$,
+usually the group of units of the ring or field. The additive rapidities $\theta$ of the physics
+literature are related to them by $x=e^{\theta}$, up to a normalisation of $\theta$.
+\item[Basis and indices.] The module $R^N$ has the basis $v_0,\dots,v_{N-1}$, with $N\geq2$. The matrix
+unit $E_{ab}$ sends $v_b$ to $v_a$. The nodes of the cyclic Dynkin diagram of type $A_{N-1}^{(1)}$ are
+$0,\dots,N-1$, and node indices are read modulo $N$.
+\item[Cartan matrices.] $A=(a_{ij})$ is a symmetrisable generalised Cartan matrix on a finite set $I$, with
+positive integers $d_i$ such that $d_ia_{ij}=d_ja_{ji}$. We put $q_i=q^{d_i}$, and
+$a_{ij}=\langle\alpha_j,h_i\rangle$.
+\item[Quantum numbers.] $[n]_i=(q_i^n-q_i^{-n})/(q_i-q_i^{-1})$, with the corresponding factorials and
+symmetric Gaussian binomials $\binom mr_{q_i}=[m]_i!/([r]_i!\,[m-r]_i!)$.
+\item[Coproduct.] $\Delta(e_i)=e_i\ot1+k_i\ot e_i$, $\Delta(f_i)=f_i\ot k_i^{-1}+1\ot f_i$ and
+$\Delta(k_i)=k_i\ot k_i$. Many papers use the opposite coproduct. Section~\ref{sec:opposite} explains
+how to translate.
+\end{description}

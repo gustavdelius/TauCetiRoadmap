@@ -1,0 +1,353 @@
+\chapter{K-matrices as intertwiners}\label{ch:kmatrix}
+
+We now bring the two halves of the book together. The reflection equation of Part III is a quadratic
+equation for the matrix $K$, and it is hard to solve. The coideal subalgebras of this part give a linear
+problem instead: find the maps that commute with the generators $b_i$. We show that a solution of the
+linear problem solves the reflection equation. This is the boundary analogue of Jimbo's derivation of the
+R-matrix in Chapter~\ref{ch:vector}. We carry the programme out for the vector modules of
+$U'_q(\widehat{\mathfrak{sl}}_N)$ and obtain, for $N=2$, a family of non-diagonal K-matrices with three
+parameters, and for $N\geq3$ K-matrices that reflect a particle into an antiparticle.
+
+\section{The reflection equation from intertwiners}
+
+\begin{theorem}\label{thm:refromintertwiners}
+Let $B$ be a left coideal subalgebra of a bialgebra $H$ over $\F$. Let $(M_s)_{s\in S}$ be a family of
+finite-dimensional $H$-modules with an involution $s\mapsto s'$ of $S$, with $H$-linear maps
+$\Rc_{st}:M_s\ot M_t\to M_t\ot M_s$ and $B$-linear maps $K_s:M_s\to M_{s'}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Both sides of the reflection equation \eqref{eq:refamily},
+\[
+\Rc_{t's'}\,K_{s,2}\,\Rc_{st'}\,K_{t,2}\qquad\text{and}\qquad K_{t,2}\,\Rc_{ts'}\,K_{s,2}\,\Rc_{st},
+\]
+are $B$-linear maps $M_s\ot M_t\to M_{s'}\ot M_{t'}$.
+\item If $\End_B(M_s\ot M_t)=\F$ and one of the two sides is invertible, they are proportional.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) An $H$-linear map is $B$-linear. The maps $K_{s,2}=1\ot K_s$ are $B$-linear by
+Proposition~\ref{prop:coidealmodules}(b). This is where the coideal property is used. (b) If $\Psi$ and
+$\Psi'$ are the two sides and $\Psi$ is invertible, then $\Psi^{-1}\Psi'$ is a $B$-linear endomorphism of
+$M_s\ot M_t$.
+\end{proof}
+
+So the reflection equation holds up to a factor as soon as the tensor product is simple enough over $B$.
+For $\B$ this is provided by the generic restriction theorem. The factor has to be shown to be $1$. The
+following elementary criterion does this without any computation with the K-matrix.
+
+\begin{lemma}\label{lem:factor}
+Let $L=\F(u,t)$, and let $\Psi,\Psi'$ be $n\times n$ matrices over $L$ with $\Psi'=\lambda\Psi$ for some
+$\lambda\in L^\times$ and $\det\Psi'=\det\Psi\neq0$. Then $\lambda^n=1$, and $\lambda\in\F$. If moreover
+$\Psi$ and $\Psi'$ are defined at $u=1$ and are equal and nonzero there, then $\lambda=1$.
+\end{lemma}
+
+\begin{proof}
+$\det\Psi'=\lambda^n\det\Psi$. An element of $\F(u,t)$ that is algebraic over $\F$ lies in $\F$. Then
+$\lambda$ does not change under the specialisation.
+\end{proof}
+
+For the reflection equation \eqref{eq:re} itself the two sides contain the same four factors, so the
+determinants agree. At $x=y$ the two sides agree if $\Rc$ is regular. So for a regular R-matrix the
+reflection equation follows from the linear intertwining property, as soon as the tensor product is
+simple over $B$ for generic parameters.
+
+\section{The vector module for \texorpdfstring{$N=2$}{N=2}}
+
+Let $A$ be of type $A_1^{(1)}$, let $c_0,c_1\in\F^\times$ and $s_0,s_1\in\F$, and put
+\[
+p=q^2c_0c_1 .
+\]
+On the vector module $V(x)$ of Definition~\ref{def:vector} we have $e_1=E_{10}$, $f_1=E_{01}$,
+$k_1=\diag(q^{-1},q)$ and $e_0=xE_{01}$, $f_0=x^{-1}E_{10}$, $k_0=\diag(q,q^{-1})$. Hence the generators
+\eqref{eq:bi} act by the matrices
+\begin{equation}\label{eq:b2}
+b_1\mapsto\beta_1=\begin{pmatrix}s_1q^{-1}&qc_1\\1&s_1q\end{pmatrix},\qquad
+b_0\mapsto\beta_0(x)=\begin{pmatrix}s_0q&x\\qc_0\,x^{-1}&s_0q^{-1}\end{pmatrix}.
+\end{equation}
+Only $\beta_0$ depends on $x$.
+
+\begin{theorem}\label{thm:Ktwo}
+Let $x,y\in\F^\times$ with $x\neq y$. There is a nonzero $\B$-linear map $V(x)\to V(y)$ if and only if
+$y=p/x$, and it is then a multiple of
+\begin{equation}\label{eq:Ktwo}
+K(x)=\begin{pmatrix}
+\kap\,\bigl(qc_1s_0+\tfrac px\,s_1\bigr)&qc_1\,\bigl(x-\tfrac px\bigr)\\[1ex]
+x-\tfrac px&\kap\,\bigl(qc_1s_0+x\,s_1\bigr)
+\end{pmatrix}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+A map $K:V(x)\to V(y)$ is $\B$-linear if and only if $K\beta_1=\beta_1K$ and $K\beta_0(x)=\beta_0(y)K$.
+The matrix $\beta_1$ is not a scalar, so the matrices that commute with it are $K=\alpha+\beta\,\beta_1$
+with $\alpha,\beta\in\F$. If $\beta=0$, the second condition is $\alpha(\beta_0(x)-\beta_0(y))=0$, which
+forces $\alpha=0$. So we may take $\beta=1$, and the second condition is
+\[
+\alpha\,\bigl(\beta_0(x)-\beta_0(y)\bigr)=\beta_0(y)\,\beta_1-\beta_1\,\beta_0(x).
+\]
+The left side is $\alpha(x-y)\bigl(E_{01}-\tfrac{qc_0}{xy}E_{10}\bigr)$ and has no diagonal entries. The
+diagonal entries of the right side are $y-p/x$ and $p/y-x$. So $y=p/x$. The remaining entries are
+\[
+\sigma(x)=\kap\,qc_1s_0+s_1\,(qp/x-q^{-1}x)
+\]
+in the position $(0,1)$ and $-\sigma(x)/(qc_1)$ in the position $(1,0)$, and $qc_0/(xy)=1/(qc_1)$. So
+both equations say $\alpha\,(x-p/x)=\sigma(x)$. Multiplying by $x-p/x$ we find that $K$ is a multiple of
+\begin{equation}\label{eq:Kstructure}
+K(x)=(x-p/x)\,\beta_1+\sigma(x),
+\end{equation}
+and this is the matrix \eqref{eq:Ktwo}.
+\end{proof}
+
+The theorem shows three things. The boundary algebra determines the centre $p=q^2c_0c_1$ of the
+reflection. It determines the K-matrix up to a factor, by linear algebra in two dimensions. And the
+K-matrix has the simple structure \eqref{eq:Kstructure}: it is a combination of the identity and the
+constant matrix $\beta_1$, with coefficients that depend on $x$.
+
+\begin{theorem}\label{thm:Ktwore}
+The matrix \eqref{eq:Ktwo} is a solution of the reflection equation \eqref{eq:re} with centre $p$ for
+Jimbo's R-matrix with $N=2$. Moreover
+\[
+K(p/x)\,K(x)=\det K(x)=\kap^2\,\bigl(qc_1s_0+\tfrac px\,s_1\bigr)\bigl(qc_1s_0+x\,s_1\bigr)
+-qc_1\,\bigl(x-\tfrac px\bigr)^2 ,
+\]
+so $K$ is unitary, and $K(x_0)=\kap\,(qc_1s_0+x_0s_1)$ for $x_0^2=p$, so $K$ is regular if this is not
+zero.
+\end{theorem}
+
+\begin{proof}
+Let $u,t$ be indeterminates, $x=ut^2$ and $y=t^2$. Both sides of \eqref{eq:re} are $\B$-linear maps
+$V(x)\ot V(y)\to V(p/x)\ot V(p/y)$, by Theorems~\ref{thm:refromintertwiners} and \ref{thm:intertwiner}.
+By Corollary~\ref{cor:tensorgeneric} the endomorphisms of $V(ut^2)\ot V(t^2)$ over $\B$ are scalars. Both
+sides are invertible, since $\det K(x)\neq0$ and $\Rc$ is invertible for generic parameters. So they are
+proportional, and Lemma~\ref{lem:factor} applies: at $u=1$ both sides are $\kap\,K_2(y)\Rc(y^2/p)K_2(y)$.
+This proves the equation as an identity of rational functions, and hence for all values of $x$ and $y$.
+
+For unitarity, $\sigma(p/x)-\sigma(x)=s_1(q+q^{-1})(x-p/x)$ and $\tr\beta_1=s_1(q+q^{-1})$ give
+\[
+K(p/x)=-(x-p/x)\,\beta_1+\sigma(p/x)=\tr K(x)-K(x),
+\]
+which is the adjugate of the $2\times2$ matrix $K(x)$.
+\end{proof}
+
+\begin{remark}[The parameters]
+For a given centre $p$ the matrix depends on $c_1$, $s_0$ and $s_1$. The parameter $c_1$ can be changed
+by a conjugation with a diagonal matrix, which is a symmetry of the R-matrix. The ratio of the diagonal
+entries is the function $\rho_\xi$ of Section~\ref{sec:diagonal} with $\xi=-s_1/(qc_1s_0)$. For $s=0$ the
+matrix $K(x)$ is $(x-p/x)$ times the constant matrix $\beta_1$ with zero diagonal. In the other
+direction, if $s_0$ and $s_1$ are large, the diagonal dominates, and one recovers the diagonal solutions
+\eqref{eq:diagK} with $l=1$. In the sine-Gordon model $s_0$ and $s_1$ correspond to the two
+parameters of the integrable boundary potential of Ghoshal and Zamolodchikov.
+\end{remark}
+
+\begin{remark}[Where genericity fails]
+Let $x_0\in\F^\times$ be a zero of $\det K(x)$ with $K(x_0)\neq0$. The kernel of $K(x_0)$ is then a
+proper nonzero $\B$-submodule of $V(x_0)$. So $V(x_0)$ is not simple over $\B$, and the parameter in
+Theorem~\ref{thm:generic} must indeed be generic. The zeros of $\det K$ are the boundary analogue of the
+points $x/y=q^{\pm2}$ of Theorem~\ref{thm:reducibility}. In a scattering theory such points are associated with boundary bound states.
+\end{remark}
+
+By Theorems~\ref{thm:dressing}, \ref{thm:doublerow} and \ref{thm:Kplus} we obtain for all $c$ and $s$ a
+family of commuting operators \eqref{eq:opentransfer} on $V^{\ot L}$, with $K^+=\diag(1,q^2)$. They are
+the transfer matrices of an open XXZ chain whose boundary term at one end is not diagonal.
+
+\section{The vector module for \texorpdfstring{$N\geq3$}{N at least 3}}
+
+Let $N\geq3$ and let $A$ be the cyclic matrix. One might look again for $\B$-linear maps
+$V(x)\to V(p/x)$. Numerical experiments for small $N$ find none. The reason can be seen classically. The
+involution $\theta$ of Chapter~\ref{ch:coideal} acts on $\mathfrak{sl}_N$ as $X\mapsto-X^t$, up to a
+conjugation, and this exchanges the vector representation with its dual. A boundary with the symmetry
+$\B$ reflects a particle into an antiparticle. So the natural maps are
+\[
+K(x):V(x)\to\Vb(p/x),
+\]
+with the second vector module of Definition~\ref{def:vector}. For $N=2$ the two modules are isomorphic,
+and nothing was missed.
+
+Put
+\[
+p=\prod_{i=0}^{N-1}(qc_i),\qquad g_b=\prod_{i=1}^b(qc_i)\quad(0\leq b\leq N-1),
+\]
+so that $g_0=1$. By Corollary~\ref{cor:simplylaced} the admissible pairs $(c,s)$ are those with $s=0$
+and those with $(1-q)(1-q^{-1})s_i^2=qc_i$ for all $i$.
+
+\begin{theorem}\label{thm:KN}
+Let $x$ be transcendental over $\F$. A nonzero $\B$-linear map $V(x)\to\Vb(p/x)$ exists if and only if
+$(c,s)$ is admissible. It is then unique up to a scalar, and it is given as follows.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $s=0$, then $K=\diag(g_0,g_1,\dots,g_{N-1})$.
+\item If $(1-q)(1-q^{-1})s_i^2=qc_i$ for all $i$, put $r_i=(1-q)\,s_i$. Then
+\begin{equation}\label{eq:KN}
+K(x)_{ab}=g_b\cdot\begin{cases}
+q+x\,p^{-1}\prod_ir_i&a=b,\\[0.5ex]
+(1+q)\;r_{b+1}r_{b+2}\cdots r_a&a>b,\\[0.5ex]
+(1+q)\;x\,p^{-1}\;r_{b+1}\cdots r_{N-1}\,r_0\,r_1\cdots r_a&a<b.
+\end{cases}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In case (ii), $r_i^2=-q^2c_i$. Each off-diagonal entry is the product of the $r_i$ along the path from
+$b$ to $a$ around the cycle in the direction of increasing index, and it carries the factor $x/p$ if the
+path passes the node $0$.
+
+\begin{proof}[Proof of existence in case \textup{(i)}]
+For $s=0$ we have $b_i=e_i+c_if_ik_i$. On $V(x)$, $f_ik_i=qE_{i-1,i}$, and on $\Vb(y)$,
+$f_ik_i=qE_{i,i-1}$. So for $i\neq0$
+\[
+b_i\mapsto E_{i,i-1}+qc_i\,E_{i-1,i}\ \text{ on }V(x),\qquad
+b_i\mapsto E_{i-1,i}+qc_i\,E_{i,i-1}\ \text{ on }\Vb(y).
+\]
+The two matrices are transposes of each other, as the classical picture suggests. For a diagonal matrix
+$K=\diag(g_a)$ the intertwining condition is
+\[
+g_i\,E_{i,i-1}+qc_i\,g_{i-1}\,E_{i-1,i}=g_i\,E_{i-1,i}+qc_i\,g_{i-1}\,E_{i,i-1},
+\]
+where the left side is $K$ times the first matrix and the right side the second matrix times $K$. Both
+coefficients give the same equation $g_i=qc_i\,g_{i-1}$. For $i=0$ the matrices are $xE_{0,N-1}+qc_0x^{-1}E_{N-1,0}$ and
+$yE_{N-1,0}+qc_0y^{-1}E_{0,N-1}$, and the condition is $xy\,g_0=qc_0\,g_{N-1}$, that is, $xy=p$.
+\end{proof}
+
+The existence in case (ii) is a comparison of matrix entries of the same kind, with more terms. For the
+uniqueness, $V(x)$ is simple over $\B$ by Theorem~\ref{thm:generic}, because $x=t^N$ is generic. So a
+nonzero intertwiner is injective, hence bijective, and two of them differ by an endomorphism of $V(x)$,
+which is a scalar.
+
+\begin{proof}[Proof of necessity]
+Let $K\neq0$ be an intertwiner. As we have just seen, it is invertible. Suppose that $(c,s)$ is not
+admissible. Then there are neighbouring nodes $i$ and $j=i\pm1$ for which the coefficient of
+$k_i^2k_j$ in \eqref{eq:Brelations} is not zero, and so $k_i^2k_j\in\B$. Hence $K$ conjugates the action
+of $k_i^2k_j$ on $V(x)$ into its action on $\Vb(p/x)$, and the two have the same eigenvalues with the
+same multiplicities. For $j=i+1$ the eigenvalues on $V(x)$ are $q^{-2}$ on $v_{i-1}$, $q$ on $v_i$ and
+$v_{i+1}$, and $1$ on the other basis vectors. On $\Vb$ they are the inverses of these. Since $q$ is not a
+root of unity, the two lists differ. The case $j=i-1$ is the same, with the eigenvalues $q^{-1}$,
+$q^{-1}$ and $q^2$.
+\end{proof}
+
+So the theorem is the representation-theoretic counterpart of Theorem~\ref{thm:admissible}. If $(c,s)$ is
+not admissible, the algebra $\B$ contains a part of the torus, and the torus distinguishes $V$ from
+$\Vb$. For example, for $N=3$ with $s_0=0$ and $s_1,s_2$ as in case (ii) there is no intertwiner.
+
+The necessity can also be seen directly from the linear equations for $K$. For a node $i\neq0$ and a
+column $j\notin\{i-1,i\}$, the entries of the condition for $b_i$ in this column are
+\[
+s_i(q^{-1}-1)\,K_{ij}+qc_i\,K_{i-1,j}=0,\qquad K_{ij}+s_i(q-1)\,K_{i-1,j}=0 ,
+\]
+with the determinant $(1-q)(1-q^{-1})s_i^2-qc_i$. If it is not zero, the two entries vanish. Each of these
+equations relates two entries of the same column $j\notin\{i-1,i\}$, and for $N=2$ there is no such
+column. This is why Theorem~\ref{thm:Ktwo} has no condition on $s$.
+
+\section{The twisted reflection equation}
+
+The matrices of Theorem~\ref{thm:KN} do not satisfy the reflection equation \eqref{eq:re}, which would
+not even make sense for them: they map $V$ to a different module. They satisfy the version
+\eqref{eq:refamily} for families, in which four different R-matrices occur.
+
+\begin{theorem}[Twisted reflection equation]\label{thm:twisted}
+Let $N\geq3$ and let $K$ be as in either case of Theorem~\ref{thm:KN}. Then, as an identity of matrices
+over $\F(x,y)$,
+\begin{equation}\label{eq:twisted}
+\Rc^{\Vb\Vb}(x/y)\,K_2(x)\,\Rc^{V\Vb}(xy/p)\,K_2(y)=K_2(y)\,\Rc^{V\Vb}(xy/p)\,K_2(x)\,\Rc(x/y),
+\end{equation}
+with the operators of Theorems~\ref{thm:intertwiner} and~\ref{thm:mixed}.
+\end{theorem}
+
+Here $\Rc^{V\Vb}(xy/p)$ stands for the intertwiner $V(x)\ot\Vb(p/y)\to\Vb(p/y)\ot V(x)$ on the left side,
+and for $V(y)\ot\Vb(p/x)\to\Vb(p/x)\ot V(y)$ on the right side.
+
+\begin{proof}
+Both sides are $\B$-linear maps $V(x)\ot V(y)\to\Vb(p/x)\ot\Vb(p/y)$, by
+Theorem~\ref{thm:refromintertwiners}(a). Put $x=ut^N$ and $y=t^N$. By
+Corollary~\ref{cor:tensorgeneric} the endomorphisms of $V(x)\ot V(y)$ over $\B$ and $\F(u,t)$ are
+scalars, and both sides are invertible. So they are proportional. The two sides contain the same factors
+except for $\Rc^{\Vb\Vb}(u)$ on the left and $\Rc(u)$ on the right. These are conjugate by the flip, by
+Theorem~\ref{thm:mixed}(a), so they have the same determinant, and both are equal to $\kap$ at $u=1$.
+Hence the two sides have the same determinant and agree at $u=1$, and Lemma~\ref{lem:factor} gives the
+equality.
+\end{proof}
+
+No entry of the matrix \eqref{eq:KN} was used in this proof. All that is needed is that $K$ is an
+invertible intertwiner.
+
+To complete the picture one needs the reflection of an antiparticle. The $\B$-linear maps
+$\Vb(x)\to V(p/x)$ are the multiples of $K(p/x)^{-1}$. With these, the family of all modules $V(x)$ and
+$\Vb(x)$, the four kinds of R-matrices of Theorem~\ref{thm:mixedybe} and the involution that exchanges
+$V(x)$ with $\Vb(p/x)$ satisfy the reflection equation \eqref{eq:refamily} for all pairs of modules.
+There are four equations, one for each choice of the two incoming modules, and \eqref{eq:twisted} is the
+one for two particles.
+
+\begin{example}
+For $s=0$ and $c_i=q^{-1}$ for all $i$ we have $g_b=1$ and $p=1$, so $K=1$, and \eqref{eq:twisted} is an
+identity between R-matrices,
+\[
+\Rc^{\Vb\Vb}(x/y)\,\Rc^{V\Vb}(xy)=\Rc^{V\Vb}(xy)\,\Rc(x/y).
+\]
+The identity map $V(x)\to\Vb(1/x)$ is not a homomorphism for $\U$, but it is one for $\B$.
+\end{example}
+
+\section{Outlook}
+
+The method of this chapter applies to every quantum affine algebra and every coideal subalgebra for
+which the restricted modules are generically simple. One needs the R-matrices, which are known for the
+vector modules of the classical types, and the solution of a linear system. The results of this book
+cover type $A$ and the Chevalley involution. For the other involutions of type $A$, and for the other
+types, the algebras $\B$ are replaced by more general quantum symmetric pair subalgebras, whose
+generators contain additional terms.
+
+There is also a construction that does not proceed module by module. In the same way as the R-matrices
+of all modules are images of a single universal R-matrix, the K-matrices are images of a universal
+K-matrix, which Balagovi\'c and Kolb constructed for quantum symmetric pairs of finite type and Appel and
+Vlaar for Kac--Moody type. The rationality of its action on finite-dimensional modules, which for us was
+visible in the explicit formulas, is then a theorem that needs proof, and the generic simplicity of
+Chapter~\ref{ch:restriction} is one of its ingredients.
+
+Finally, the commuting operators of Chapter~\ref{ch:doublerow} have to be diagonalised. For diagonal
+K-matrices the algebraic Bethe ansatz applies. For the non-diagonal matrices of
+Theorem~\ref{thm:Ktwo} there is no reference state, and the spectrum of the open XXZ chain with
+non-diagonal boundary terms was found by other methods, among them the representation theory of the
+$q$-Onsager algebra.
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Verify the matrices \eqref{eq:b2}, and carry out the computation of $\beta_0(y)\beta_1-\beta_1\beta_0(x)$
+in the proof of Theorem~\ref{thm:Ktwo}.
+\end{exercise}
+
+\begin{exercise}
+Show that the reflection equation for the matrix \eqref{eq:Ktwo} reduces, by \eqref{eq:Kstructure}, to
+identities between $\Rc(u)$, $\Rc(w)$ and $(\beta_1)_2$. Verify the equation directly for $s=0$.
+\end{exercise}
+
+\begin{exercise}
+For $N=3$ and $s=0$ write the matrices of $b_0,b_1,b_2$ on $V(x)$ and on $\Vb(p/x)$ and verify that
+$\diag(1,qc_1,q^2c_1c_2)$ intertwines them.
+\end{exercise}
+
+\begin{exercise}
+For $N=3$ in case (ii) write out the matrix \eqref{eq:KN} and verify the intertwining condition for
+$b_1$.
+\end{exercise}
+
+\begin{exercise}
+For $N=2$ and $s=0$ show that $\diag(g_0,g_1)$ is a $\B$-linear map $V(x)\to\Vb(p/x)$, and that its
+composition with the isomorphism $\Vb(p/x)\cong V(p/x)$ is the matrix of Theorem~\ref{thm:Ktwo} up to a
+factor.
+\end{exercise}
+
+\begin{exercise}
+Prove that a $\B$-linear map $\Vb(x)\to V(p/x)$ is a multiple of $K(p/x)^{-1}$.
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+
+The derivation of reflection matrices from the intertwining property of a coideal subalgebra is due to
+Delius and MacKay \cite{DeliusMacKay}, who gave the matrices for $c_i=q^{-1}$ in the principal gradation
+and outlined the derivation of the reflection equation. The argument that fixes the factor of
+proportionality goes back to Delius and George \cite{DeliusGeorge}, who used a specialisation at which
+the deformation is trivial. The criterion of Lemma~\ref{lem:factor} with the specialisation $u=1$, the
+formulas \eqref{eq:Ktwo} and \eqref{eq:KN} for all $c$, and the proof that admissibility is necessary
+are derived in the roadmap (\S\S3.1--3.4). The non-diagonal K-matrices for the six-vertex model were
+first found by de Vega and Gonz\'alez-Ruiz and by Ghoshal and Zamolodchikov, by solving the reflection
+equation.

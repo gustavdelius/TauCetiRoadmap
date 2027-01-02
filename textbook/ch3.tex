@@ -1,0 +1,349 @@
+\chapter{Crossing, fusion and transfer matrices}\label{ch:transfer}
+
+This chapter proves three properties of Yang--Baxter families that are used in all applications.
+\emph{Crossing} relates the R-matrix to its partial transpose, and in physical terms the scattering of a
+particle with a particle to that of a particle with an antiparticle. \emph{Fusion} builds R-matrices on
+larger spaces from a given one. The third property is the reason for the importance of the equation in
+statistical mechanics: the \emph{transfer matrices} built from a solution commute.
+
+\section{Partial transposes}\label{sec:transposes}
+
+Let $X$ be a matrix whose rows and columns are indexed by pairs, that is, an operator on $V\ot V$ for a
+finite free module $V$ with a chosen basis. Its entries are defined by
+$X(v_c\ot v_d)=\sum_{a,b}X_{(a,b),(c,d)}\,v_a\ot v_b$. The \emph{partial transposes} of $X$ are
+\[
+(X^{t_1})_{(a,b),(c,d)}=X_{(c,b),(a,d)},\qquad (X^{t_2})_{(a,b),(c,d)}=X_{(a,d),(c,b)} .
+\]
+
+\begin{lemma}\label{lem:transposes}
+Each partial transpose is a linear involution. The two commute, and their composition is the transpose.
+For matrices $A$, $B$ on $V$,
+\[
+(A\ot B)^{t_1}=A^t\ot B,\qquad (X(1\ot B))^{t_1}=X^{t_1}(1\ot B),\qquad ((1\ot B)X)^{t_1}=(1\ot B)X^{t_1}.
+\]
+\end{lemma}
+
+The proof is immediate from the definition. The partial transpose depends on the basis. It is not
+multiplicative: in general $(XY)^{t_1}\neq X^{t_1}Y^{t_1}$ and $(XY)^{t_1}\neq Y^{t_1}X^{t_1}$.
+
+\begin{example}
+The flip is $P=\sum_{a,b}E_{ab}\ot E_{ba}$, so $P^{t_1}=\sum_{a,b}E_{ab}\ot E_{ab}$. This operator sends
+$v_c\ot v_d$ to $\delta_{cd}\sum_av_a\ot v_a$. It has rank one, whereas $P$ is invertible.
+\end{example}
+
+\section{Crossing}\label{sec:crossing}
+
+Let $R(u)=P\Rc(u)$ be Jimbo's R-matrix in the matrix form. From \eqref{eq:jimboR},
+\[
+R(u)=(uq-q^{-1})\sum_aE_{aa}\ot E_{aa}+(u-1)\sum_{a\neq b}E_{aa}\ot E_{bb}
++\kap\sum_{a<b}E_{ba}\ot E_{ab}+u\kap\sum_{a>b}E_{ba}\ot E_{ab}.
+\]
+The partial transpose replaces $E_{ba}\ot E_{ab}$ by $E_{ab}\ot E_{ab}$, which maps $v_b\ot v_b$ to
+$v_a\ot v_a$. So $R(u)^{t_1}$ has a simple structure. It multiplies $v_a\ot v_b$ with $a\neq b$ by $u-1$,
+and it preserves the span of the vectors $v_a\ot v_a$, on which it acts by the $N\times N$ matrix
+\begin{equation}\label{eq:crossblock}
+M(u)_{ab}=\begin{cases}uq-q^{-1}&a=b,\\ \kap&a<b,\\ u\kap&a>b.\end{cases}
+\end{equation}
+One computes $\det M(u)=q^{-N}(u-1)^{N-1}(q^{2N}u-1)$. For $N=2$ this is the identity
+$(uq-q^{-1})^2-u\kap^2=q^{-2}(u-1)(q^4u-1)$.
+
+\begin{theorem}[Crossing]\label{thm:crossing}
+Let $D=\diag(1,q^{-2},\dots,q^{-2(N-1)})$, and assume that $u-1$ and $q^{2N}u-1$ are units. Then
+$R(u)^{t_1}$ is invertible. Put $\widetilde R(u)=\bigl((R(u)^{t_1})^{-1}\bigr)^{t_1}$. Then
+\begin{equation}\label{eq:crossing}
+D_1\,\widetilde R(u)\,D_1^{-1}\,R(w)=\frac{(qw-q^{-1})(q^{-1}w-q)}{(u-1)(w-1)},\qquad w=q^{2N}u .
+\end{equation}
+\end{theorem}
+
+The proof is a comparison of matrix entries, in the blocks just described: one inverts $M(u)$, transposes
+back, and multiplies by $R(w)$. We do not reproduce it. Section~\ref{sec:mixed} gives the conceptual reason for the
+theorem, and shows without computation that the left side must be a scalar.
+
+In words: transposing in the first factor, inverting, and transposing again gives back the inverse of the
+R-matrix, but at the shifted parameter $q^{2N}u$ and conjugated by $D$. The right side is the unitarity
+factor of Section~\ref{sec:unitarity} at $w$, divided by $(u-1)(w-1)$. In a relativistic scattering theory
+this is \emph{crossing symmetry}. By unitarity $R(w)^{-1}$ is proportional to $R_{21}(w^{-1})$, so the
+crossed R-matrix is the original one at the parameter $q^{-2N}u^{-1}$. This is the multiplicative form of
+the replacement $\theta\mapsto i\pi-\theta$ of the rapidity. The first factor with the transposed action
+is the antiparticle.
+
+\begin{remark}
+The matrix $D$ cannot be omitted. Conjugation by $D_1$ multiplies the coefficient of $E_{01}\ot E_{10}$
+in $\widetilde R(u)$ by $q^2$, and this coefficient is not zero. So over a domain \eqref{eq:crossing}
+fails with $D=1$ unless $q^2=1$. The matrix $D$ is the price for the fact that the square of the antipode
+of a quantum group is not the identity (Section~\ref{sec:duals}). In the limit $q=1$ we have $\Rc(u)=(u-1)P$, and both
+sides of \eqref{eq:crossing} are $1$.
+\end{remark}
+
+\section{Fusion}\label{sec:fusion}
+
+Let $(V_s)_{s\in S}$ with operators $\Rc_{st}$ be a family that satisfies the Yang--Baxter equation, as in
+Definition~\ref{def:ybmodules}. For tensor products of the modules define operators by the
+\emph{hexagon rules}
+\begin{equation}\label{eq:hexagon}
+\Rc_{(r,s),t}=(\Rc_{rt}\ot1)(1\ot\Rc_{st}),\qquad
+\Rc_{r,(s,t)}=(1\ot\Rc_{rt})(\Rc_{rs}\ot1),
+\end{equation}
+which are maps $(V_r\ot V_s)\ot V_t\to V_t\ot(V_r\ot V_s)$ and
+$V_r\ot(V_s\ot V_t)\to(V_s\ot V_t)\ot V_r$. The first moves $V_t$ to the left past $V_s$ and then past
+$V_r$.
+
+\begin{proposition}\label{prop:fusion}
+The rules \eqref{eq:hexagon} extend the family to one indexed by finite sequences in $S$, with the modules
+$V_{(s_1,\dots,s_n)}=V_{s_1}\ot\dots\ot V_{s_n}$. The result does not depend on the bracketing, and it
+satisfies the Yang--Baxter equation.
+\end{proposition}
+
+The operator for two sequences is the product of the $\Rc_{st}$ that moves each factor of the second
+sequence to the left of all factors of the first. The independence of the bracketing and the Yang--Baxter
+equation both follow by repeated use of \eqref{eq:ybfamily}; in pictures, one moves lines across
+intersection points.
+
+By itself this construction gives nothing new. It becomes interesting because of the following
+observation.
+
+\begin{proposition}\label{prop:fusionimage}
+The operator $\Rc_{(r,s),t}$ maps the image of $\Rc_{sr}\ot1$ into the image of $1\ot\Rc_{sr}$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:ybfamily} for the triple $(s,r,t)$,
+\[
+\Rc_{(r,s),t}\,(\Rc_{sr}\ot1)=(\Rc_{rt}\ot1)(1\ot\Rc_{st})(\Rc_{sr}\ot1)
+=(1\ot\Rc_{sr})(\Rc_{st}\ot1)(1\ot\Rc_{rt}).\qedhere
+\]
+\end{proof}
+
+Let $W\subseteq V_r\ot V_s$ be the image of $\Rc_{sr}$. Over a field the proposition says that
+$\Rc_{(r,s),t}$ restricts to a map $W\ot V_t\to V_t\ot W$. If $\Rc_{sr}$ is invertible, then $W$ is the
+whole space. But at the special values of the parameters where the R-matrix is singular, $W$ is a proper
+subspace, and one obtains a new family of R-matrices on smaller spaces. For Jimbo's R-matrix,
+\eqref{eq:spectral} shows that the image of $\Rc(q^{2})$ is $S$ and the image of $\Rc(q^{-2})$ is
+$\Lambda$. So the $q$-symmetric square and the $q$-antisymmetric square carry fused R-matrices. Iterating
+gives the higher symmetric and antisymmetric powers. In physics this is the construction of the S-matrices
+of bound states, and of the lattice models of higher spin.
+
+\subsection*{Symmetrisers from R-matrices}
+
+The projections on the $q$-symmetric and $q$-antisymmetric powers can themselves be written as products of
+R-matrices at special values of the parameter. We work in the Hecke algebra $H_n(q)$ of
+Section~\ref{sec:jimboT} over the commutative ring $R$, with $\Rc_i(u)=uT_i-T_i^{-1}$. On $V^{\ot n}$ this
+is Jimbo's R-matrix on the factors $i$ and $i+1$. Let $a$ be one of the two roots $q$ and $-q^{-1}$ of
+$a^2=\kap a+1$. Note that $\kap=a-a^{-1}$ in both cases. For $1\leq m\leq n$ put
+\[
+e_m(a)=\sum_{w\in\mathfrak S_m}a^{\ell(w)}\,T_w,\qquad p_m(t)=\prod_{k=1}^m(1+t+\dots+t^{k-1}),
+\]
+where $\mathfrak S_m$ permutes the first $m$ strands. Then $e_m(q)$ is the $q$-\emph{symmetriser} and
+$e_m(-q^{-1})$ the $q$-\emph{antisymmetriser}, and $p_m(t)=\sum_{w\in\mathfrak S_m}t^{\ell(w)}$ is the
+Poincar\'e polynomial of $\mathfrak S_m$.
+
+\begin{lemma}\label{lem:symmetrizer}
+For $i<m$ we have $T_i\,e_m(a)=e_m(a)\,T_i=a\,e_m(a)$. Hence $e_m(a)^2=p_m(a^2)\,e_m(a)$. Moreover
+\[
+e_{m+1}(a)=e_m(a)\,\bigl(1+a\,T_m+a^2\,T_mT_{m-1}+\dots+a^m\,T_mT_{m-1}\cdots T_1\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Group the elements of $\mathfrak S_m$ in pairs $w$, $s_iw$ with $\ell(s_iw)=\ell(w)+1$. Then
+$T_iT_w=T_{s_iw}$ and $T_iT_{s_iw}=\kap T_{s_iw}+T_w$, so
+\[
+T_i\bigl(a^\ell T_w+a^{\ell+1}T_{s_iw}\bigr)=a^{\ell+1}T_w+a^\ell(1+a\kap)\,T_{s_iw}
+=a\bigl(a^\ell T_w+a^{\ell+1}T_{s_iw}\bigr),
+\]
+because $1+a\kap=a^2$. The product in the other order is treated in the same way. It follows that
+$T_w\,e_m(a)=a^{\ell(w)}e_m(a)$, and summing over $w$ gives the second statement. For the last, every
+element of $\mathfrak S_{m+1}$ is uniquely a product $w'\,s_ms_{m-1}\cdots s_{m-j+1}$ with
+$w'\in\mathfrak S_m$ and $0\leq j\leq m$, and the lengths add.
+\end{proof}
+
+\begin{theorem}[Fusion of symmetrisers]\label{thm:symmetrizers}
+For $a\in\{q,-q^{-1}\}$ define $S_1(a)=1$ and
+\[
+S_{m+1}(a)=S_m(a)\,\Rc_m(a^{2m})\,S_m(a).
+\]
+Then $S_m(a)=c_m(a)\,e_m(a)$, where $c_1(a)=1$ and
+\begin{equation}\label{eq:cm}
+c_{m+1}(a)=\kap\;p_m(a^2)\;c_m(a)^2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $e_m=e_m(a)$ and $p_m=p_m(a^2)$. By induction it is enough to show
+\begin{equation}\label{eq:efusion}
+e_m\,\Rc_m(a^{2m})\,e_m=\kap\,p_m\,e_{m+1}.
+\end{equation}
+Multiply the last formula of Lemma~\ref{lem:symmetrizer} by $e_m$ from the right. On the left,
+$e_{m+1}e_m=p_m\,e_{m+1}$ by the lemma for $m+1$. On the right, $T_{m-1}\cdots T_{m-j+1}$ acts on $e_m$ as
+$a^{j-1}$, so
+\[
+p_m\,e_{m+1}=e_m^2+\sum_{j=1}^ma^{2j-1}\,e_mT_me_m=p_m\,e_m+a\,(1+a^2+\dots+a^{2(m-1)})\,e_mT_me_m .
+\]
+Multiply by $\kap$ and use $\kap a=a^2-1$, so that $\kap a(1+a^2+\dots+a^{2(m-1)})=a^{2m}-1$. This gives
+$(a^{2m}-1)\,e_mT_me_m=\kap p_m(e_{m+1}-e_m)$. Therefore
+\[
+e_m\bigl((a^{2m}-1)T_m+\kap\bigr)e_m=\kap p_m(e_{m+1}-e_m)+\kap p_m\,e_m=\kap\,p_m\,e_{m+1}.\qedhere
+\]
+\end{proof}
+
+In the notation of the roadmap, $S_m=S_m(q)$ and $A_m=S_m(-q^{-1})$, built with the parameters $q^{2m}$ and
+$q^{-2m}$, and the constants are $c_m=c_m(q)$ and $c'_m=c_m(-q^{-1})$ with $p_m(q^2)$ and $p_m(q^{-2})$ in
+\eqref{eq:cm}.
+
+\begin{corollary}\label{cor:symmetrizers}
+$T_iS_n=S_nT_i=q\,S_n$ and $T_iA_n=A_nT_i=-q^{-1}A_n$ for $i<n$. Over a field in which $q$ is not a root
+of unity the constants $c_n$ and $c'_n$ are nonzero.
+\end{corollary}
+
+\begin{example}
+$S_2=\Rc_1(q^2)=q^2T_1-T_1^{-1}=\kap\,(1+qT_1)$, in agreement with $c_2=\kap$. Next
+$c_3=\kap\cdot(1+q^2)\cdot\kap^2=\kap^3(1+q^2)$.
+\end{example}
+
+On $V^{\ot n}$ with $V=\F^N$ and the Hecke algebra acting by Theorem~\ref{thm:jimbohecke}, the image of
+$A_n$ is the $q$-exterior power of $V$. It has dimension $\binom Nn$, with a basis labelled by the
+sequences $a_1<\dots<a_n$. In particular $A_n=0$ for $n>N$: on $\F^2$ one has $A_2\neq0$ and $A_3=0$.
+
+\section{The partial trace}\label{sec:trace}
+
+Let $V$ be a finite free module with a basis $(v_a)$ and dual basis $(v_a^*)$, and let $Q$ be any module.
+The \emph{partial trace} of an operator $X$ on $V\ot Q$ is the operator on $Q$
+\[
+\tr_VX=\sum_a(v_a^*\ot1)\,X\,(v_a\ot1),
+\]
+where $v_a\ot1:Q\to V\ot Q$ and $v_a^*\ot1:V\ot Q\to Q$. If $Q$ is free with a basis, so that $X$ is a
+matrix indexed by pairs, then $(\tr_VX)_{ij}=\sum_aX_{(a,i),(a,j)}$.
+
+\begin{lemma}\label{lem:trace}
+The partial trace does not depend on the basis. It satisfies
+\begin{gather*}
+\tr_V(A\ot B)=\tr(A)\,B,\qquad
+\tr_V\bigl((1\ot B)X(1\ot C)\bigr)=B\,\tr_V(X)\,C,\\
+\tr_V\bigl((A\ot1)X\bigr)=\tr_V\bigl(X(A\ot1)\bigr),
+\end{gather*}
+and $\tr_{V\ot V'}=\tr_{V'}\circ\tr_V$ for operators on $V\ot V'\ot Q$ with $V'$ finite and free.
+\end{lemma}
+
+The third property is the cyclicity of the trace, which holds only for operators that act in the space
+that is traced. For the flip on $V\ot V$ one finds $\tr_VP=1$, and $\tr_V1=\rank V$.
+
+\section{Commuting transfer matrices}\label{sec:transfer}
+
+Let $V$ be finite and free, and let $R(x)$ be a solution of the matrix form \eqref{eq:ybematrix} of the
+Yang--Baxter equation on $V$. In this section the first factor $V$ is called the \emph{auxiliary space}.
+
+\begin{definition}
+Let $Q$ be a module. A \emph{monodromy operator} on $Q$ is a family $M(x)$ of operators on $V\ot Q$ such
+that
+\begin{equation}\label{eq:rmm}
+R_{12}(x/y)\,M_{13}(x)\,M_{23}(y)=M_{23}(y)\,M_{13}(x)\,R_{12}(x/y)
+\end{equation}
+on $V\ot V\ot Q$. Its \emph{transfer operator} is $t(x)=\tr_VM(x)$, an operator on $Q$.
+\end{definition}
+
+If one writes $M(x)$ as an $N\times N$ matrix whose entries are operators on $Q$, then \eqref{eq:rmm} is a
+set of quadratic commutation relations between these entries, the \emph{RTT relations}. The space $Q$ is
+the \emph{quantum space}.
+
+\begin{proposition}\label{prop:monodromy}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $z_1,\dots,z_L\in G$ the operator
+\[
+M(x)=R_{01}(x/z_1)\,R_{02}(x/z_2)\cdots R_{0L}(x/z_L)
+\]
+on $V\ot V^{\ot L}$ is a monodromy operator on $Q=V^{\ot L}$. Here $0$ labels the auxiliary space.
+\item If $M$ and $M'$ are monodromy operators on $Q$ and $Q'$, then $M_{0Q}(x)M'_{0Q'}(x)$ is one on
+$Q\ot Q'$.
+\item If $g\ot g$ commutes with all $R(x)$, then $g_1M(x)$ is a monodromy operator.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For $L=1$, equation \eqref{eq:rmm} is \eqref{eq:ybematrix} with the third space carrying the parameter
+$z_1$. Part (b) reduces (a) to this case, and (b) holds because \eqref{eq:rmm} can be applied first to $M$
+and then to $M'$, while $M_{13}$ commutes with $M'_{24}$. For (c),
+$R_{12}\,g_1M_{13}\,g_2M_{23}=g_1g_2\,R_{12}M_{13}M_{23}=g_1g_2\,M_{23}M_{13}R_{12}
+=g_2M_{23}\,g_1M_{13}\,R_{12}$.
+\end{proof}
+
+The parameters $z_i$ are called inhomogeneities. The matrix $g$ in (c) gives twisted periodic boundary
+conditions.
+
+\begin{theorem}\label{thm:transfer}
+Let $M$ be a monodromy operator. Then $t(x)\,t(y)=t(y)\,t(x)$ whenever $R(x/y)$ is invertible.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:trace}, $t(x)t(y)=\tr_{V\ot V}\bigl(M_{13}(x)M_{23}(y)\bigr)$, where the trace is over
+the first two factors. By \eqref{eq:rmm} and the cyclicity of the trace,
+\begin{align*}
+\tr_{V\ot V}\bigl(M_{13}(x)M_{23}(y)\bigr)&=\tr_{V\ot V}\bigl(R_{12}^{-1}\,M_{23}(y)M_{13}(x)\,R_{12}\bigr)\\
+&=\tr_{V\ot V}\bigl(M_{23}(y)M_{13}(x)\bigr)=t(y)t(x),
+\end{align*}
+with $R_{12}=R_{12}(x/y)$, which acts only in the two spaces that are traced.
+\end{proof}
+
+So each solution of the Yang--Baxter equation gives, for every $L$, a family of commuting operators on
+$V^{\ot L}$. For Jimbo's R-matrix with $N=2$, the operator $t(x)$ is the row-to-row transfer matrix of the
+six-vertex model on a lattice with $L$ columns and periodic boundary conditions, and the theorem is
+Baxter's observation that these transfer matrices commute.
+
+\begin{remark}[Local Hamiltonians]
+Let the family be regular, $\Rc(1)=\rho$, and take all $z_i=1$. Then $R(1)=\rho P$, and $t(1)$ is
+$\rho^L$ times the cyclic shift of $V^{\ot L}$. For $L=1$ this is the statement $t(z_1)=\rho$. Expanding
+$t(x)$ around $x=1$ one finds that the logarithmic derivative of $t$ at $x=1$ is a sum of operators that
+act on neighbouring factors only. For $N=2$ it is, up to a change of basis and additive and
+multiplicative constants, the Hamiltonian of the XXZ spin chain with anisotropy $\Delta=(q+q^{-1})/2$. All
+$t(x)$ commute with it. We do not use this, and we do not discuss the diagonalisation of $t(x)$ by the
+Bethe ansatz.
+\end{remark}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Prove Lemma~\ref{lem:transposes}, and find an example with $(XY)^{t_1}\neq Y^{t_1}X^{t_1}$.
+\end{exercise}
+
+\begin{exercise}
+For $N=2$ compute $R(u)^{t_1}$ and its inverse, and verify \eqref{eq:crossing}.
+\end{exercise}
+
+\begin{exercise}
+Verify \eqref{eq:efusion} for $m=1$ directly, and compute $S_3(q)$ as a combination of the six basis
+elements $T_w$ of $H_3(q)$.
+\end{exercise}
+
+\begin{exercise}
+Let $T_1,T_2$ satisfy the relations \eqref{eq:hecke} of the Hecke algebra, and $\Rc_i(u)=(u-1)T_i+\kap$.
+Expand both sides of
+\[
+\Rc_1(u)\,\Rc_2(uv)\,\Rc_1(v)=\Rc_2(v)\,\Rc_1(uv)\,\Rc_2(u)
+\]
+in the products of $T_1$ and $T_2$, and show that they agree. So the Yang--Baxter equation holds in every
+representation of the Hecke algebra, which gives a second proof of Theorem~\ref{thm:jimboybe-statement}
+by Theorem~\ref{thm:jimbohecke}. Show that $\Rc_i(a^2)=\kap\,(1+aT_i)$ and
+$T_i\,\Rc_i(a^2)=a\,\Rc_i(a^2)$. Show that
+$S_3(a)=\Rc_1(a^2)\Rc_2(a^4)\Rc_1(a^2)=\Rc_2(a^2)\Rc_1(a^4)\Rc_2(a^2)$, and deduce
+$T_1S_3(a)=T_2S_3(a)=a\,S_3(a)$ without using Theorem~\ref{thm:symmetrizers}.
+\end{exercise}
+
+\begin{exercise}
+Prove Lemma~\ref{lem:trace}. Show by an example that $\tr_V(XY)\neq\tr_V(YX)$ in general.
+\end{exercise}
+
+\begin{exercise}
+Let $N=2$ and $L=2$. Write $t(x)$ as a $4\times4$ matrix for Jimbo's R-matrix and $z_1=z_2=1$, and check
+that $t(x)$ commutes with $t(y)$.
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+
+The commuting transfer matrices are Baxter's. The formulation with monodromy operators and the relation
+\eqref{eq:rmm} is that of the quantum inverse scattering method of Faddeev, Sklyanin and Takhtajan. Fusion
+was introduced by Kulish, Reshetikhin and Sklyanin, and the construction of symmetrisers from R-matrices
+goes back to Jucys and Cherednik. The crossing relation in the form \eqref{eq:crossing}, the recursion of
+Theorem~\ref{thm:symmetrizers} with its constants, and the formulation of the partial trace for an
+arbitrary module $Q$ are derived in the roadmap (\S\S1.5--1.7). The sums $e_m(a)$ are
+\texttt{TauCeti.TypeAHeckeAlgebra.parabolicEigenSum} in the Tau Ceti library.

@@ -1,0 +1,545 @@
+\chapter{The tensor product graph and Jimbo's R-matrix}\label{ch:graph}
+
+Solutions of the Yang--Baxter equation with a spectral parameter are rarely found by solving the equation,
+which is cubic in the unknown. They are found as operators that exchange the two factors of a tensor
+product of representations of a symmetry algebra. A generator of the symmetry acts on the tensor product
+by an operator of the form $xX+yY$, where $x$ and $y$ are the spectral parameters of the two factors, and
+on the product in the opposite order by $yX+xY$. The R-matrix must therefore satisfy
+\[
+\Rc\,(xX+yY)=(yX+xY)\,\Rc .
+\]
+This equation is linear in $\Rc$. When the tensor product decomposes without multiplicities under the
+part of the symmetry that does not see the spectral parameters, it can be solved completely. The solution
+is organised by a graph whose vertices are the components of the tensor product, the \emph{tensor product
+graph}. Each edge of the graph gives the ratio of two eigenvalues of $\Rc$ as a function of $x/y$.
+
+In this chapter we treat the linear problem, which needs no representation theory. We then apply it to
+the smallest case, in which the graph has two vertices, and obtain the basic trigonometric R-matrix of
+type $A$. That this R-matrix satisfies the Yang--Baxter equation is proved in Chapter~\ref{ch:vector},
+where the symmetry algebra is available.
+
+\section{The exchange problem}\label{sec:exchange}
+
+Let $W$ be a module over the commutative ring $R$. A \emph{spectral family} on $W$ is a finite family of
+operators $\pi_\nu$, $\nu\in\mathcal N$, with
+\[
+\pi_\nu\pi_{\nu'}=\delta_{\nu\nu'}\,\pi_\nu,\qquad\sum_\nu\pi_\nu=1 .
+\]
+So $W$ is the direct sum of the images $W_\nu$ of the $\pi_\nu$. For a function $\sigma:\mathcal N\to R$
+we consider the operator $\sum_\nu\sigma_\nu\pi_\nu$, which acts on $W_\nu$ as the scalar $\sigma_\nu$. All
+operators of this form commute with each other.
+
+We fix units $t_\nu$ of $R$ and put
+\[
+T=\sum_\nu t_\nu\,\pi_\nu ,
+\]
+and we fix two operators $X$ and $Y$ on $W$ with
+\begin{equation}\label{eq:txyt}
+T\,X=Y\,T .
+\end{equation}
+The \emph{exchange problem} is to find, for given $x,y\in R$, the functions $\sigma$ for which
+$\Rc=\sum_\nu\sigma_\nu\pi_\nu$ satisfies
+\begin{equation}\label{eq:exchange}
+\Rc\,(xX+yY)=(yX+xY)\,\Rc .
+\end{equation}
+Two solutions are visible at once. For $y=0$ the equation is $\Rc X=Y\Rc$, which is solved by $\Rc=T$. For
+$x=0$ it is $\Rc Y=X\Rc$, which is solved by $\Rc=T^{-1}$. The problem is to interpolate between the two.
+
+\begin{lemma}\label{lem:blocks}
+Let $\Rc=\sum_\nu\sigma_\nu\pi_\nu$. Then, for all $\nu,\nu'\in\mathcal N$,
+\begin{equation}\label{eq:blocks}
+t_{\nu'}\,\pi_\nu\bigl(\Rc(xX+yY)-(yX+xY)\Rc\bigr)\pi_{\nu'}
+=\bigl(\sigma_\nu(xt_{\nu'}+yt_\nu)-\sigma_{\nu'}(xt_\nu+yt_{\nu'})\bigr)\,\pi_\nu X\pi_{\nu'} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiply \eqref{eq:txyt} by $\pi_\nu$ from the left and by $\pi_{\nu'}$ from the right. Since
+$\pi_\nu T=t_\nu\pi_\nu$ and $T\pi_{\nu'}=t_{\nu'}\pi_{\nu'}$, this gives
+\begin{equation}\label{eq:yblock}
+t_{\nu'}\,\pi_\nu Y\pi_{\nu'}=t_\nu\,\pi_\nu X\pi_{\nu'} .
+\end{equation}
+In the same way $\pi_\nu\Rc=\sigma_\nu\pi_\nu$ and $\Rc\pi_{\nu'}=\sigma_{\nu'}\pi_{\nu'}$, so
+\[
+\pi_\nu\bigl(\Rc(xX+yY)-(yX+xY)\Rc\bigr)\pi_{\nu'}
+=(\sigma_\nu x-\sigma_{\nu'}y)\,\pi_\nu X\pi_{\nu'}+(\sigma_\nu y-\sigma_{\nu'}x)\,\pi_\nu Y\pi_{\nu'} .
+\]
+Multiply by $t_{\nu'}$ and use \eqref{eq:yblock}.
+\end{proof}
+
+The lemma says that the exchange equation decouples into one scalar equation for each pair of components
+that $X$ connects. This suggests the following definition.
+
+\begin{definition}\label{def:tpg}
+The \emph{tensor product graph} of $X$ has the vertex set $\mathcal N$. Two vertices $\nu\neq\nu'$ are
+joined by an edge if $\pi_\nu X\pi_{\nu'}\neq0$ or $\pi_{\nu'}X\pi_\nu\neq0$. The \emph{edge relation} for
+the pair $\nu,\nu'$ is
+\begin{equation}\label{eq:edge}
+\sigma_\nu\,(xt_{\nu'}+yt_\nu)=\sigma_{\nu'}\,(xt_\nu+yt_{\nu'}) .
+\end{equation}
+\end{definition}
+
+The edge relation is symmetric in $\nu$ and $\nu'$. Where the quotients make sense it reads
+\begin{equation}\label{eq:edgeratio}
+\frac{\sigma_\nu}{\sigma_{\nu'}}=\frac{u\,t_\nu+t_{\nu'}}{u\,t_{\nu'}+t_\nu},\qquad u=\frac xy .
+\end{equation}
+The right side tends to $t_\nu/t_{\nu'}$ for $u\to\infty$ and to its inverse for $u\to0$, in agreement
+with the two solutions $T$ and $T^{-1}$ at the ends.
+
+\begin{theorem}\label{thm:exchange}
+If the edge relation \eqref{eq:edge} holds for every edge of the tensor product graph, then
+$\Rc=\sum_\nu\sigma_\nu\pi_\nu$ solves the exchange problem \eqref{eq:exchange}. If $R$ is a field, the
+converse holds.
+\end{theorem}
+
+\begin{proof}
+For $\nu=\nu'$ the right side of \eqref{eq:blocks} vanishes identically. If $\nu\neq\nu'$ are not joined,
+then $\pi_\nu X\pi_{\nu'}=0$. If they are joined, the coefficient vanishes by the edge relation. So all
+blocks of the difference of the two sides of \eqref{eq:exchange} vanish after multiplication by the unit
+$t_{\nu'}$, and the difference is the sum of its blocks. Over a field, conversely, \eqref{eq:blocks} shows
+that the coefficient vanishes whenever $\pi_\nu X\pi_{\nu'}\neq0$, and the relation is symmetric.
+\end{proof}
+
+\begin{remark}[Direction]\label{rem:direction}
+The hypothesis is $TX=YT$, and not $TY=XT$. Under the second hypothesis the same argument gives the edge
+relation with $t_\nu$ and $t_{\nu'}$ exchanged, that is, with $u$ replaced by $u^{-1}$. This is the first
+place where a convention decides whether the spectral parameter is $x/y$ or $y/x$.
+\end{remark}
+
+\section{The solution on a tree}\label{sec:tree}
+
+Let the tensor product graph be a tree: it is connected and has no cycles. For a vertex $\nu$ and an edge
+$\varepsilon$ let $\alpha_\nu(\varepsilon)$ be the end of $\varepsilon$ that is nearer to $\nu$, and
+$\beta_\nu(\varepsilon)$ the other end. Put
+\begin{equation}\label{eq:treesolution}
+\sigma_\nu(x,y)=\prod_{\varepsilon}\bigl(x\,t_{\alpha_\nu(\varepsilon)}+y\,t_{\beta_\nu(\varepsilon)}\bigr),
+\qquad\Rc(x,y)=\sum_\nu\sigma_\nu(x,y)\,\pi_\nu ,
+\end{equation}
+where the product is over all edges of the tree. Each $\sigma_\nu$ is a homogeneous polynomial in $x$ and
+$y$ whose degree is the number of edges.
+
+\begin{theorem}\label{thm:tree}
+Let the tensor product graph be a tree with $m$ edges.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The functions \eqref{eq:treesolution} satisfy the edge relation for every edge. Hence $\Rc(x,y)$
+solves the exchange problem for all $x,y\in R$.
+\item $\displaystyle\Rc(x,y)\,\Rc(y,x)=\prod_{\{\alpha,\beta\}}(xt_\alpha+yt_\beta)(xt_\beta+yt_\alpha)$,
+the product being over the edges.
+\item $\displaystyle\Rc(x,x)=x^m\prod_{\{\alpha,\beta\}}(t_\alpha+t_\beta)$.
+\item Let $R$ be a field, and suppose that $xt_\alpha+yt_\beta\neq0$ for all ordered pairs of adjacent
+vertices. Then every solution of the edge relations is a multiple of $\sigma(x,y)$, and $\sigma(x,y)$ has
+no zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $\varepsilon_0$ be the edge between $\nu$ and $\nu'$. Removing any other edge $\varepsilon$ cuts
+the tree into two pieces, and $\nu$ and $\nu'$ lie in the same piece, because $\varepsilon_0$ joins them.
+So $\varepsilon$ has the same near end for $\nu$ as for $\nu'$, and its factor is the same in $\sigma_\nu$
+and in $\sigma_{\nu'}$. Let $c$ be the product of these common factors. The near end of $\varepsilon_0$
+is $\nu$ for $\nu$ and $\nu'$ for $\nu'$. Hence
+\[
+\sigma_\nu=c\,(xt_\nu+yt_{\nu'}),\qquad\sigma_{\nu'}=c\,(xt_{\nu'}+yt_\nu),
+\]
+and both sides of \eqref{eq:edge} are $c\,(xt_\nu+yt_{\nu'})(xt_{\nu'}+yt_\nu)$. The second statement
+follows from Theorem~\ref{thm:exchange}.
+
+(b) In the product $\sigma_\nu(x,y)\sigma_\nu(y,x)$ each edge contributes
+$(xt_\alpha+yt_\beta)(yt_\alpha+xt_\beta)$, which does not depend on which end is called $\alpha$. So the
+product is the same for all $\nu$. (c) is clear.
+
+(d) Under the hypothesis both coefficients in \eqref{eq:edge} are nonzero, so $\sigma_\nu$ determines
+$\sigma_{\nu'}$ across every edge, and one of them vanishes only if the other does. Since the graph is
+connected, a solution is determined by its value at one vertex.
+\end{proof}
+
+Part (d) uses only that the graph is connected. For a connected graph with cycles the solutions of the
+edge relations therefore form a space of dimension at most one, but there may be none
+(Remark~\ref{rem:cycles}).
+
+In the language of Chapter~\ref{ch:ybe}, parts (b) and (c) say that the family $u\mapsto\Rc(u,1)$ is
+unitary, and that it is regular if all the sums $t_\alpha+t_\beta$ over the edges are units. Unitarity is
+thus a consequence of the shape of the solution, and is not an extra condition.
+
+\begin{example}[Two vertices]\label{ex:twovertices}
+For the graph with the vertices $1,2$ and one edge,
+\[
+\sigma_1=xt_1+yt_2,\qquad\sigma_2=xt_2+yt_1,\qquad\text{so}\qquad\Rc(x,y)=x\,T+y\,t_1t_2\,T^{-1} .
+\]
+Indeed $T^{-1}$ acts as $t_1^{-1}$ and $t_2^{-1}$ on the two components. If $t_1t_2=-1$, then
+$\Rc(x,y)=xT-yT^{-1}$.
+\end{example}
+
+\begin{example}[A chain]\label{ex:chain}
+For the path with the vertices $0,1,2$,
+\[
+\sigma_0=(xt_0+yt_1)(xt_1+yt_2),\qquad\sigma_1=(xt_1+yt_0)(xt_1+yt_2),\qquad\sigma_2=(xt_1+yt_0)(xt_2+yt_1).
+\]
+In general, on a chain with the vertices $0,\dots,m$ the factor of the edge between $i$ and $i+1$ in
+$\sigma_c$ is $xt_{i+1}+yt_i$ for $i<c$ and $xt_i+yt_{i+1}$ for $i\geq c$. So
+\[
+\frac{\sigma_c}{\sigma_0}=\prod_{i=0}^{c-1}\frac{u\,t_{i+1}+t_i}{u\,t_i+t_{i+1}} .
+\]
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\node[circle,draw,inner sep=1.5pt,minimum size=6mm] (a) at (0,0) {$0$};
+\node[circle,draw,inner sep=1.5pt,minimum size=6mm] (b) at (3,0) {$1$};
+\node[circle,draw,inner sep=1.5pt,minimum size=6mm] (c) at (6,0) {$2$};
+\draw (a)--(b) node[midway,above] {\small$xt_0+yt_1$};
+\draw (b)--(c) node[midway,above] {\small$xt_1+yt_2$};
+\end{tikzpicture}
+\caption{A chain with three vertices. The coefficient $\sigma_\nu$ is a product of one factor for each
+edge, in which $x$ multiplies the eigenvalue $t$ at the end nearer to $\nu$. The factors shown are those
+of $\sigma_0$.}
+\label{fig:chain}
+\end{figure}
+
+\begin{remark}[Cycles]\label{rem:cycles}
+A cycle in the graph imposes a condition. On a triangle with the vertices $a,b,c$ the three edge relations
+have a solution without zeros only if the product of the three ratios \eqref{eq:edgeratio} around the
+triangle is $1$, and one finds
+\begin{multline*}
+(xt_a+yt_b)(xt_b+yt_c)(xt_c+yt_a)-(xt_b+yt_a)(xt_c+yt_b)(xt_a+yt_c)\\
+=xy\,(x-y)\,(t_a-t_b)(t_a-t_c)(t_b-t_c).
+\end{multline*}
+So for distinct eigenvalues there is no such solution for generic $x$ and $y$. The graphs that arise from
+representations do have cycles in general. The eigenvalues $t_\nu$ are then such that the conditions hold.
+This is not proved by inspecting the graph. It follows from the existence of the R-matrix.
+\end{remark}
+
+\section{Jimbo's operator}\label{sec:jimboT}
+
+We now take $V=R^N$ with its basis $v_0,\dots,v_{N-1}$, and $W=V\ot V$. Recall that $\kap=q-q^{-1}$.
+Define the operator $T$ on $V\ot V$ by
+\begin{equation}\label{eq:jimboT}
+\begin{aligned}
+T(v_a\ot v_a)&=q\,v_a\ot v_a,\\
+T(v_a\ot v_b)&=v_b\ot v_a &&(a<b),\\
+T(v_a\ot v_b)&=v_b\ot v_a+\kap\,v_a\ot v_b &&(a>b).
+\end{aligned}
+\end{equation}
+At $q=1$ this is the flip. The asymmetry between $a<b$ and $a>b$ is essential, as we shall see.
+
+\begin{theorem}[Jimbo]\label{thm:jimbohecke}
+The operator $T$ satisfies $T^2=\kap\,T+1$, that is, $(T-q)(T+q^{-1})=0$. On $V\ot V\ot V$ the operators
+$T_1=T\ot1$ and $T_2=1\ot T$ satisfy the braid relation $T_1T_2T_1=T_2T_1T_2$.
+\end{theorem}
+
+\begin{proof}
+For $a<b$ the operator $T$ preserves the span of $v_a\ot v_b$ and $v_b\ot v_a$, and in this basis its
+matrix is $\left(\begin{smallmatrix}0&1\\1&\kap\end{smallmatrix}\right)$, whose square is
+$\left(\begin{smallmatrix}1&\kap\\ \kap&1+\kap^2\end{smallmatrix}\right)=\kap T+1$. On $v_a\ot v_a$ the
+relation is $q^2=\kap q+1$. The braid relation has to be checked on the vectors $v_a\ot v_b\ot v_c$. The
+definition \eqref{eq:jimboT} involves only the relative order of the indices, so it is enough to take
+$N=3$ and to go through the possible orderings of $a,b,c$. We leave this finite computation to the reader
+(Exercise~\ref{ex:braid}).
+\end{proof}
+
+The quadratic relation shows that $T$ is invertible, with
+\[
+T^{-1}=T-\kap .
+\]
+The \emph{Hecke algebra} $H_n(q)$ of type $A_{n-1}$ is the algebra with generators $T_1,\dots,T_{n-1}$
+and the relations
+\begin{equation}\label{eq:hecke}
+T_i^2=\kap\,T_i+1,\qquad T_iT_{i+1}T_i=T_{i+1}T_iT_{i+1},\qquad T_iT_j=T_jT_i\ \ (|i-j|>1).
+\end{equation}
+It is a deformation of the group algebra of the symmetric group $\mathfrak S_n$, to which it reduces at
+$q=1$. It is free as an $R$-module with a basis $T_w$, $w\in\mathfrak S_n$, where
+$T_w=T_{i_1}\cdots T_{i_\ell}$ for a reduced expression $w=s_{i_1}\cdots s_{i_\ell}$, and $\ell=\ell(w)$ is
+the length of $w$. By the theorem, the operators $T_i=1^{\ot(i-1)}\ot T\ot1^{\ot(n-i-1)}$ make
+$V^{\ot n}$ a module over $H_n(q)$. We use this in Section~\ref{sec:fusion}.
+
+\subsection*{The two eigenspaces}
+
+Suppose that $q+q^{-1}$ is a unit of $R$. Then
+\begin{equation}\label{eq:piSLambda}
+\pi_S=\frac{T+q^{-1}}{q+q^{-1}},\qquad\pi_\Lambda=\frac{q-T}{q+q^{-1}}
+\end{equation}
+form a spectral family, by the quadratic relation, and $T=q\,\pi_S-q^{-1}\pi_\Lambda$. Their images are
+\begin{equation}\label{eq:SLambda}
+\begin{aligned}
+S&=\operatorname{span}\{\,v_a\ot v_a,\ \ v_a\ot v_b+q\,v_b\ot v_a\ (a<b)\,\},\\
+\Lambda&=\operatorname{span}\{\,v_a\ot v_b-q^{-1}\,v_b\ot v_a\ (a<b)\,\},
+\end{aligned}
+\end{equation}
+the eigenspaces of $T$ for the eigenvalues $q$ and $-q^{-1}$. They are the $q$-analogues of the symmetric
+and the antisymmetric square of $V$, of ranks $\binom{N+1}2$ and $\binom N2$. So we are in the situation
+of Section~\ref{sec:exchange}, with
+\[
+\mathcal N=\{S,\Lambda\},\qquad t_S=q,\qquad t_\Lambda=-q^{-1},\qquad t_St_\Lambda=-1 .
+\]
+
+\section{Jimbo's R-matrix}\label{sec:jimbo}
+
+To pose an exchange problem we need operators $X$ and $Y$ with $TX=YT$. Let
+\begin{equation}\label{eq:XY}
+X=E_{0,N-1}\ot1,\qquad Y=k\ot E_{0,N-1},\qquad k=\diag(q,1,\dots,1,q^{-1}),
+\end{equation}
+where $E_{0,N-1}$ sends $v_{N-1}$ to $v_0$ and kills the other basis vectors. For $N=2$ the matrix $k$ is
+$\diag(q,q^{-1})$. In Chapter~\ref{ch:vector} these will be the two terms in the action of the affine
+generator $e_0$ on a tensor product of two vector modules. For the moment they are just two matrices.
+
+\begin{proposition}\label{prop:txyt}
+$T\,X=Y\,T$. Moreover $X$ maps the vector $v_0\ot v_{N-1}-q^{-1}v_{N-1}\ot v_0$ of $\Lambda$ to
+$-q^{-1}v_0\ot v_0\in S$, so that $S$ and $\Lambda$ are joined in the tensor product graph of $X$.
+\end{proposition}
+
+\begin{proof}
+Apply both sides to $v_a\ot v_b$. The operator $X$ kills it unless $a=N-1$, and
+$TX(v_{N-1}\ot v_b)=T(v_0\ot v_b)$ is $q\,v_0\ot v_0$ for $b=0$ and $v_b\ot v_0$ for $b>0$. On the other
+side, $Y$ sees only the terms of $T(v_a\ot v_b)$ whose second factor is $v_{N-1}$. By \eqref{eq:jimboT}
+there is such a term only if $a=N-1$. It is $q\,v_{N-1}\ot v_{N-1}$ for $b=N-1$, and $v_b\ot v_{N-1}$ for
+$b<N-1$. Now $Y$ maps $v_c\ot v_{N-1}$ to $k v_c\ot v_0$, which is $q\,v_0\ot v_0$ for $c=0$,
+$q^{-1}v_{N-1}\ot v_0$ for $c=N-1$, and $v_c\ot v_0$ otherwise. The two sides agree in all cases. The
+second statement is read off from \eqref{eq:SLambda}.
+\end{proof}
+
+So the tensor product graph is the tree with two vertices, and Example~\ref{ex:twovertices} gives the
+solution of the exchange problem:
+\[
+\sigma_S=xq-yq^{-1},\qquad\sigma_\Lambda=yq-xq^{-1},\qquad\Rc(x,y)=x\,T-y\,T^{-1} .
+\]
+It depends on $x$ and $y$ only through the ratio $u=x/y$, up to the factor $y$.
+
+\begin{definition}
+\emph{Jimbo's R-matrix} of type $A_{N-1}^{(1)}$ is the family
+\begin{equation}\label{eq:spectral}
+\Rc(u)=u\,T-T^{-1}=(uq-q^{-1})\,\pi_S+(q-uq^{-1})\,\pi_\Lambda\qquad(u\in R)
+\end{equation}
+on $V=R^N$. The first expression makes sense over every commutative ring. The second, its \emph{spectral
+decomposition}, needs $q+q^{-1}$ to be a unit.
+\end{definition}
+
+From $\Rc(u)=(u-1)T+\kap$ we find explicitly
+\begin{equation}\label{eq:jimboR}
+\begin{aligned}
+\Rc(u)(v_a\ot v_a)&=(uq-q^{-1})\,v_a\ot v_a,\\
+\Rc(u)(v_a\ot v_b)&=(u-1)\,v_b\ot v_a+\kap\,v_a\ot v_b &&(a<b),\\
+\Rc(u)(v_a\ot v_b)&=(u-1)\,v_b\ot v_a+u\kap\,v_a\ot v_b &&(a>b).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:jimboprops}
+Let $R$ be a commutative ring and $q\in R$ a unit.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For all $x,y\in R$, with $X$ and $Y$ as in \eqref{eq:XY},
+\begin{equation}\label{eq:jimboexchange}
+(xT-yT^{-1})\,(xX+yY)=(yX+xY)\,(xT-yT^{-1}).
+\end{equation}
+\item For every unit $u$,
+\begin{equation}\label{eq:jimbo-unitary}
+\Rc(u)\,\Rc(u^{-1})=q^2+q^{-2}-u-u^{-1},\qquad\text{and}\qquad\Rc(1)=\kap .
+\end{equation}
+\item Let $R$ be a field with $q^4\neq1$, and let $x,y$ be not both zero. Then the operators
+$\alpha\,\pi_S+\beta\,\pi_\Lambda$ that solve the exchange problem \eqref{eq:exchange} are the multiples
+of $xT-yT^{-1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) If $q+q^{-1}$ is a unit this is Theorem~\ref{thm:tree}(a). In general, expand the difference of the two
+sides as
+\[
+x^2\,(TX-YT)+xy\,\bigl(TY-XT+YT^{-1}-T^{-1}X\bigr)-y^2\,(T^{-1}Y-XT^{-1}).
+\]
+The first and the last term vanish by Proposition~\ref{prop:txyt}. With $T=T^{-1}+\kap$ and
+$XT^{-1}=T^{-1}Y$ we get $TY-XT=\kap(Y-X)$, and with $T^{-1}=T-\kap$ and $TX=YT$ we get
+$YT^{-1}-T^{-1}X=\kap(X-Y)$. So the middle term vanishes as well.
+
+(b) Using $T^2=\kap T+1$,
+\[
+\bigl((u-1)T+\kap\bigr)\bigl((u^{-1}-1)T+\kap\bigr)=(2-u-u^{-1})\,T^2+\kap(u+u^{-1}-2)\,T+\kap^2
+=2-u-u^{-1}+\kap^2 ,
+\]
+and $\kap^2=q^2+q^{-2}-2$. In terms of Theorem~\ref{thm:tree}(b) the factor is
+$\sigma_S(u,1)\,\sigma_S(1,u)/u=(uq-q^{-1})(u^{-1}q-q^{-1})$.
+
+(c) By Theorem~\ref{thm:exchange} the condition is the edge relation
+$\alpha\,(yq-xq^{-1})=\beta\,(xq-yq^{-1})$. If both coefficients vanished, then $x=q^2y$ and $y=q^2x$, so
+$q^4=1$ or $x=y=0$. Hence the solutions form a line, which contains $(\sigma_S,\sigma_\Lambda)$.
+\end{proof}
+
+\begin{theorem}[Yang--Baxter equation]\label{thm:jimboybe-statement}
+Jimbo's R-matrix satisfies
+\[
+\Rc_{12}(u)\,\Rc_{23}(uv)\,\Rc_{12}(v)=\Rc_{23}(v)\,\Rc_{12}(uv)\,\Rc_{23}(u)
+\]
+for all $u,v\in R$, over every commutative ring $R$ and for every unit $q$. So it is a Yang--Baxter
+family on the group of units of $R$, unitary with the factor $q^2+q^{-2}-u-u^{-1}$.
+\end{theorem}
+
+The proof is given in Section~\ref{sec:ybeproof}. It uses the algebra of Chapters~\ref{ch:algebra}
+and~\ref{ch:affine}, and Theorem~\ref{thm:jimboprops}, but nothing from Chapter~\ref{ch:transfer}. The
+idea is simple. Both sides of the equation exchange the actions of a symmetry algebra on a triple tensor
+product, in the same way as $\Rc(x/y)$ exchanges $xX+yY$ and $yX+xY$. The triple tensor product is
+irreducible for generic parameters, so by Schur's lemma the two sides are proportional. They agree on the
+vector $v_0\ot v_0\ot v_0$.
+
+By \eqref{eq:spectral}, $\Rc(u)$ is singular at $u=q^{-2}$, where it vanishes on $S$, and at $u=q^2$,
+where it vanishes on $\Lambda$. These are the two zeros of the factor in \eqref{eq:jimbo-unitary}. The
+singular points will reappear as the points of reducibility of tensor products
+(Theorem~\ref{thm:reducibility}) and as the points of fusion (Section~\ref{sec:fusion}).
+
+If $q-q^{-1}$ is a unit, the family is regular. At $q=1$ it degenerates to $\Rc(u)=(u-1)P$, which is not
+regular. One then divides by $u-1$ and obtains a constant solution, or passes to the rational limit, which
+we do not treat.
+
+\begin{warning}
+The coefficient of $v_a\ot v_b$ in \eqref{eq:jimboR} is $\kap$ for $a<b$ and $u\kap$ for $a>b$. If one uses
+the same coefficient in both cases, unitarity fails already for $N=2$, as soon as $\kap$ and $u-1$ are
+nonzero in a domain (Exercise~\ref{ex:equalcoeff}). A symmetric form of the R-matrix exists, but it needs
+a change of the spectral parameter. It is given in Proposition~\ref{prop:principal}.
+\end{warning}
+
+\begin{example}[The six-vertex model]\label{ex:sixvertex}
+For $N=2$, in the basis $v_0\ot v_0$, $v_0\ot v_1$, $v_1\ot v_0$, $v_1\ot v_1$,
+\[
+\Rc(u)=\begin{pmatrix}
+uq-q^{-1}&0&0&0\\
+0&\kap&u-1&0\\
+0&u-1&u\kap&0\\
+0&0&0&uq-q^{-1}
+\end{pmatrix}.
+\]
+The matrix form is
+\[
+R(u)=P\Rc(u)=\begin{pmatrix}
+uq-q^{-1}&0&0&0\\
+0&u-1&u\kap&0\\
+0&\kap&u-1&0\\
+0&0&0&uq-q^{-1}
+\end{pmatrix}.
+\]
+Only six entries are nonzero. They satisfy the \emph{ice rule}: the coefficient of $v_c\ot v_d$ in the
+image of $v_a\ot v_b$ vanishes unless $a+b=c+d$. If the two states are drawn as the two orientations of an
+arrow on an edge, then $R(u)$ is the matrix of Boltzmann weights of the six-vertex model, with the weights
+$a=uq-q^{-1}$, $b=u-1$ and the pair $c=\kap$, $c'=u\kap$. Here $X=E_{01}\ot1$ and
+$Y=\diag(q,q^{-1})\ot E_{01}$, and \eqref{eq:jimboexchange} is an identity between $4\times4$ matrices
+that is easily checked by hand (Exercise~\ref{ex:exchange2}).
+\end{example}
+
+\section{Symmetries and the principal gradation}
+
+\begin{proposition}\label{prop:jimbosym}
+Let $\Rc$ be Jimbo's R-matrix.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Rc(u)$ commutes with $g\ot g$ for every diagonal matrix $g$.
+\item Let $\sigma$ be the reversal $v_a\mapsto v_{N-1-a}$. Then
+$(\sigma\ot\sigma)\Rc(u)(\sigma\ot\sigma)^{-1}=P\Rc(u)P$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By \eqref{eq:jimboR}, $\Rc(u)$ maps $v_a\ot v_b$ into the span of $v_a\ot v_b$ and $v_b\ot v_a$, on
+which $g\ot g$ is a scalar. (b) Both operations exchange the roles of the cases $a<b$ and $a>b$ in
+\eqref{eq:jimboT}.
+\end{proof}
+
+Part (a) is the invariance under the Cartan subgroup. It allows a change of gradation in the sense of
+Proposition~\ref{prop:gradation}, by any homomorphism into the diagonal matrices. The most useful one
+makes the R-matrix symmetric.
+
+\begin{proposition}[Principal gradation]\label{prop:principal}
+Let $\lambda$ be a unit and $g(\lambda)=\diag(1,\lambda^{-1},\dots,\lambda^{-(N-1)})$. Then
+\[
+\Rc^{\mathrm{pr}}(\lambda)=(1\ot g(\lambda)^{-1})\,\Rc(\lambda^N)\,(g(\lambda)\ot1)
+\]
+is a Yang--Baxter family in $\lambda$, and
+\[
+\begin{aligned}
+\Rc^{\mathrm{pr}}(\lambda)(v_a\ot v_a)&=(\lambda^Nq-q^{-1})\,v_a\ot v_a,\\
+\Rc^{\mathrm{pr}}(\lambda)(v_a\ot v_b)&=(\lambda^N-1)\,v_b\ot v_a+\kap\,\lambda^{[b-a]}\,v_a\ot v_b &&(a\neq b),
+\end{aligned}
+\]
+where $[b-a]\in\{1,\dots,N-1\}$ is the residue of $b-a$ modulo $N$.
+\end{proposition}
+
+\begin{proof}
+The family $\lambda\mapsto\Rc(\lambda^N)$ is a Yang--Baxter family by
+Proposition~\ref{prop:operations}(b), and Proposition~\ref{prop:gradation} applies by
+Proposition~\ref{prop:jimbosym}(a). On $v_a\ot v_b$ the operator $g(\lambda)\ot1$ gives the factor
+$\lambda^{-a}$. On the term $v_b\ot v_a$ the operator $1\ot g(\lambda)^{-1}$ gives $\lambda^{a}$, and on
+the term $v_a\ot v_b$ it gives $\lambda^{b}$. So the coefficient of $v_a\ot v_b$ is multiplied by
+$\lambda^{b-a}$. For $a>b$ the coefficient was $\lambda^N\kap$, and $N+b-a=[b-a]$.
+\end{proof}
+
+For $N=2$ the weights are $\lambda^2q-q^{-1}$, $\lambda^2-1$ and $\kap\lambda$. After division by
+$\lambda$ they are
+\[
+a=\lambda q-\lambda^{-1}q^{-1},\qquad b=\lambda-\lambda^{-1},\qquad c=q-q^{-1},
+\]
+that is, $2\sinh(\theta+\eta)$, $2\sinh\theta$ and $2\sinh\eta$ with $\lambda=e^\theta$ and $q=e^\eta$.
+These are the familiar trigonometric weights of the symmetric six-vertex model, and they explain the
+name \emph{trigonometric R-matrix}. The form \eqref{eq:jimboR}, in which the parameter is $u=\lambda^N$,
+is said to be in the \emph{homogeneous gradation}. It has the advantage that it is polynomial of degree
+one in $u$ and needs no roots of the parameter. We use it throughout.
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}\label{ex:braid}
+Complete the proof of Theorem~\ref{thm:jimbohecke}: verify $T_1T_2T_1=T_2T_1T_2$ on
+$v_a\ot v_b\ot v_c$ for $a<b<c$, for $a=b<c$, and for two further orderings of your choice.
+\end{exercise}
+
+\begin{exercise}\label{ex:equalcoeff}
+For $N=2$ let $\Rc^\circ(u)$ be defined by \eqref{eq:jimboR} with the coefficient $\kap$ replaced by
+$u\kap$ in the second line. Compute $\Rc^\circ(u)\Rc^\circ(u^{-1})$ on the span of $v_0\ot v_1$ and
+$v_1\ot v_0$ and show that, over a domain, it is not a multiple of the identity unless $\kap(u-1)=0$.
+\end{exercise}
+
+\begin{exercise}\label{ex:exchange2}
+For $N=2$ write $X$, $Y$ and $T$ as $4\times4$ matrices. Verify $TX=YT$, and show that $TY\neq XT$ unless
+$q^2=1$. Verify \eqref{eq:jimboexchange}.
+\end{exercise}
+
+\begin{exercise}
+Verify the vectors in \eqref{eq:SLambda}, and check the two expressions in \eqref{eq:spectral} against
+\eqref{eq:jimboR} on $v_a\ot v_b$ with $a<b$.
+\end{exercise}
+
+\begin{exercise}\label{ex:ends}
+Let the tensor product graph be a tree with $m$ edges, and let $\deg\mu$ be the number of edges at the
+vertex $\mu$. Show that $\Rc(x,0)=x^m\,c\,T$ with $c=\prod_\mu t_\mu^{\deg\mu-1}$, and that $\Rc(0,y)$ is a
+multiple of $T^{-1}$. (Count how often a vertex is the near end of an edge.)
+\end{exercise}
+
+\begin{exercise}\label{ex:chain19}
+For the chain of Example~\ref{ex:chain} with $t_0=q^4$, $t_1=-1$, $t_2=q^{-2}$, compute
+$\sigma_1/\sigma_0$ and $\sigma_2/\sigma_1$ as functions of $u=x/y$, and find the values of $u$ at which
+$\Rc(u,1)$ is singular. (This is the R-matrix of a model with three states per site, see
+Example~\ref{ex:spinone}.)
+\end{exercise}
+
+\begin{exercise}
+Prove the identity of Remark~\ref{rem:cycles}. Show that on a cycle of length four with the eigenvalues
+$t_1,t_2,t_3,t_4$ in cyclic order the edge relations have a solution by nonzero polynomials in $x$ and
+$y$ if $t_1=t_3$ or $t_2=t_4$.
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+
+The R-matrix \eqref{eq:jimboR} is due to Jimbo \cite{Jimbo}, who obtained it from the vector
+representation of $U_q(\widehat{\mathfrak{sl}}_N)$ by solving the equations that we have written as the
+exchange problem; the corresponding vertex model was found earlier by Cherednik, and by Perk and Schultz.
+The tensor product graph was introduced by Zhang, Gould and Bracken \cite{ZGB} for the tensor square of a
+representation, and the method was developed by Delius, Gould and Zhang \cite{DGZ}, who determine the
+R-matrix for the product of two different representations and treat graphs with cycles. There the
+operators are intertwiners of a quantum affine algebra from the start, and the relation \eqref{eq:edge}
+appears in the form $\rho_\nu=\langle a\rangle\,\rho_{\nu'}$ with
+$\langle a\rangle=(1-xq^a)/(x-q^a)$, where the parameter $x$ of \cite{DGZ} is our $u^{-1}$ because the
+coproduct there is the opposite one. The formulation for an arbitrary pair of operators with $TX=YT$, the
+product formula \eqref{eq:treesolution} and the unitarity factor of Theorem~\ref{thm:tree} are derived in
+the roadmap (\S1.3).
+
+For two vertices with $t_1t_2=-1$ the solution $xT-yT^{-1}$ is the one that Jones \cite{Jones} called the
+Baxterisation of a representation of a Hecke algebra. In that approach the Yang--Baxter equation is
+verified directly from the relations \eqref{eq:hecke}; we indicate this in an exercise of
+Chapter~\ref{ch:transfer}. The operator $T$ agrees with the two-strand case of
+\texttt{TauCeti.KnotTheory.jimboGenerator} in the Tau Ceti library, which puts the term with $\kap$ on the
+pairs with $a>b$ as we do.

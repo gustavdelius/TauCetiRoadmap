@@ -1,0 +1,564 @@
+\chapter{Vector modules and R-matrices as intertwiners}\label{ch:vector}
+
+We now specialise to type $A_{N-1}^{(1)}$. Let $N\geq2$, let $A$ be the cyclic matrix on $I=\Z/N$, and
+$\U=U'_q(A)$. We construct its simplest modules, which have dimension $N$ and depend on a parameter, and
+we prove the main results of Part II. The space of intertwiners between the two tensor products of two
+such modules is one-dimensional and is spanned by Jimbo's R-matrix. This is an instance of a general
+statement about the tensor product graph of a module. The tensor product of three vector modules is simple
+for generic parameters, and this proves the Yang--Baxter equation for Jimbo's R-matrix.
+
+\section{The vector modules}
+
+\begin{definition}\label{def:vector}
+For $x\in\F^\times$ the \emph{vector modules} $V(x)$ and $\Vb(x)$ are the space $\F^N$ with the actions
+\begin{align*}
+V(x):\quad& e_i=E_{i,i-1},\quad f_i=E_{i-1,i}\quad(i\neq0),\qquad e_0=x\,E_{0,N-1},\quad f_0=x^{-1}E_{N-1,0},\\
+& k_iv_i=q\,v_i,\qquad k_iv_{i-1}=q^{-1}v_{i-1},\\[1ex]
+\Vb(x):\quad& e_i=E_{i-1,i},\quad f_i=E_{i,i-1}\quad(i\neq0),\qquad e_0=x\,E_{N-1,0},\quad f_0=x^{-1}E_{0,N-1},\\
+& k_iv_i=q^{-1}v_i,\qquad k_iv_{i-1}=q\,v_{i-1},
+\end{align*}
+where $k_i$ fixes the other basis vectors, and indices are read modulo $N$. We write $\vb_a$ for the basis
+vectors of $\Vb(x)$ when both modules occur.
+\end{definition}
+
+In $V(x)$ the raising operators move the basis vectors around a cycle,
+\[
+v_0\xrightarrow{\ e_1\ }v_1\xrightarrow{\ e_2\ }\cdots\xrightarrow{\ e_{N-1}\ }v_{N-1}\xrightarrow{\ e_0\ }x\,v_0 ,
+\]
+and the $f_i$ move them back. In $\Vb(x)$ the directions are reversed. The parameter $x$ sits on the
+affine node only: this is the homogeneous gradation.
+
+\begin{proposition}\label{prop:vector}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $V(x)$ and $\Vb(x)$ are $\U$-modules of type 1, and they are absolutely simple.
+\item $V(x)\cong V(y)$ if and only if $x=y$, and likewise for $\Vb$.
+\item $V(x)\cong\Vb(y)$ if and only if $N=2$ and $x=y$.
+\item The twist $V(x)(t)$ for the principal gradation is isomorphic to $V(xt^N)$, by the diagonal matrix
+$\diag(1,t^{-1},\dots,t^{-(N-1)})$. Likewise $\Vb(x)(t)\cong\Vb(xt^N)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For each $i$ the operators $e_i,f_i,k_i$ act on the span of $v_{i-1},v_i$ as in the two-dimensional
+module of $U_q(\mathfrak{sl}_2)$ and trivially on the other basis vectors; this gives \eqref{eq:rel-ef}
+for $i=j$. The relations \eqref{eq:rel-ke} are read off from the weights: $v_a$ has the weight $\mu$ with
+$\mu_a=1$, $\mu_{a+1}=-1$ and all other $\mu_i=0$. The Serre relations hold because $e_i^2=0$ and
+$e_ie_{i\pm1}e_i=0$ for $N\geq3$, and $e_i^2=0$ for $N=2$, where the relation is cubic. The weights of the
+$v_a$ are distinct, so a submodule is spanned by basis vectors, and the cycle shows that it is zero or
+everything. This argument works over every extension field.
+
+(b) The element $e_0e_{N-1}\cdots e_1$ acts on the weight space of $v_0$ as $x$.
+
+(c) The weights of $V(x)$ are the $\mu$ with $(\mu_a,\mu_{a+1})=(1,-1)$, those of $\Vb(y)$ have
+$(\mu_a,\mu_{a+1})=(-1,1)$. For $N\geq3$ these sets differ. For $N=2$ the exchange of $v_0$ and $v_1$ is an
+isomorphism $V(x)\to\Vb(x)$.
+
+(d) Let $\phi=\diag(1,t^{-1},\dots,t^{-(N-1)})$. Then $\phi\,(tE_{i,i-1})=E_{i,i-1}\,\phi$ for $i\neq0$, and
+$\phi\,(txE_{0,N-1})=tx\,E_{0,N-1}=(xt^N)E_{0,N-1}\,\phi$.
+\end{proof}
+
+\begin{remark}\label{rem:notrestriction}
+By (b), the element $e_0e_{N-1}\cdots e_1$ of degree $\delta$ maps a weight space to itself, and is not
+nilpotent. In a module that is graded by a lattice on which the simple roots are independent, an element
+of nonzero degree shifts the grading. So $V(x)$ is not the restriction of a weight module over the
+quantised enveloping algebra on a full lattice. It is a genuinely ``loop'' object. Indeed $V(x)$ is the
+pull-back of the vector representation of $U_q(\mathfrak{gl}_N)$ under Jimbo's evaluation homomorphism,
+but we shall not need this.
+\end{remark}
+
+\section{Duals}\label{sec:duals}
+
+\begin{theorem}\label{thm:duals}
+For the left dual, on which $u$ acts by the transpose of $S(u)$,
+\begin{equation}\label{eq:duals}
+V(x)^*\cong\Vb\bigl((-1)^Nq^{-N}x\bigr),\qquad \Vb(x)^*\cong V\bigl((-1)^Nq^{-N}x\bigr),\qquad
+V(x)^{**}\cong V(q^{-2N}x).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On $V(x)^*$, in the dual basis, $e_i$ acts as the transpose of $S(e_i)=-k_i^{-1}e_i$, which is
+$-q^{-1}E_{i-1,i}$ for $i\neq0$ and $-q^{-1}xE_{N-1,0}$ for $i=0$. Similarly $f_i$ acts as $-qE_{i,i-1}$,
+and $f_0$ as $-qx^{-1}E_{0,N-1}$, and $k_i$ by its inverse. Conjugate by
+$\diag\bigl(1,-q^{-1},\dots,(-q^{-1})^{N-1}\bigr)$. This turns $-q^{-1}E_{i-1,i}$ into $E_{i-1,i}$ and
+$-qE_{i,i-1}$ into $E_{i,i-1}$, and it multiplies the coefficient of $E_{N-1,0}$ by $(-q^{-1})^{N-1}$. The
+result is $\Vb(y)$ with $y=(-q^{-1})^Nx$. The second isomorphism is proved in the same way. The third
+follows from the first two, or from Section~\ref{sec:hopf}: the double dual is the twist by $S^2$, which is
+the principal twist with $t=q^{-2}$, and Proposition~\ref{prop:vector}(d) applies.
+\end{proof}
+
+So the double dual shifts the parameter by $q^{-2N}$, the product over the $N$ nodes of the factors
+$q^{-2}$ in $S^2(e_i)$. The isomorphism $V(x)^{**}\to V(q^{-2N}x)$ is the diagonal matrix
+$\diag(1,q^2,\dots,q^{2(N-1)})$. Its inverse is the matrix $D$ of the crossing relation.
+
+\section{The tensor product graph of a module}\label{sec:graphmodules}
+
+Let $\U_{\neq0}$ be the subalgebra of $\U$ generated by the $e_i,f_i,k_i^{\pm1}$ with $i\neq0$. It is an
+image of $U_q(\mathfrak{sl}_N)$. The parameter of a vector module sits on the node $0$ only, so
+$\U_{\neq0}$ acts on $V(x)$ by the vector representation, independently of $x$. This is the part of the
+symmetry that does not see the spectral parameters, in the words of Chapter~\ref{ch:graph}, and the
+operators $X$ and $Y$ of that chapter will be the two terms of $\Delta(e_0)$. Nothing in the argument is
+special to the vector modules, so we formulate it in general.
+
+For a $\U$-module $M$ and $x\in\F^\times$ let $M_x$ be the twist of $M$ by the automorphism $\tau_x$ of the
+homogeneous gradation at the node $0$ (Section~\ref{sec:spectral}). So on $M_x$ the generators $e_0$ and
+$f_0$ act as $x\,e_0$ and $x^{-1}f_0$, and the other generators act as on $M$. For example
+$V(x)=V(1)_x$. As modules over $\U_{\neq0}$ all the products $M_x\ot M_y$ are the same module $M\ot M$.
+
+\begin{theorem}[Delius--Gould--Zhang]\label{thm:graphmodules}
+Let $M$ be a finite-dimensional $\U$-module of type 1. Suppose that
+\[
+M\ot M=\bigoplus_{\nu\in\mathcal N}W_\nu
+\]
+as a module over $\U_{\neq0}$, where the $W_\nu$ are absolutely simple and pairwise not isomorphic, and
+let $\pi_\nu$ be the projections. Let $T=\sum_\nu t_\nu\pi_\nu$ with $t_\nu\in\F^\times$ satisfy
+\begin{equation}\label{eq:constant}
+T\,(e_0\ot1)=(k_0\ot e_0)\,T,\qquad T\,(1\ot f_0)=(f_0\ot k_0^{-1})\,T
+\end{equation}
+on $M\ot M$. Then for all $x,y\in\F^\times$ the space $\Hom_{\U}(M_x\ot M_y,\,M_y\ot M_x)$ consists of the
+operators
+\[
+\Rc=\sum_\nu\sigma_\nu\,\pi_\nu
+\]
+for which the edge relation \eqref{eq:edge},
+$\sigma_\nu(xt_{\nu'}+yt_\nu)=\sigma_{\nu'}(xt_\nu+yt_{\nu'})$, holds on every edge of the tensor product
+graph of $e_0\ot1$ and on every edge of the tensor product graph of $1\ot f_0$.
+\end{theorem}
+
+\begin{proof}
+An intertwiner for $\U$ is one for $\U_{\neq0}$, and by Schur's lemma the intertwiners for $\U_{\neq0}$
+are the operators $\sum_\nu\sigma_\nu\pi_\nu$. It remains to impose the generators of the node $0$. By
+Theorem~\ref{thm:levelzero} the element $k_\delta=k_0k_1\cdots k_{N-1}$ acts as the identity on modules of
+type 1, so $k_0$ acts as an element of $\U_{\neq0}$ and gives no condition.
+
+By the coproduct, $e_0$ acts on $M_x\ot M_y$ as $x\,X+y\,Y$ with $X=e_0\ot1$ and $Y=k_0\ot e_0$, and on
+$M_y\ot M_x$ as $y\,X+x\,Y$. So $\Rc$ commutes with $e_0$ if and only if it solves the exchange problem
+\eqref{eq:exchange}. Since $TX=YT$, this holds if and only if the edge relations hold on the graph of
+$X$, by Theorem~\ref{thm:exchange}.
+
+The generator $f_0$ acts on $M_x\ot M_y$ as $y^{-1}X'+x^{-1}Y'$ with $X'=1\ot f_0$ and
+$Y'=f_0\ot k_0^{-1}$, and on $M_y\ot M_x$ as $x^{-1}X'+y^{-1}Y'$. Since $TX'=Y'T$, this is an exchange
+problem with the parameters $(y^{-1},x^{-1})$ in place of $(x,y)$. Its edge relation is
+$\sigma_\nu(y^{-1}t_{\nu'}+x^{-1}t_\nu)=\sigma_{\nu'}(y^{-1}t_\nu+x^{-1}t_{\nu'})$, which is
+\eqref{eq:edge} divided by $xy$.
+\end{proof}
+
+\begin{corollary}\label{cor:treemodules}
+In the situation of the theorem, suppose that the union of the two graphs is a tree. Then the operator
+$\Rc(x,y)$ of \eqref{eq:treesolution} is an intertwiner $M_x\ot M_y\to M_y\ot M_x$ for all $x$ and $y$. It
+spans the space of intertwiners whenever $xt_\alpha+yt_\beta\neq0$ for all ordered pairs of adjacent
+vertices.
+\end{corollary}
+
+This follows from Theorem~\ref{thm:tree}. The operator $T$ has a meaning of its own: by \eqref{eq:constant}
+it is what the intertwiner becomes when $x/y$ tends to infinity, and $T^{-1}$ is the limit at zero. It
+knows only the finite quantum group. For the modules that are obtained from representations of
+$U_q(\mathfrak g)$ it is the braiding of $U_q(\mathfrak g)$, and its eigenvalue on a component with the
+highest weight $\nu$ is a sign times a power of $q$ that is given by the Casimir element
+(Remark~\ref{rem:casimir}).
+
+\section{The intertwiners of the vector modules}
+
+We apply the theorem to $M=V(1)$, with Jimbo's operator $T$ of \eqref{eq:jimboT}. Let $S$ and $\Lambda$ be
+its eigenspaces \eqref{eq:SLambda} for the eigenvalues $t_S=q$ and $t_\Lambda=-q^{-1}$.
+
+\begin{lemma}\label{lem:constant}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $T$ commutes with the action of $\U_{\neq0}$ on $V(1)\ot V(1)$. The submodules $S$ and $\Lambda$ are
+absolutely simple and not isomorphic.
+\item $T$ satisfies the two relations \eqref{eq:constant} on $V(1)\ot V(1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) That $T$ commutes with $e_i$, $f_i$ and $k_i$ for $i\neq0$ is checked on the basis vectors. Only the
+indices $i-1$ and $i$ are involved (Exercise~\ref{ex:Tcommutes}). So $S$ and $\Lambda$ are submodules.
+They are the $q$-symmetric and the $q$-antisymmetric square of the vector representation of
+$U_q(\mathfrak{sl}_N)$, which are simple and not isomorphic because $q$ is not a root of unity. Each is
+generated by a vector that is killed by all $e_i$ with $i\neq0$, namely $v_{N-1}\ot v_{N-1}$ and
+$v_{N-2}\ot v_{N-1}-q^{-1}v_{N-1}\ot v_{N-2}$, it contains no other such vector up to scalars, and the
+two vectors have different weights. (For $N=2$ the second vector spans $\Lambda$.)
+
+(b) On $V(1)$ we have $e_0=E_{0,N-1}$ and $k_0=\diag(q,1,\dots,1,q^{-1})$. So the first relation is
+Proposition~\ref{prop:txyt}. The second is proved in the same way. The operator $1\ot f_0$ kills
+$v_a\ot v_b$ unless $b=0$, and $T(1\ot f_0)(v_a\ot v_0)=T(v_a\ot v_{N-1})$ is $q\,v_{N-1}\ot v_{N-1}$ for
+$a=N-1$ and $v_{N-1}\ot v_a$ for $a<N-1$. On the other side $f_0\ot k_0^{-1}$ sees only the terms of
+$T(v_a\ot v_b)$ whose first factor is $v_0$. There is such a term only if $b=0$, and it is
+$q\,v_0\ot v_0$ for $a=0$ and $v_0\ot v_a$ for $a>0$. It is mapped to $v_{N-1}\ot k_0^{-1}v_a$, with
+$k_0^{-1}v_0=q^{-1}v_0$ and $k_0^{-1}v_{N-1}=q\,v_{N-1}$.
+\end{proof}
+
+\begin{theorem}\label{thm:intertwiner}
+For all $x,y\in\F^\times$,
+\begin{equation}\label{eq:hom}
+\Hom_{\U}\bigl(V(x)\ot V(y),\,V(y)\ot V(x)\bigr)=\F\cdot\Rc(x/y),\qquad\Rc(u)=uT-T^{-1}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:constant}, Theorem~\ref{thm:graphmodules} applies with $\mathcal N=\{S,\Lambda\}$. The
+tensor product graph of $e_0\ot1$ has the edge between $S$ and $\Lambda$, by Proposition~\ref{prop:txyt},
+and the graph of $1\ot f_0$ can have no other edge. So the intertwiners are the operators
+$\alpha\,\pi_S+\beta\,\pi_\Lambda$ that satisfy the one edge relation. By
+Theorem~\ref{thm:jimboprops}(c) they are the multiples of $xT-yT^{-1}=y\,\Rc(x/y)$. The hypothesis
+$q^4\neq1$ holds because $q$ is not a root of unity.
+\end{proof}
+
+So the R-matrix is found in three steps. The finite quantum group reduces the unknown to one number for
+each component of the tensor product. The affine generator relates the numbers of two components that it
+connects, as a function of the ratio of the spectral parameters. And a tree of such relations is solved by
+a product. For the vector modules the tree has one edge, and the result is $uT-T^{-1}$.
+
+\begin{theorem}\label{thm:reducibility}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The module $V(x)\ot V(y)$ is absolutely simple if and only if $x/y\notin\{q^2,q^{-2}\}$. At
+$x/y=q^{-2}$ the subspace $S$ is a submodule, and at $x/y=q^2$ the subspace $\Lambda$ is one.
+\item If $x/y\notin\{q^2,q^{-2}\}$, then $V(x)\ot V(y)$ has no proper nonzero subspace that is stable
+under $\U_{\neq0}$ and $e_0$, and the same holds over every extension field.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A subspace that is stable under $\U_{\neq0}$ is $0$, $S$, $\Lambda$ or everything, by
+Lemma~\ref{lem:constant}(a). The generator $e_0$ acts as $xX+yY$ with $X=e_0\ot1$ and $Y=k_0\ot e_0$ as
+before. By \eqref{eq:yblock}, $\pi_\Lambda Y\pi_S=(t_\Lambda/t_S)\,\pi_\Lambda X\pi_S$ and
+$\pi_SY\pi_\Lambda=(t_S/t_\Lambda)\,\pi_SX\pi_\Lambda$, so
+\begin{equation}\label{eq:e0blocks}
+\pi_\Lambda\,e_0\,\pi_S=(x-q^{-2}y)\,\pi_\Lambda X\pi_S,\qquad
+\pi_S\,e_0\,\pi_\Lambda=(x-q^{2}y)\,\pi_SX\pi_\Lambda .
+\end{equation}
+Both blocks of $X$ are nonzero: $\pi_SX\pi_\Lambda\neq0$ by Proposition~\ref{prop:txyt}, and $X$ maps
+$v_{N-1}\ot v_{N-1}\in S$ to $v_0\ot v_{N-1}$, which is not in $S$. Hence $S$ is stable under $e_0$ only if
+$x/y=q^{-2}$, and $\Lambda$ only if $x/y=q^2$. This proves (b) and one direction of (a). Conversely, at
+$x/y=q^{-2}$ the intertwiner $\Rc(x/y)$ vanishes on $S$ and is injective on $\Lambda$, by
+\eqref{eq:spectral}. So $S$ is its kernel, and the kernel of an intertwiner is a submodule. At $x/y=q^2$
+the kernel is $\Lambda$.
+\end{proof}
+
+The two points of reducibility are the zeros of the unitarity factor \eqref{eq:jimbo-unitary}, and the
+submodules are the spaces that carry the fused R-matrices of Section~\ref{sec:fusion}. In a scattering
+theory, they are the values of the rapidity difference at which two particles form a bound state. In
+terms of the graph, a point of reducibility is a value of $x/y$ at which one of the two factors in the
+edge relation vanishes, so that the edge no longer ties the two components together.
+
+\begin{warning}[The opposite coproduct]
+By \eqref{eq:opposite}, the intertwiner $V(x)\ot V(y)\to V(y)\ot V(x)$ for the opposite coproduct is
+$P\Rc(y/x)P$. The operator $P\Rc(x/y)P$ is an intertwiner for the opposite coproduct only if
+$(x/y)^2=1$. To compare an R-matrix in the literature with \eqref{eq:jimboR}, one has to know the
+coproduct, whether the matrix is $\Rc$, $R=P\Rc$ or $R'=\Rc P$, the gradation, and which of $x/y$ and
+$y/x$ is called the spectral parameter.
+\end{warning}
+
+\section{The Yang--Baxter equation}\label{sec:ybeproof}
+
+We can now prove that Jimbo's R-matrix satisfies the Yang--Baxter equation. Both sides of the equation
+are intertwiners between two triple tensor products. If the triple product is simple, Schur's lemma says
+that they are proportional. So the work is to prove that a triple product is simple, and it is enough to
+do so for one generic choice of the parameters. We make the third parameter an indeterminate and let it
+tend to zero. In the limit the action of the affine generators simplifies so much that simplicity can be
+seen directly.
+
+\begin{lemma}\label{lem:degenerate}
+Let $M$ be a finite-dimensional $\U$-module that has no proper nonzero subspace stable under $\U_{\neq0}$
+and $e_0$. Then $M\ot V(1)$ has no proper nonzero subspace that is stable under the operators
+\[
+\Delta(a)\ \ (a\in\U_{\neq0}),\qquad e_0\ot1,\qquad 1\ot f_0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $L$ be a nonzero stable subspace. Write an element of $L$ as $\sum_am_a\ot v_a$. Recall that on
+$V(1)$, for $i\neq0$, $f_i$ sends $v_i$ to $v_{i-1}$ and kills the other basis vectors, and that
+$\Delta(f_i)=f_i\ot k_i^{-1}+1\ot f_i$.
+
+\emph{Step 1: $L$ contains a vector $m\ot v_{N-1}$ with $m\neq0$.} Take a nonzero element of $L$ and let
+$a$ be the smallest index with $m_a\neq0$. If $a>0$, apply $\Delta(f_a)$. The result has no term with an
+index below $a-1$, and its term with the index $a-1$ is $m_a\ot v_{a-1}$. Repeating this we may assume
+$a=0$. Now apply $1\ot f_0$, which sends $v_0$ to $v_{N-1}$ and kills the other basis vectors. The result
+is $m_0\ot v_{N-1}$.
+
+\emph{Step 2.} Let $M'$ be the set of all $m\in M$ with $m\ot v_{N-1}\in L$. It is a nonzero subspace. It
+is stable under $e_0$, because $e_0\ot1$ preserves $L$. It is stable under $k_i$ for $i\neq0$, because
+$v_{N-1}$ is an eigenvector of $k_i$. It is stable under $e_i$ for $i\neq0$, because
+$\Delta(e_i)=e_i\ot1+k_i\ot e_i$ and $e_iv_{N-1}=0$. It is stable under $f_i$ for $i\neq0,N-1$, because
+$f_iv_{N-1}=0$ for these $i$.
+
+\emph{Step 3: $M'$ is stable under $f_{N-1}$.} Write $f=f_{N-1}$. Since $k_{N-1}^{-1}$ multiplies
+$v_{N-1}$ by $q^{-1}$ and $v_{N-2}$ by $q$,
+\[
+\Delta(f)^2(m\ot v_{N-1})=q^{-2}f^2m\ot v_{N-1}+(q+q^{-1})\,fm\ot v_{N-2}.
+\]
+Apply $\Delta(f_{N-2}),\dots,\Delta(f_1)$ in this order (for $N=2$ there are none), and then $1\ot f_0$. The last operator keeps only
+the terms with $v_0$ in the second factor. Such a term arises only from the second term above, and only
+if every $\Delta(f_i)$ acts on the second factor. The result is $(q+q^{-1})\,fm\ot v_{N-1}$, and
+$q+q^{-1}\neq0$.
+
+So $M'$ is stable under $\U_{\neq0}$ and $e_0$, and $M'=M$. Hence $M\ot v_{N-1}\subseteq L$. Applying
+$\Delta(f_{N-1}),\dots,\Delta(f_1)$ as in Step 1 gives $M\ot v_a\subseteq L$ for all $a$.
+\end{proof}
+
+\begin{lemma}[Reduction at $z=0$]\label{lem:reduction}
+Let $z$ be an indeterminate and let $\mathfrak B$ be a subspace of the $n\times n$ matrices over $\F(z)$,
+of dimension $d$ over $\F(z)$. Let $\mathfrak B_0$ be the set of the matrices in $\mathfrak B$ whose
+entries have no pole at $z=0$. Then the values at $z=0$ of the matrices in $\mathfrak B_0$ form a subspace
+of the $n\times n$ matrices over $\F$ of dimension $d$.
+\end{lemma}
+
+\begin{proof}
+Write $\bar b$ for the value of $b\in\mathfrak B_0$ at $z=0$. If $\bar b_1,\dots,\bar b_m$ are linearly
+independent over $\F$, then $b_1,\dots,b_m$ are linearly independent over $\F(z)$: a linear relation can
+be multiplied by a power of $z$ so that its coefficients have no pole at $0$ and do not all vanish there,
+and its value at $0$ is then a relation between the $\bar b_i$. So the dimension is at most $d$.
+Conversely, choose a basis $b_1,\dots,b_d$ of $\mathfrak B$ in $\mathfrak B_0$, which is possible after
+multiplication by powers of $z$. If $\sum_i\lambda_i\bar b_i=0$ with $\lambda_i\in\F$ and
+$\lambda_j\neq0$, replace $b_j$ by $z^{-1}\sum_i\lambda_ib_i$, which lies in $\mathfrak B_0$. This is
+again a basis. Fix $d$ matrix entries for which the $d\times d$ determinant formed from the first basis is
+not zero. Each replacement lowers the order of vanishing of this determinant at $z=0$ by one, and the
+order cannot become negative. So after finitely many steps the $\bar b_i$ are linearly independent.
+\end{proof}
+
+\begin{proposition}\label{prop:triple}
+Let $x,y\in\F^\times$ with $x/y\notin\{q^2,q^{-2}\}$, and let $z$ be an indeterminate. Then
+$V(x)\ot V(y)\ot V(z)$ is an absolutely simple module over $\F(z)$.
+\end{proposition}
+
+\begin{proof}
+Put $M=V(x)\ot V(y)$, so that the module is $M\ot V(z)$ and has dimension $n=N^3$. On it
+\begin{equation}\label{eq:zaction}
+e_0=e_0\ot1+z\,(k_0\ot e_0),\qquad z\,f_0=z\,(f_0\ot k_0^{-1})+1\ot f_0 ,
+\end{equation}
+where on the right the second factors are the operators of $V(1)$, and the elements of $\U_{\neq0}$ act
+by matrices that do not contain $z$. Let $\mathfrak B$ be the span over $\F(z)$ of the matrices by which
+$\U$ acts. It is an algebra. Let $\mathfrak B_0$ and the values at $z=0$ be as in
+Lemma~\ref{lem:reduction}. The values form an algebra $\bar{\mathfrak B}$ over $\F$ of the same dimension
+as $\mathfrak B$. By \eqref{eq:zaction}, $\bar{\mathfrak B}$ contains $e_0\ot1$ and $1\ot f_0$, and it
+contains $\Delta(a)$ for $a\in\U_{\neq0}$. By Theorem~\ref{thm:reducibility}(b) and
+Lemma~\ref{lem:degenerate} these operators have no common invariant subspace in $M\ot V(1)$, over $\F$ or
+over an extension field. By Burnside's theorem they generate the algebra of all $n\times n$ matrices. So
+$\mathfrak B$ has dimension $n^2$, that is, $\U$ acts on $M\ot V(z)$ by all matrices.
+\end{proof}
+
+\begin{theorem}[Yang--Baxter equation]\label{thm:jimboybe}
+Let $R$ be a commutative ring and $q\in R$ a unit. Jimbo's R-matrix on $R^N$ satisfies
+\begin{equation}\label{eq:jimboybe}
+\Rc_{12}(u)\,\Rc_{23}(uv)\,\Rc_{12}(v)=\Rc_{23}(v)\,\Rc_{12}(uv)\,\Rc_{23}(u)
+\end{equation}
+for all $u,v\in R$.
+\end{theorem}
+
+\begin{proof}
+\emph{Generic parameters.} Let $q$, $u$ and $v$ be indeterminates, and work over the field
+$\mathbb Q(q,u,v)$. By Theorem~\ref{thm:intertwiner}, $\Rc(v)$ is an intertwiner $V(v)\ot V(1)\to V(1)\ot
+V(v)$, $\Rc(uv)$ is one $V(v)\ot V(u^{-1})\to V(u^{-1})\ot V(v)$, and $\Rc(u)$ is one
+$V(1)\ot V(u^{-1})\to V(u^{-1})\ot V(1)$. So both sides of \eqref{eq:jimboybe} are intertwiners
+\[
+V(v)\ot V(1)\ot V(u^{-1})\longrightarrow V(u^{-1})\ot V(1)\ot V(v).
+\]
+The left side is invertible, by \eqref{eq:jimbo-unitary}. By Proposition~\ref{prop:triple}, with
+$\F=\mathbb Q(q,v)$, $x=v$, $y=1$ and $z=u^{-1}$, the source is absolutely simple. Hence the two sides are
+proportional. Each $\Rc(w)$ multiplies $v_0\ot v_0$ by $wq-q^{-1}$, so both sides multiply
+$v_0\ot v_0\ot v_0$ by $(uq-q^{-1})(uvq-q^{-1})(vq-q^{-1})\neq0$. They are equal.
+
+\emph{Specialisation.} By \eqref{eq:jimboR} the matrix entries of both sides of \eqref{eq:jimboybe} are
+polynomials in $u$, $v$, $q$ and $q^{-1}$ with integer coefficients. We have shown that they agree as
+rational functions. So they agree as polynomials, and the identity holds after any substitution of a unit
+$q$ and elements $u,v$ of a commutative ring.
+\end{proof}
+
+This proves Theorem~\ref{thm:jimboybe-statement}. The argument by Schur's lemma is the way in which
+R-matrices are shown to satisfy the Yang--Baxter equation for all quantum affine algebras. We shall use
+the same argument for the reflection equation in Chapter~\ref{ch:kmatrix}. Usually the existence of an
+intertwiner and the Yang--Baxter equation are both deduced from the universal R-matrix of the quantum
+affine algebra, an element of a completion of $\U\ot\U$. We have avoided it: existence came from the
+explicit solution of the edge relation, and the Yang--Baxter equation from
+Proposition~\ref{prop:triple}.
+
+\subsection*{Other modules}
+
+\begin{remark}[The eigenvalues of $T$]\label{rem:casimir}
+Let $\epsilon_1,\dots,\epsilon_N$ be orthonormal, and for a highest weight $\lambda$ of
+$\mathfrak{gl}_N$ let $C(\lambda)=(\lambda,\lambda+2\rho)$ be the eigenvalue of the Casimir element, so
+that $C(\epsilon_1)=N$, $C(2\epsilon_1)=2N+2$ and $C(\epsilon_1+\epsilon_2)=2N-2$. Then
+\[
+t_S=q^{\,(C(2\epsilon_1)-2C(\epsilon_1))/2},\qquad t_\Lambda=-q^{\,(C(\epsilon_1+\epsilon_2)-2C(\epsilon_1))/2}.
+\]
+This is the general rule of \cite{DGZ}: for the tensor square of a module that comes from the
+representation of the finite quantum group with the highest weight $\lambda$, the eigenvalue on the component with the highest weight $\nu$ is
+$\epsilon(\nu)\,q^{(C(\nu)-2C(\lambda))/2}$, where $\epsilon(\nu)=\pm1$ is the parity of the component,
+and two components that are joined in the graph have opposite parities. With
+$t_\nu/t_{\nu'}=-q^{a}$ and $a=(C(\nu)-C(\nu'))/2$ the ratio \eqref{eq:edgeratio} becomes
+\[
+\frac{\sigma_\nu}{\sigma_{\nu'}}=\frac{uq^{a}-1}{q^{a}-u},
+\]
+so every edge contributes one such factor, and the R-matrix can be read off from the graph and the
+Casimir eigenvalues.
+\end{remark}
+
+\begin{example}[Three states per site]\label{ex:spinone}
+Let $N=2$. By Theorem~\ref{thm:reducibility} the three-dimensional space $S$ is a submodule of
+$V(q^{-1})\ot V(q)$. Call it $M$. Then $M_w\subseteq V(q^{-1}w)\ot V(qw)$. Under
+$\U_{\neq0}$, an image of $U_q(\mathfrak{sl}_2)$, the module $M$ is the representation of spin $1$, and
+$M\ot M=W_0\oplus W_1\oplus W_2$ with the dimensions $5$, $3$ and $1$. The operator $T_2T_1T_3T_2$ on
+$V^{\ot4}$, which moves the first two factors past the last two, preserves $S\ot S$. Its restriction $T$
+to $M\ot M$ satisfies \eqref{eq:constant}, because each $T_i$ moves $e_0$ one step to the right and leaves
+a factor $k_0$ behind, by Lemma~\ref{lem:constant}. Its eigenvalues on $W_0,W_1,W_2$ are
+\[
+t_0=q^4,\qquad t_1=-1,\qquad t_2=q^{-2},
+\]
+and the tensor product graph is the chain $W_0$ --- $W_1$ --- $W_2$. By Example~\ref{ex:chain} and
+Corollary~\ref{cor:treemodules} the intertwiner $M_x\ot M_y\to M_y\ot M_x$ is a multiple of
+\[
+\pi_0+\frac{u-q^4}{1-uq^4}\,\pi_1+\frac{(u-q^4)(u-q^2)}{(1-uq^4)(1-uq^2)}\,\pi_2,\qquad u=\frac xy .
+\]
+This is the R-matrix of the vertex model with nineteen nonzero weights of Zamolodchikov and Fateev, and
+of the XXZ chain of spin $1$. It is singular at $u=q^{\pm4}$ and at $u=q^{\pm2}$. The same operator is
+obtained by fusion from four copies of Jimbo's R-matrix, as in Section~\ref{sec:fusion}, but the graph
+gives its spectral decomposition at once.
+\end{example}
+
+For the products of two $q$-symmetric powers, or of two $q$-antisymmetric powers, of the vector module of
+any rank the graph is again a chain, and the R-matrix is a sum of products of factors
+$(uq^a-1)/(q^a-u)$ over the components \cite{DGZ}. For other modules and other algebras the graph may have
+cycles, and the components may occur with multiplicities; then the method gives only a part of the
+answer. It has been applied to the twisted quantum affine algebras \cite{DGZtwisted} and to quantum
+affine superalgebras \cite{DGLZ}, where some of the R-matrices depend on continuous parameters in
+addition to the spectral parameter. The points at which a factor vanishes are the points of reducibility
+of the tensor product. They were used in \cite{DeliusZhang} to construct irreducible representations of
+quantum affine algebras that do not remain irreducible over the finite quantum group.
+
+\section{Intertwiners with the second vector module}\label{sec:mixed}
+
+For $N\geq3$ the module $\Vb(x)$ is not isomorphic to any $V(y)$. It is the dual of one, and in physical
+terms it carries the antiparticles. We need the intertwiners for all four combinations of $V$ and $\Vb$.
+
+\begin{theorem}\label{thm:mixed}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Hom_{\U}\bigl(\Vb(x)\ot\Vb(y),\Vb(y)\ot\Vb(x)\bigr)$ is spanned by
+\[
+\Rc^{\Vb\Vb}(x/y),\qquad\Rc^{\Vb\Vb}(u)=u\,\bar T-\bar T^{-1},\qquad\bar T=PTP .
+\]
+\item Put $z=(-q)^{-N}y/x$. Then $\Hom_{\U}\bigl(V(x)\ot\Vb(y),\Vb(y)\ot V(x)\bigr)$ is spanned by the
+operator $\Rc^{V\Vb}(x/y)$ with
+\begin{equation}\label{eq:mixedR}
+\begin{aligned}
+v_a\ot\vb_b&\mapsto(z-1)\,\vb_b\ot v_a\qquad(a\neq b),\\
+v_a\ot\vb_a&\mapsto(qz-q^{-1})\,\vb_a\ot v_a
++\kap\sum_{c<a}(-q)^{c-a}\,\vb_c\ot v_c
++\kap\,z\sum_{c>a}(-q)^{c-a}\,\vb_c\ot v_c .
+\end{aligned}
+\end{equation}
+\item On the span of the vectors $v_a\ot\vb_a$ the determinant of $\Rc^{V\Vb}(x/y)$ is
+$q^N(z-1)^{N-1}(z-q^{-2N})$. So the operator is invertible if and only if $z\notin\{1,q^{-2N}\}$.
+\end{enumerate}
+\end{theorem}
+
+Where $\Rc^{V\Vb}(x/y)$ is invertible we define $\Rc^{\Vb V}(y/x)$ as its inverse, an intertwiner
+$\Vb(y)\ot V(x)\to V(x)\ot\Vb(y)$.
+
+The structure of \eqref{eq:mixedR} is easy to understand. The vector $\sum_c(\text{coefficients})\,\vb_c\ot
+v_c$ is what a particle and an antiparticle can turn into: they annihilate and a new pair is created. For
+$a\neq b$ the pair $v_a\ot\vb_b$ cannot annihilate, and is only transmitted. Compare this with the
+structure of the partially transposed R-matrix in Section~\ref{sec:crossing}: it is the same. The two
+exceptional values of $z$ are the values at which one of the modules is the dual of the other. By
+\eqref{eq:duals}, $z=q^{-2N}$ means $\Vb(y)\cong V(x)^*$, and $z=1$ means $V(x)\cong\Vb(y)^*$. There the
+tensor product contains or maps onto the trivial module, and is not simple.
+
+\begin{theorem}\label{thm:mixedybe}
+The four kinds of operators $\Rc$, $\Rc^{\Vb\Vb}$, $\Rc^{V\Vb}$ and $\Rc^{\Vb V}$ satisfy the Yang--Baxter
+equation \eqref{eq:ybfamily} for all triples of modules $V(x)$ and $\Vb(y)$ for which they are defined.
+\end{theorem}
+
+In the language of Definition~\ref{def:ybmodules}, the family of modules is indexed by two copies of
+$\F^\times$. By \eqref{eq:duals} the operators with one factor $\Vb$ are, up to scalars, partial
+transposes of $\Rc(u)$ or of its inverse, and the equations follow from \eqref{eq:ybe} by transposition.
+
+\subsection*{Crossing revisited}
+
+We can now explain Theorem~\ref{thm:crossing}. Transposing an intertwiner in one factor replaces a module
+by a dual. So $R(u)^{t_1}$ and its inverse are intertwiners for tensor products of a dual of $V$ with $V$,
+and $\widetilde R(u)=((R(u)^{t_1})^{-1})^{t_1}$ is one for a double dual of $V$ with $V$. By
+\eqref{eq:duals} a double dual of $V(x)$ is again a vector module, with the parameter multiplied by
+$q^{-2N}$ for the left dual and by $q^{2N}$ for the right dual, and a diagonal matrix $D^{\pm1}$
+identifies the two. Hence $D_1\widetilde R(u)D_1^{-1}$ is an intertwiner between the same modules as the
+inverse of an R-matrix at a parameter shifted by $q^{\pm2N}$, and by the uniqueness in
+Theorem~\ref{thm:intertwiner} it is a multiple of it. This is \eqref{eq:crossing}, up to the sign of the
+shift and the scalar on the right side. Both are found by a computation on one vector.
+
+\begin{example}
+For $N=2$ the isomorphism $V(y)\cong\Vb(y)$ exchanges the basis vectors. It carries
+$\Rc^{V\Vb}(u)$ to a multiple of $\Rc(u)$. For the six-vertex model, crossing is therefore a symmetry of
+one R-matrix. For $N\geq3$ it relates two different ones.
+\end{example}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Verify the Serre relations on $V(x)$ for $N=2$ and for $N=3$.
+\end{exercise}
+
+\begin{exercise}\label{ex:e0}
+For $N=2$ write $e_0$ and $f_0$ on $V(x)\ot V(y)$ as $4\times4$ matrices, and verify that
+$\Rc(x/y)\,e_0=e_0'\,\Rc(x/y)$, where $e_0'$ is the matrix on $V(y)\ot V(x)$, with the matrix of
+Example~\ref{ex:sixvertex}. Verify that $P\Rc(x/y)$ does not intertwine.
+\end{exercise}
+
+\begin{exercise}\label{ex:Tcommutes}
+Show that Jimbo's operator $T$ commutes with $\Delta(e_i)$, $\Delta(f_i)$ and $\Delta(k_i)$ on
+$V(1)\ot V(1)$ for $i\neq0$. Show that it does not commute with $\Delta(e_0)$.
+\end{exercise}
+
+\begin{exercise}
+Let $w=v_{N-1}\ot v_{N-1}$, $s=v_0\ot v_{N-1}+q\,v_{N-1}\ot v_0\in S$ and
+$\lambda=v_0\ot v_{N-1}-q^{-1}v_{N-1}\ot v_0\in\Lambda$. Show that on $V(x)\ot V(y)$
+\[
+e_0w=x\,v_0\ot v_{N-1}+q^{-1}y\,v_{N-1}\ot v_0
+=\frac{q^{-1}(x+y)\,s+(qx-q^{-1}y)\,\lambda}{q+q^{-1}} .
+\]
+Apply an operator $\Phi=\alpha\,\pi_S+\beta\,\pi_\Lambda$ and recover the edge relation from
+$\Phi(e_0w)=e_0\Phi(w)$, without using Chapter~\ref{ch:graph}. Compare with \eqref{eq:e0blocks}.
+\end{exercise}
+
+\begin{exercise}
+Verify the formula for $\Delta(f)^2(m\ot v_{N-1})$ in the proof of Lemma~\ref{lem:degenerate}. For $N=2$
+and $M=V(x)\ot V(y)$ find the dimension of the algebra generated by $\U_{\neq0}$ and $e_0$ at
+$x/y=q^2$.
+\end{exercise}
+
+\begin{exercise}
+In Example~\ref{ex:spinone} show that $e_0$ acts on $M\subseteq V(q^{-1})\ot V(q)$ as $\Delta(f_1)$, and
+$f_0$ as $\Delta(e_1)$. Verify the first relation in \eqref{eq:constant} for $T_2T_1T_3T_2$ from the
+relation for $T$. Find the eigenvalue of $T_2T_1T_3T_2$ on $v_1\ot v_1\ot v_1\ot v_1$.
+\end{exercise}
+
+\begin{exercise}
+Prove the second isomorphism in \eqref{eq:duals}. Find the matrix of the isomorphism
+$V(x)^{**}\to V(q^{-2N}x)$.
+\end{exercise}
+
+\begin{exercise}
+For $N=2$ deduce \eqref{eq:mixedR} from \eqref{eq:jimboR} and the isomorphism $V(y)\cong\Vb(y)$, and check
+the determinant in Theorem~\ref{thm:mixed}(c).
+\end{exercise}
+
+\begin{exercise}
+Show that the evaluation map $V(x)^*\ot V(x)\to\F$ is a homomorphism of modules, and that the
+coevaluation $\F\to V(x)\ot V(x)^*$ is one. Conclude that $V(x)\ot\Vb(y)$ is not simple at $z=q^{-2N}$.
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+
+The vector modules and their intertwiner are due to Jimbo \cite{Jimbo}, who also observed that the
+Yang--Baxter equation follows from the simplicity of the triple tensor product. The determination of
+intertwiners by the tensor product graph, Theorem~\ref{thm:graphmodules}, is due to Delius, Gould and
+Zhang \cite{DGZ}, after \cite{ZGB}. In \cite{DGZ} the operator $T$ is the R-matrix of the finite quantum
+group, the relations \eqref{eq:constant} are consequences of Jimbo's equations, and existence and the
+Yang--Baxter equation come from the universal R-matrix. The statement of
+Theorem~\ref{thm:intertwiner} for all $x$ and $y$, including the points of reducibility, the proof of
+Proposition~\ref{prop:triple} by reduction at $z=0$, the formulas
+\eqref{eq:duals} with their signs, and the mixed intertwiner \eqref{eq:mixedR} in these conventions are
+derived in the roadmap (\S\S2.6--2.8). The points of reducibility of Theorem~\ref{thm:reducibility} are
+those predicted by \cite{DeliusZhang}. In the theory of Chari and Pressley, $V(x)$ is the fundamental
+module whose Drinfeld polynomial has a single root determined by $x$, and $\Vb(x)$ is the fundamental
+module for the last node of the finite Dynkin diagram.
