@@ -50,7 +50,8 @@ left modules. Composition of operators is written as a product, and the right-mo
 *Tensor legs.* For an operator $X$ on $V\otimes V$, $X_{12}$ and $X_{23}$ act on $V\otimes V\otimes V$.
 For an operator $K$ on $V$, $K_1=K\otimes1$ and $K_2=1\otimes K$. The flip is
 $P(v\otimes w)=w\otimes v$, and $X_{21}=PX_{12}P$. The partial transposes $X^{t_1}$ and $X^{t_2}$ are
-taken in a basis of a finite free module.
+taken in a basis of a finite free module, as in TrigonometricRMatrices §1.5. The partial trace $\mathrm{tr}_ V$ is that of
+TrigonometricRMatrices §1.7.
 
 *Names.* The letter $K$ always denotes a reflection matrix. The field is $\mathbb F$, and $\mathbb F(x)$ is its field of rational
 functions.
@@ -68,8 +69,8 @@ convention for rows is that of QuantumEnvelopingAlgebras, $a_{ij}=\langle\alpha_
 
 *Hopf structure.* The coproduct is that of QuantumEnvelopingAlgebras and Tau Ceti,
 $\Delta(e_i)=e_i\otimes1+k_i\otimes e_i$ and $\Delta(f_i)=f_i\otimes k_i^{-1}+1\otimes f_i$, with $k_i$
-group-like. Many papers use the opposite coproduct. Passing to it conjugates every braid-form
-operator by the flip, and turns left coideals into right coideals.
+group-like. Many papers use the opposite coproduct. Passing to it exchanges the two factors of every tensor product. A
+braid-form operator $\check R_{st}$ is then replaced by $P\check R_{ts}P$, and left coideals become right coideals.
 
 *Quantum numbers.* $[n]_ i=(q_i^n-q_i^{-n})/(q_i-q_i^{-1})$, and the Gaussian binomials in $q_i$ are
 the symmetric ones of QuantumEnvelopingAlgebras.
@@ -136,10 +137,11 @@ Determine all invertible diagonal matrices over $\mathbb F(x)$
 that satisfy (1.1) as an identity over $\mathbb F(x,y)$. Put $\rho_\xi(x)=(\xi p/x-1)/(\xi x-1)$ for $\xi\in \mathbb F$, and
 $\rho_\infty(x)=p/x^2$. Prove that (1.1) holds iff for all $a<b$ the ratio $K_{aa}/K_{bb}$ is $\rho_\xi$ for some
 $\xi\in \mathbb F\cup\lbrace\infty\rbrace$, which may depend on $a$ and $b$.
-Prove that $\rho_\xi\rho_\eta$ with $\xi,\eta\neq0$ is again of this form
-iff $\xi\eta p=1$, and then it is $\rho_\infty$. Deduce that up to multiplication by a function $K$ is the identity, or has two blocks
-with ratio $\rho_\xi$, or has three blocks with the consecutive ratios $\rho_\xi$ and $\rho_{1/(\xi p)}$, where
-$\xi\in \mathbb F^\times$.
+Prove that $\rho_\xi\rho_\eta$ with $\xi,\eta\in \mathbb F^\times$ is again of this form
+iff $\xi\eta p=1$, and then it is $\rho_\infty$. Prove that $\rho_\infty\rho_\eta$ is not of this form for
+$\eta\in \mathbb F^\times\cup\lbrace\infty\rbrace$. Deduce that up to multiplication by a function $K$ is the identity, or has
+two blocks with ratio $\rho_\xi$ for some $\xi\in \mathbb F^\times\cup\lbrace\infty\rbrace$, or has three blocks with the
+consecutive ratios $\rho_\xi$ and $\rho_{1/(\xi p)}$ for some $\xi\in \mathbb F^\times$.
 
 (De Vega–González-Ruiz 1993 for two blocks, in other conventions. The classification is derived here: the
 operator $\check R$ preserves the span of $v_a\otimes v_b$ and $v_b\otimes v_a$, and on it the equation determines the ratio
@@ -149,6 +151,8 @@ at $x$ from its value at $y$.)
 
 **Check.** Exchanging the two blocks in (1.4) gives a solution only for $l=0$ and $l=N$, if $\xi\neq0$ and $q^2\neq1$
 in a field.
+
+**Check.** For $N=2$, $\mathrm{diag}(p,x^2)$ is a solution. Its ratio is $\rho_\infty$, and no multiple of it by a function has the form (1.4).
 
 **Check.** For $N=3$, $\mathrm{diag}\bigl(\tfrac px(\tfrac{\xi p}x-1),\tfrac px(\xi x-1),x(\tfrac{\xi p}x-1)\bigr)$ is a
 solution with three blocks.
@@ -195,7 +199,7 @@ For the family of TrigonometricRMatrices §1.4, prove that $K^+=\mathrm{diag}(1,
 
 (Sklyanin 1988 for families with more symmetry; the form (1.6) is derived here.)
 
-*Needs:* TrigonometricRMatrices §§1.4–1.5; §§1.1–1.3.
+*Needs:* TrigonometricRMatrices §§1.4–1.5, 1.7; §§1.1–1.3.
 
 **Check.** For $N=2$, two sites and generic parameters, the operators $t(x)$ do not commute if $K^+$ is replaced by the
 identity.
@@ -367,9 +371,9 @@ argument is the same in outline.)
 
 *Needs:* TrigonometricRMatrices §2.4; §§2.2, 2.5; Mathlib `RatFunc` and ranks of matrices over local rings.
 
-**Check.** The parameter must be generic. For $N=2$ let $x\in \mathbb F^\times$ be a zero of the determinant of the matrix
-$K(x)$ in §3.2,
-with $K(x)\neq0$. Then the kernel of $K(x)$ is a proper nonzero $B_{c,s}$-submodule of $V(x)$.
+**Check.** The parameter must be generic. Let $N=2$, $s=0$ and $x\in \mathbb F^\times$ with $x^2=q^2c_0c_1$. On the module $V(x)$ of
+TrigonometricRMatrices §2.6 the elements $b_1$ and $b_0$ act as $E_{10}+qc_1E_{01}$ and as $x/(qc_1)$ times this matrix. If
+$r^2=qc_1$ with $r\in \mathbb F$, the vector $rv_0+v_1$ spans a $B_{c,s}$-submodule.
 
 ## Layer 3: intertwiners for coideal subalgebras
 
@@ -418,6 +422,9 @@ Deduce from §1.4 a family of commuting operators on $V^{\otimes L}$ for all $c$
 
 **Check.** For $s=0$, $K(x)$ is a multiple of a constant matrix with zero diagonal.
 
+**Check.** If $x_0\in \mathbb F^\times$ is a zero of $\det K(x)$ with $K(x_0)\neq0$, the kernel of $K(x_0)$ is a proper nonzero
+$B_{c,s}$-submodule of $V(x_0)$. So the parameter in §2.6 must be generic.
+
 **Check.** At $x^2=p$ the matrix is $(q-q^{-1})(qc_1s_0+xs_1)$ times the identity, so $K$ is regular if this factor is not
 zero.
 
@@ -445,13 +452,15 @@ In the second case $r_i^2=-q^2c_i$, and each off-diagonal entry is the product o
 in the direction of increasing node index.
 
 For existence compare matrix entries. For the converse, let $K\neq0$ be an intertwiner. By §2.6 it is invertible. For a
-node $i$ and a column $j\notin\lbrace i-1,i\rbrace$ the condition for $b_i$ gives two linear equations,
+node $i\neq0$ and a column $j\notin\lbrace i-1,i\rbrace$ the condition for $b_i$ gives two linear equations,
 
 $$
 s_i(q^{-1}-1)K_{ij}+qc_iK_{i-1,j}=0,\qquad K_{ij}+s_i(q-1)K_{i-1,j}=0,
 $$
 
-with determinant $(1-q)(1-q^{-1})s_i^2-qc_i$, and there are two similar equations for each row. If the determinant is not zero for some
+with determinant $(1-q)(1-q^{-1})s_i^2-qc_i$. For $i=0$ the equations are
+$s_0(q^{-1}-1)K_{0j}+qc_0\tfrac xpK_{N-1,j}=0$ and $\tfrac pxK_{0j}+s_0(q-1)K_{N-1,j}=0$, with the same determinant.
+There are two similar equations for each row. If the determinant is not zero for some
 $i$, the rows and columns $i-1$ and $i$ vanish outside the block of these two indices. Passing to the
 neighbouring nodes one after the other, prove that $K$ is diagonal.
 Then the entries of the conditions on the diagonal give $s_i=0$ for all
@@ -526,8 +535,8 @@ Paths are relative to `TauCeti/`.
 ### From TrigonometricRMatrices
 
 - §§1.1–1.2: the Yang–Baxter equation for families of modules and its matrix form, for §1.1.
-- §§1.4–1.5: Jimbo's R-matrix and its crossing relation, for §§1.2, 1.4 and 3.2.
-- §1.7: monodromy operators and partial traces, for §§1.3–1.4.
+- §§1.4–1.5: Jimbo's R-matrix, the partial transposes and the crossing relation, for §§1.2, 1.4 and 3.2.
+- §1.7: the partial trace and monodromy operators, for §§1.3–1.4.
 - §§2.1–2.3: the algebra $U'$, its Hopf structure, its triangular decomposition and the presentation of $U'^+$, for §§2.2–2.5.
 - §§2.4–2.5: affine matrices, the twist $M(t)$, and modules of type 1 with the identity $\sum_ia_id_i\mu_i=0$ for their weights, for §§2.5–2.6.
 - §§2.6–2.8: the modules $V(x)$ and $\bar V(x)$ and the intertwiners of their tensor products, for Layer 3.

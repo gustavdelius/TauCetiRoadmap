@@ -11,8 +11,8 @@ The R-matrices, the algebra `Derived` and the vector modules are those of `Trigo
 matrices indexed by `Fin N` and `Fin N × Fin N`.
 
 The following results of the README have no statement here.
-* Dressing (§1.3), the dual reflection equation and the transfer operators (§1.4) need partial traces and
-  iterated tensor products whose design is left to the implementer.
+* Dressing (§1.3), the dual reflection equation and the transfer operators (§1.4) are not declared. The
+  partial trace is defined in TrigonometricRMatrices §1.7.
 * The basis and the presentation in §2.4 are not stated.
 * Modules of type 1 are not declared. The theorems of §§2.5 and 2.6 therefore have no general statement,
   and appear only through their consequences in Layer 3.
