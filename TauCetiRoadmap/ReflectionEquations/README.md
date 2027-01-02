@@ -123,31 +123,48 @@ family of TrigonometricRMatrices §1.3.
 
 ### 1.2 Diagonal solutions for Jimbo's R-matrix
 
-Let $\check R$ be the family of TrigonometricRMatrices §1.4, let $0\leq l\leq N$ and let $\xi\in R$. Prove that
+Let $\check R$ be the family of TrigonometricRMatrices §1.4 and let $K$ be diagonal. Prove that (1.1) holds on every
+$v_a\otimes v_a$. For $a<b$ put $\alpha(x)=xK_{aa}(x)$ and $\beta(x)=K_{bb}(x)$. Prove that (1.1) with centre $p$ holds on the
+span of $v_a\otimes v_b$ and $v_b\otimes v_a$ if
+
+$$
+\bigl(x\beta(x)-\alpha(x)\bigr)\bigl(y\alpha(y)-p\beta(y)\bigr)=\bigl(y\beta(y)-\alpha(y)\bigr)\bigl(x\alpha(x)-p\beta(x)\bigr),
+$$
+
+and only if, when $q-q^{-1}$ is not a zero divisor. This is the separated form of the reflection equation. On this span
+$\check R(u)$ and $K_2$ are symmetric matrices, so the two sides of (1.1) are transposes of each other. The difference of their
+off-diagonal entries is $\pm(q-q^{-1})/(py)$ times the difference of the two sides of the separated form.
+
+Let $0\leq l\leq N$ and let $\xi\in R$. Deduce that
 
 $$
 K(x)=\mathrm{diag}(\underbrace{\xi px^{-1}-1,\dots,\xi px^{-1}-1}_ {l},\underbrace{\xi x-1,\dots,\xi x-1}_ {N-l})
 \qquad\text{(1.4)}
 $$
 
-solves (1.1) with centre $p$. Prove that it is unitary, with $K(p/x)K(x)=(\xi x-1)(\xi p/x-1)$.
+solves (1.1) with centre $p$. For $a$ in the first block and $b$ in the second, $x\beta-\alpha=\xi(x^2-p)$ and
+$x\alpha-p\beta=-(x^2-p)$. Prove that it is unitary, with $K(p/x)K(x)=(\xi x-1)(\xi p/x-1)$.
 
 Now let $R=\mathbb F$ be a field with $q^2\neq1$, and let $x,y$ be transcendental.
 Determine all invertible diagonal matrices over $\mathbb F(x)$
 that satisfy (1.1) as an identity over $\mathbb F(x,y)$. Put $\rho_\xi(x)=(\xi p/x-1)/(\xi x-1)$ for $\xi\in \mathbb F$, and
 $\rho_\infty(x)=p/x^2$. Prove that (1.1) holds iff for all $a<b$ the ratio $K_{aa}/K_{bb}$ is $\rho_\xi$ for some
-$\xi\in \mathbb F\cup\lbrace\infty\rbrace$, which may depend on $a$ and $b$.
+$\xi\in \mathbb F\cup\lbrace\infty\rbrace$, which may depend on $a$ and $b$. For the ratio $\rho$ the separated form is
+$f(x)g(y)=f(y)g(x)$ with $f(x)=x(1-\rho(x))$ and $g(x)=x^2\rho(x)-p$. So $g=0$, or $f/g$ lies in
+$\mathbb F(x)\cap\mathbb F(y)=\mathbb F$. Deduce that $\rho\in\mathbb F(x)^\times$ has the form $\rho_\xi$ iff $x(\rho-1)$ and
+$x^2\rho-p$ are linearly dependent over $\mathbb F$, and use this test for the products.
 Prove that $\rho_\xi\rho_\eta$ with $\xi,\eta\in \mathbb F^\times$ is again of this form
 iff $\xi\eta p=1$, and then it is $\rho_\infty$. Prove that $\rho_\infty\rho_\eta$ is not of this form for
 $\eta\in \mathbb F^\times\cup\lbrace\infty\rbrace$. Deduce that up to multiplication by a function $K$ is the identity, or has
 two blocks with ratio $\rho_\xi$ for some $\xi\in \mathbb F^\times\cup\lbrace\infty\rbrace$, or has three blocks with the
 consecutive ratios $\rho_\xi$ and $\rho_{1/(\xi p)}$ for some $\xi\in \mathbb F^\times$.
 
-(De Vega–González-Ruiz 1993 for two blocks, in other conventions. The classification is derived here: the
-operator $\check R$ preserves the span of $v_a\otimes v_b$ and $v_b\otimes v_a$, and on it the equation determines the ratio
-at $x$ from its value at $y$.)
+(De Vega–González-Ruiz 1993 for two blocks, in other conventions. The separated form and the classification are
+derived here.)
 
 *Needs:* TrigonometricRMatrices §1.4; §1.1.
+
+**Check.** For $K=1$, $\alpha=x\beta$ and both sides of the separated form vanish.
 
 **Check.** Exchanging the two blocks in (1.4) gives a solution only for $l=0$ and $l=N$, if $\xi\neq0$ and $q^2\neq1$
 in a field.
@@ -401,10 +418,8 @@ coideal.
 ### 3.2 The vector module for $N=2$
 
 Let $A$ be of type $A_1^{(1)}$, and let $c_0,c_1\in \mathbb F^\times$ and $s_0,s_1\in \mathbb F$. Put $p=q^2c_0c_1$.
-Prove that, for $x$
-transcendental over $\mathbb F$ and $y\in \mathbb F(x)^\times$, there is a nonzero $B_{c,s}$-linear map $V(x)\to V(y)$ with
-$y\neq x$ iff $y=p/x$,
-and that it is then a multiple of
+Prove that, for $x,y\in \mathbb F^\times$ with $y\neq x$, there is a nonzero $B_{c,s}$-linear map $V(x)\to V(y)$ iff
+$y=p/x$, and that it is then a multiple of
 
 $$
 K(x)=\begin{pmatrix}
@@ -413,14 +428,34 @@ x-\tfrac px & (q-q^{-1})\bigl(qc_1s_0+xs_1\bigr)
 \end{pmatrix}. \qquad\text{(3.1)}
 $$
 
-Prove that $K$ solves (1.1) with centre $p$ for the R-matrix of TrigonometricRMatrices §1.4, and that $K(p/x)K(x)=\det K(x)$.
+On $V(x)$ the generator $b_1$ acts by a matrix $\beta_1$ that does not depend on $x$ and is not a scalar,
+
+$$
+\beta_1=\begin{pmatrix}s_1q^{-1} & qc_1\\ 1 & s_1q\end{pmatrix},
+$$
+
+so an intertwiner has the form $\lambda+\mu\beta_1$ with $\lambda,\mu\in \mathbb F$. The diagonal entries of the condition for
+$b_0$ give $y=p/x$, and the other two entries give
+
+$$
+K(x)=\bigl(x-\tfrac px\bigr)\beta_1+\sigma(x),\qquad \sigma(x)=(q-q^{-1})qc_1s_0+s_1\bigl(\tfrac{qp}x-q^{-1}x\bigr),
+$$
+
+which is (3.1).
+
+Prove that $K$ solves (1.1) with centre $p$ for the R-matrix of TrigonometricRMatrices §1.4, as an identity of matrices over
+$\mathbb F(x,y)$ by §3.1 and hence for all $x$ and $y$. Prove that $K(p/x)=\mathrm{tr}K(x)-K(x)$, and deduce
+$K(p/x)K(x)=\det K(x)$.
 Deduce from §1.4 a family of commuting operators on $V^{\otimes L}$ for all $c$ and $s$.
 
 (Derived here. Delius–MacKay 2003 give the case $c_0=c_1=q^{-1}$ in the principal gradation.)
 
 *Needs:* TrigonometricRMatrices §§1.4, 2.6–2.7; §§1.1, 1.4, 2.2, 2.6, 3.1.
 
-**Check.** For $s=0$, $K(x)$ is a multiple of a constant matrix with zero diagonal.
+**Check.** For $s=0$, $K(x)$ is $x-p/x$ times the constant matrix $\beta_1$, which then has zero diagonal.
+
+**Check.** The statement needs $y\neq x$. The scalars are $B_{c,s}$-linear maps $V(x)\to V(x)$ for every $x$, also when
+$x^2\neq p$.
 
 **Check.** If $x_0\in \mathbb F^\times$ is a zero of $\det K(x)$ with $K(x_0)\neq0$, the kernel of $K(x_0)$ is a proper nonzero
 $B_{c,s}$-submodule of $V(x_0)$. So the parameter in §2.6 must be generic.
@@ -451,27 +486,22 @@ $$
 In the second case $r_i^2=-q^2c_i$, and each off-diagonal entry is the product of the $r_i$ along the path from $b$ to $a$
 in the direction of increasing node index.
 
-For existence compare matrix entries. For the converse, let $K\neq0$ be an intertwiner. By §2.6 it is invertible. For a
-node $i\neq0$ and a column $j\notin\lbrace i-1,i\rbrace$ the condition for $b_i$ gives two linear equations,
-
-$$
-s_i(q^{-1}-1)K_{ij}+qc_iK_{i-1,j}=0,\qquad K_{ij}+s_i(q-1)K_{i-1,j}=0,
-$$
-
-with determinant $(1-q)(1-q^{-1})s_i^2-qc_i$. For $i=0$ the equations are
-$s_0(q^{-1}-1)K_{0j}+qc_0\tfrac xpK_{N-1,j}=0$ and $\tfrac pxK_{0j}+s_0(q-1)K_{N-1,j}=0$, with the same determinant.
-There are two similar equations for each row. If the determinant is not zero for some
-$i$, the rows and columns $i-1$ and $i$ vanish outside the block of these two indices. Passing to the
-neighbouring nodes one after the other, prove that $K$ is diagonal.
-Then the entries of the conditions on the diagonal give $s_i=0$ for all
-$i$.
+For existence compare matrix entries. For uniqueness and the converse, let $K\neq0$ be an intertwiner. By §2.6 the module
+$V(x)$ is simple over $B_{c,s}$ and its endomorphisms are scalars, so $K$ is invertible and unique up to a scalar. Suppose
+that $(c,s)$ is not admissible. By (2.2) there are nodes $i$ and $j=i\pm1$ with $k_i^2k_j\in B_{c,s}$. Then $K$ conjugates the
+action of $k_i^2k_j$ on $V(x)$ into its action on $\bar V(p/x)$. For $j=i+1$ the eigenvalues on $V(x)$ are $q^{-2}$ on
+$v_{i-1}$, $q$ on $v_i$ and on $v_{i+1}$, and $1$ on the other basis vectors. For $j=i-1$ they are $q^{-1}$ on $v_{i-2}$ and on
+$v_{i-1}$, $q^2$ on $v_i$, and $1$ on the others. On $\bar V(p/x)$ they are the inverses of these. Since $q$ is not a root of
+unity, the two lists differ.
 
 (The matrices for $c_i=q^{-1}$ are in Delius–MacKay 2003. The proof of the converse and the formula for all $c$ are derived here.)
 
-*Needs:* TrigonometricRMatrices §2.6; §§2.2, 2.4, 2.6.
+*Needs:* TrigonometricRMatrices §2.6; §§2.2–2.4, 2.6.
 
-**Check.** Each of the two equations above relates two entries of the same column, and for $N=2$ there is no such column.
-This is why §3.2 has no condition on $s$.
+**Check.** For $N=2$ no two nodes have $a_{ij}=-1$, so (2.2) puts no element $k_i^2k_j$ into $B_{c,s}$. This is why §3.2 has
+no condition on $s$.
+
+**Check.** For $N=3$ the element $k_1^2k_2$ has the eigenvalues $q^{-2},q,q$ on $V(x)$ and $q^2,q^{-1},q^{-1}$ on $\bar V(y)$.
 
 **Check.** For $N=3$ with $s_0=0$ and $s_1,s_2$ as in case 2 there is no intertwiner.
 
